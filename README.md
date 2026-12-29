@@ -6,12 +6,6 @@ A font that typesets LaTeX as you type. Set a text box in TexFont, type `$\frac{
 
 **[Try it in your browser](https://theblazehen.github.io/texfont/)** · **[Download the font](https://github.com/theblazehen/texfont/releases/latest)** · **[How it works](#how-it-works)** · **[What it can't do](#what-it-cant-do)**
 
-## Why
-
-I wanted to know if you could compile LaTeX to a font file. The first version worked, and came with a caveat: it isn't TeX, because TeX is a programming language and a font can't run programs.
-
-Skill issue. It runs `\newcommand` now.
-
 ## Use it
 
 Install `texfont.otf` and pick it in any app that shapes text with HarfBuzz, or put it on a web page:
@@ -43,7 +37,7 @@ Press Backspace after a formula and its source comes back, so you can edit it an
 
 | Test | Result |
 |---|---|
-| Formulas in 94 recent arXiv papers I didn't tune it on | 75,142 of 75,148 typeset, the other 6 left as source |
+| Formulas in 94 recent arXiv papers it wasn't tuned on | 75,142 of 75,148 typeset, the other 6 left as source |
 | 418 sample lines in HarfBuzz 10.2, 12.1, 14.2 and 15.0, and in HarfRust 0.16 | The same glyphs in the same places in all five |
 | Shaping a line of 830 characters | 38 ms |
 
@@ -60,14 +54,14 @@ Fonts can carry rules for replacing and moving glyphs. They exist so that `fi` c
 
 Macros run before all that, as their own little machine: `\newcommand` stores the body, and each use copies it back in with its arguments.
 
-All of this happens in the text shaper, so the page needs no JavaScript for it. [`src/engine.py`](src/engine.py) is the small assembler the rules are written with, [`src/build.py`](src/build.py) is the math, and [`src/macros.py`](src/macros.py) is the macro machine.
+[`src/engine.py`](src/engine.py) is the small assembler the rules are written with, [`src/build.py`](src/build.py) is the math, and [`src/macros.py`](src/macros.py) is the macro machine.
 
 ## What it can't do
 
 - **Formulas can't wrap.** If a line breaks in the middle of one, you see its source.
 - **No memory between lines.** A macro works on the line that defines it. There's no equation numbering and no `\ref`, other than what the demo page fills in when it opens a paper.
 - **Seven levels of nesting.** Deeper than that stays as source.
-- **It isn't small.** The OTF is 14 MB, and the WOFF2 is 1.9 MB.
+- **Size.** The OTF is 14 MB, and the WOFF2 is 1.9 MB.
 - **I've tested it in Chromium and Firefox.** Safari, Word and other apps with their own shapers are unknown. If you try one, please [open an issue](https://github.com/theblazehen/texfont/issues) and say what happened.
 
 ## Build it
