@@ -10,7 +10,6 @@ from engine import Engine
 ASCII = list(range(0x20, 0x7F))
 CHARS = ASCII + [0xE9, 0x2026]
 OTHERS = [0x211D, 0x3B1]
-PHASES = 6
 
 
 def build():
@@ -18,7 +17,7 @@ def build():
     t = lambda cp: f"t_{cp:04X}"
     e.base("nul", *[t(c) for c in CHARS + OTHERS])
     t0 = time.time()
-    macros.install(e, CHARS, OTHERS, t, phases=PHASES)
+    macros.install(e, CHARS, OTHERS, t)
     e.order.sort(key=lambda g: (g != ".notdef", e.kind[g] == 3))
     fb = FontBuilder(1000, isTTF=False)
     fb.setupGlyphOrder(e.order)
