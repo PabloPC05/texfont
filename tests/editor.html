@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>The text box test_typing.py types into</title>
+<style>
+@font-face { font-family: TexFont; src: url(../dist/texfont.woff2); }
+textarea { font: 22px/2.6 TexFont; width: 950px; text-rendering: geometricPrecision; }
+</style>
+<textarea id="t" spellcheck="false" aria-label="TeX text">
+\section{The quadratic formula}
+If $ax^2+bx+c=0$ and $a\neq 0$, then $x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$.
+$$\sum_{n=1}^{\infty}\frac{1}{n^2}=\frac{\pi^2}{6}$$
+$$\int_{-\infty}^{\infty}e^{-x^2}\,dx=\sqrt{\pi} \qquad \lim_{n\to\infty}\left(1+\frac{x}{n}\right)^n=e^x$$
+$$R=\begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix} \qquad |x|=\begin{cases} x & \text{if } x\ge 0 \\ -x & \text{otherwise} \end{cases}$$
+$$\binom{n}{k}=\frac{n!}{k!\,(n-k)!} \qquad f(x)=\frac{1}{1+\frac{1}{1+\frac{1}{x}}}$$
+\textbf{Theorem.} For all $\hat{f}\in L^2(\mathbb{R})$, \emph{energy is preserved}: $\lVert\hat{f}\rVert=\lVert f\rVert$.
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}The font runs macros too: $$\pd{u}{t}=\alpha\,\pd{^2u}{x^2}$$
+</textarea>

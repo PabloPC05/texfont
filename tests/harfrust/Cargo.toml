@@ -1,0 +1,8 @@
+[package]
+name = "hr"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+harfrust = "0.16.2"
+[profile.release]
+debug = 1

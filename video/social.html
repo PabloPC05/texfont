@@ -1,0 +1,19 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>TexFont: the 1200x630 link preview (site/assets/social.png)</title>
+<style>
+@font-face { font-family: TexFont; src: url(../dist/texfont.woff2); }
+@font-face { font-family: Plain; src: url(LiberationSans-Regular.ttf); }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1200px; height: 630px; background: #d9ddd4; color: #111; text-rendering: geometricPrecision; overflow: hidden; position: relative; }
+.half { position: absolute; left: 0; right: 0; padding: 0 70px; white-space: pre; }
+.raw { top: 0; height: 236px; font: 42px/1 Plain; padding-top: 98px; }
+.tex { bottom: 0; height: 394px; background: #21493d; color: #f3f0e4; font: 88px/1 TexFont; }
+.tex div { position: absolute; left: 70px; top: 118px; }
+.chip { position: absolute; right: 70px; height: 54px; padding: 0 20px; font: 28px/54px Plain; background: #c5cbbf; color: #111; }
+.tex .chip { background: #f3f0e4; top: 40px; left: auto; }
+.raw .chip { top: 40px; }
+.tex p { position: absolute; left: 70px; bottom: 40px; font: 40px/1 TexFont; }
+</style>
+<div class="half raw">$$x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$$<span class="chip">Font: Arial</span></div>
+<div class="half tex"><div>$$x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$$</div><span class="chip">Font: TexFont</span><p>Same text. A font that typesets \LaTeX.</p></div>

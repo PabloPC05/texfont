@@ -1,0 +1,11 @@
+[project]
+name = "texfont"
+version = "1.0.0"
+description = "A font that typesets LaTeX as you type"
+license = "MIT"
+requires-python = ">=3.14"
+dependencies = [
+    "brotli>=1.2.1",
+    "fonttools>=4.69.1",
+    "uharfbuzz>=0.57.0",
+]

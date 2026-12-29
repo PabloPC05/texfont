@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>TexFont: the launch video's stage</title>
+<!-- The film is one textarea being typed into. render.mjs calls draw(t) for every frame.
+     Open it in a browser to play it; ?t=8.2 holds one moment. -->
+<style>
+@font-face { font-family: TexFont; src: url(../dist/texfont.woff2); }
+@font-face { font-family: Plain; src: url(LiberationSans-Regular.ttf); }
+/* Chalk on a blackboard: calm in a dark feed, and 8.8:1, all of it in brightness, which is what survives the
+   4:2:0 color of a compressed video. The board stays when the font changes, because only the font changes. */
+:root { --board: #21493d; --rail: #15322a; --chalk: #f3f0e4; --ink: #111; --gain: 1.2px; }
+* { box-sizing: border-box; margin: 0; }
+html { background: #000; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--board); color: var(--chalk); }
+#camera { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#box, #mirror { position: absolute; left: 0; top: 0; width: 6000px; height: 3000px; padding: 0; border: 0; outline: 0; resize: none; overflow: hidden;
+  background: none; color: inherit; font: 100px/196px TexFont; text-rendering: geometricPrecision; white-space: pre; caret-color: transparent;
+  -webkit-text-stroke: var(--gain) currentColor; }  /* ink gain, as on paper: hairlines would fade to grey on a phone */
+#mirror { visibility: hidden; }
+.plain { font-family: Plain !important; font-size: 90px !important; -webkit-text-stroke: 0 !important; }
+#caret { position: absolute; width: 5px; height: 96px; background: var(--chalk); }
+#bar { position: absolute; left: 0; right: 0; top: 0; height: 104px; background: var(--rail); display: flex; align-items: center; gap: 24px; padding: 0 110px; font: 42px Plain; }
+#pick { width: 420px; height: 68px; background: var(--chalk); color: var(--ink); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; }
+#pick svg { width: 22px; }
+#menu { position: absolute; left: 215px; top: 86px; width: 420px; background: var(--chalk); color: var(--ink); font: 42px Plain; }
+#menu div { height: 80px; line-height: 80px; padding: 0 20px; }
+#menu .hot { background: #2f6a58; color: var(--chalk); }
+#cursor { position: absolute; width: 56px; }
+</style>
+
+<div id="stage">
+  <div id="camera">
+    <textarea id="box" spellcheck="false"></textarea>
+    <div id="mirror"></div>
+    <div id="caret"></div>
+  </div>
+  <div id="bar">Font <div id="pick"><span id="picked">TexFont</span><svg viewBox="0 0 10 6"><path d="M0 0h10L5 6z" fill="#111"/></svg></div></div>
+  <div id="menu"><div>Arial</div><div>Georgia</div><div>TexFont</div></div>
+  <svg id="cursor" viewBox="0 0 12 19"><path d="M.7.7v15.2l3.6-3.4 2.3 5.5 2.4-1-2.3-5.4h5z" fill="#000" stroke="#fff" stroke-width="1.1"/></svg>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const clamp = x => Math.min(1, Math.max(0, x));
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2; };
+
+// The script: [from, to, what is typed]. A number instead of text presses Backspace that often.
+// Every formula closes on a beat: 120 bpm, so on .0 or .5.
+const FIRST = String.raw`I made a font` + "\n" + String.raw`that typesets \LaTe`;
+const SCRIPT = [
+  [.3, .3, "X"],
+  [.75, .75, "\n"],
+  [.8, 1.9, String.raw`$$\int e^{-x^2}dx=\sqrt\pi`], [2, 2.06, "$$"],
+  [3, 3, "\n"],
+  [3.05, 4.4, "The font does it all. No JavaScript."],
+  [5, 5, "\n"],
+  [5.05, 6, String.raw`\newcommand{\R}{\mathbb{R}`], [6.5, 6.5, "}"], [6.75, 7.8, String.raw`It knows macros: $x\in\R^n`], [8, 8, "$"],
+  [8.9, 8.9, "\n"],
+  [8.95, 10.3, String.raw`$$\begin{pmatrix}a&b\\c&d\end{pmatrix}`], [10.5, 10.56, "$$"],
+  [11.4, 11.4, "\n"],
+  [11.45, 12.35, String.raw`Still text: $\dfrac{a}{b}`], [12.5, 12.5, "$"],
+  [13.05, 13.4, 3], [13.55, 13.88, String.raw`\sqrt{c}}`], [14, 14, "$"],
+  [14.8, 14.8, "\n"],
+  [14.85, 15.9, "This whole video is one text box."],
+  [22, 22, "\n"],
+  [22.05, 23, "theblazehen.github.io/texfont"],
+];
+const OUT = 16.3, MENU = 17.25, ARIAL = 18, MENU2 = 20.5, BACK = 21, IN = 21.3, END = 25;
+
+const KEYS = [[-1, FIRST]];
+let seed = 11;
+const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+for (const [a, b, what] of SCRIPT) {
+  const n = typeof what === "number" ? what : what.length;
+  // fingers, not a metronome: some keys come quicker, and a new word or command takes a moment
+  const gaps = Array.from({ length: n - 1 }, (_, i) => .45 + 1.1 * random() + (/[ \\{=]/.test(what[i] ?? "") ? .7 : 0)), sum = gaps.reduce((x, y) => x + y, 0);
+  for (let i = 0, t = a; i < n; t += (b - a) * (gaps[i++] ?? 0) / (sum || 1)) {
+    const s = KEYS.at(-1)[1];
+    KEYS.push([t, typeof what === "number" ? s.slice(0, -1) : s + what[i]]);
+  }
+}
+window.film = { end: END, keys: KEYS.slice(1).map(k => k[0]), snaps: [.3, 2, 8, 10.5, 12.5, 14, BACK], back: [ARIAL], clicks: [MENU, ARIAL, MENU2, BACK], out: OUT };
+
+const LH = 196, box = $("#box"), mirror = $("#mirror");
+/** Right edge of the last line, and which line it is, as the font lays the text out. */
+function measure(s) {
+  mirror.textContent = s;
+  const line = s.split("\n").length - 1, start = s.lastIndexOf("\n") + 1, r = document.createRange();
+  if (start === s.length) return { line, x: 0 };
+  r.setStart(mirror.firstChild, s.length); r.collapse(true);
+  return { line, x: (r.getBoundingClientRect().left - mirror.getBoundingClientRect().left) / cam.scale };
+}
+
+// The camera is a damped spring that keeps the line being typed in view: precomputed, so that any frame can be drawn on its own.
+const cam = { scale: 1 }, RATE = 240, path = [];
+function plan() {
+  const goals = KEYS.map(([t, s]) => {
+    const { line, x } = measure(s), scale = line < 2 ? 1.7 : line === 2 || line === 8 ? 1.2 : 1.05;  // one steady size after the headline
+    // the first two lines are one headline; after that the current line sits a little below the middle
+    return { t, scale, x: Math.max(0, x - 1650), y: line < 2 ? LH : line === 2 ? 1.62 * LH : (line + .12) * LH };
+  });
+  let now = { ...goals[0] }, v = { scale: 0, x: 0, y: 0 }, g = 0;
+  for (let k = 0; k <= END * RATE; k++) {
+    const t = k / RATE;
+    while (g + 1 < goals.length && goals[g + 1].t <= t) g++;
+    const aim = goals[g];
+    for (const p of ["scale", "x", "y"]) { const w = p === "x" ? 11 : 8; v[p] += (w * w * (aim[p] - now[p]) - 2 * w * v[p]) / RATE; now[p] += v[p] / RATE; }
+    path.push([now.scale, now.x, now.y]);
+  }
+}
+
+function draw(t) {
+  let i = KEYS.length - 1; while (KEYS[i][0] > t) i--;
+  const [last, s] = KEYS[i], plain = t >= ARIAL && t < BACK, zoom = ease((t - OUT) / .9) - ease((t - IN) / .8);
+  if (box.value !== s) box.value = s;
+  box.classList.toggle("plain", plain);
+  const lines = KEYS.at(-1)[1].split("\n").length, far = Math.min(1, 920 / (lines * LH));
+  let [scale, dx, y] = path[Math.min(path.length - 1, Math.round(t * RATE))];
+  let x = 110 - dx * scale * (1 - zoom), top = 540 - y * scale;
+  // the last shot: the whole box, with its font menu
+  scale = scale ** (1 - zoom) * far ** zoom; top = top * (1 - zoom) + 124 * zoom;
+  cam.scale = scale;
+  $("#camera").style.transform = `translate(${x}px, ${top}px) scale(${scale})`;
+  const { line, x: cx } = measure(s);
+  Object.assign($("#caret").style, { left: cx + 6 + "px", top: line * LH + LH / 2 - 52 + "px", visibility: !plain && ((t - last) % 1 < .5 || t < .5) && (t < OUT + .4 || t > IN + .5) ? "visible" : "hidden" });
+  $("#bar").style.transform = `translateY(${-110 * (1 - zoom)}px)`;
+  $("#picked").textContent = plain ? "Arial" : "TexFont";
+  const open = (t >= MENU && t < ARIAL) || (t >= MENU2 && t < BACK), hot = t < ARIAL ? (t > 17.65 ? 0 : 2) : (t > 20.75 ? 2 : 0);
+  $("#menu").style.display = open ? "" : "none";
+  [...$("#menu").children].forEach((d, k) => d.classList.toggle("hot", k === hot));
+  const stops = [[16.5, 1500, 1120], [17.15, 540, 66], [17.33, 540, 66], [17.8, 500, 140], [18.1, 500, 140], [18.7, 1690, 930], [19.8, 1690, 930], [20.4, 540, 66], [20.58, 540, 66], [20.88, 500, 300], [21.1, 500, 300], [21.5, 800, 1130]];
+  let p = stops[0];
+  for (let k = 1; k < stops.length; k++) if (t >= stops[k - 1][0]) { const [a, b] = [stops[k - 1], stops[k]], e = ease((t - a[0]) / (b[0] - a[0])); p = [0, a[1] + (b[1] - a[1]) * e, a[2] + (b[2] - a[2]) * e]; }
+  const press = film.clicks.some(c => Math.abs(t - c) < .07);
+  Object.assign($("#cursor").style, { left: p[1] + "px", top: p[2] + "px", transform: `scale(${press ? .82 : 1})` });
+}
+
+document.fonts.ready.then(async () => {
+  await Promise.all([document.fonts.load("40px TexFont"), document.fonts.load("40px Plain")]);
+  $("#camera").style.transform = "none";
+  plan();
+  const q = new URLSearchParams(location.search);
+  window.ready = true;
+  if (q.has("t") || q.has("render")) return draw(+(q.get("t") ?? 0));
+  const t0 = performance.now();
+  (function frame() { draw((performance.now() - t0) / 1000 % END); requestAnimationFrame(frame); })();
+});
+</script>

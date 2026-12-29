@@ -1,0 +1,87 @@
+# TexFont
+
+<a href="https://theblazehen.github.io/texfont/"><img src="docs/demo.webp" width="960" alt="LaTeX being typed into a text box and turning into typeset formulas as each one is closed. Then the box's font is switched to Arial, which shows that the text was LaTeX source all along."></a>
+
+A font that typesets LaTeX as you type. Set a text box in TexFont, type `$\frac{a}{b}$`, and the closing `$` turns it into a fraction. The box still holds your LaTeX: copy it and you get the source back.
+
+**[Try it in your browser](https://theblazehen.github.io/texfont/)** · **[Download the font](https://github.com/theblazehen/texfont/releases/latest)** · **[How it works](#how-it-works)** · **[What it can't do](#what-it-cant-do)**
+
+## Why
+
+I wanted to know if you could compile LaTeX to a font file. The first version worked, and came with a caveat: it isn't TeX, because TeX is a programming language and a font can't run programs.
+
+Skill issue. It runs `\newcommand` now.
+
+## Use it
+
+Install `texfont.otf` and pick it in any app that shapes text with HarfBuzz, or put it on a web page:
+
+```html
+<style>
+  @font-face { font-family: TexFont; src: url(texfont.woff2); }
+  textarea { font: 24px/3 TexFont; text-rendering: geometricPrecision; }
+</style>
+<textarea>Euler: $e^{i\pi}+1=0$</textarea>
+```
+
+Leave plenty of line height, because a font can't push lines apart to make room for a tall formula.
+
+| You type | You get |
+|---|---|
+| `$...$` `\(...\)` | A formula in the line |
+| `$$...$$` `\[...\]` | The same in display style, with big operators |
+| `\frac` `\sqrt[3]{x}` `\binom` `\left( \right)` `\hat` `\underbrace` | Fractions, roots, stretchy delimiters and accents |
+| `\sum` `\int` `\lim` `\xrightarrow` | Operators, with their limits in the right place |
+| `\mathbb` `\mathcal` `\mathbf` `\text`, Greek, about 450 symbols | Letters and symbols |
+| `matrix` `cases` `aligned` `array` `gather` and friends | Up to 10 columns and 20 rows |
+| `\newcommand` `\renewcommand` `\def` `\DeclareMathOperator` | Your own macros, with up to 4 arguments, for the rest of the line |
+| `\section` `\textbf` `\emph` `\texttt` `\item` `\'e` | Styled text outside formulas |
+
+Press Backspace after a formula and its source comes back, so you can edit it and type the `$` again. `It costs $5 and $6` stays as it is, because a closing `$` can't follow a space.
+
+## How well it works
+
+| Test | Result |
+|---|---|
+| Formulas in 94 recent arXiv papers I didn't tune it on | 75,142 of 75,148 typeset, the other 6 left as source |
+| 418 sample lines in HarfBuzz 10.2, 12.1, 14.2 and 15.0, and in HarfRust 0.16 | The same glyphs in the same places in all five |
+| Shaping a line of 830 characters | 38 ms |
+
+"Typeset" means that nothing was left as source, not that every formula was compared with TeX by eye. The papers go through [`flatten.js`](site/flatten.js) first, which puts each paragraph on one line and expands package macros. The [demo page](https://theblazehen.github.io/texfont/) does the same when you open a paper there.
+
+## How it works
+
+Fonts can carry rules for replacing and moving glyphs. They exist so that `fi` can become a ligature and Arabic letters can join up. TexFont has 158,816 of them, and together they lay out math:
+
+1. **Read.** Ligature rules turn `\frac` into one glyph. Contextual rules match up the braces, up to 7 deep, and only accept a formula that is complete.
+2. **Measure.** Every piece carries its width as digits, in base 16. The digits are invisible glyphs.
+3. **Add.** More rules add those digits up, with carries. That's how the font knows how long to draw a fraction bar, and how far back to go to center the numerator over it.
+4. **Draw.** The result is a row of visible glyphs with invisible "move" glyphs in between. They are chained with cursive attachment, the feature that lets Urdu script slope down along a line.
+
+Macros run before all that, as their own little machine: `\newcommand` stores the body, and each use copies it back in with its arguments.
+
+All of this happens in the text shaper, so the page needs no JavaScript for it. [`src/engine.py`](src/engine.py) is the small assembler the rules are written with, [`src/build.py`](src/build.py) is the math, and [`src/macros.py`](src/macros.py) is the macro machine.
+
+## What it can't do
+
+- **Formulas can't wrap.** If a line breaks in the middle of one, you see its source.
+- **No memory between lines.** A macro works on the line that defines it. There's no equation numbering and no `\ref`, other than what the demo page fills in when it opens a paper.
+- **Seven levels of nesting.** Deeper than that stays as source.
+- **It isn't small.** The OTF is 14 MB, and the WOFF2 is 1.9 MB.
+- **I've tested it in Chromium and Firefox.** Safari, Word and other apps with their own shapers are unknown. If you try one, please [open an issue](https://github.com/theblazehen/texfont/issues) and say what happened.
+
+## Build it
+
+You need [mise](https://mise.jdx.dev/), which brings the rest.
+
+| Command | What it does |
+|---|---|
+| `mise run build` | Builds `dist/texfont.otf` and `dist/texfont.woff2`, in about 3 minutes |
+| `mise run test` | Layout, typing and macro tests |
+| `mise run test-shapers` | The same lines through five shapers (needs Rust) |
+| `mise run serve` | Serves the site at http://127.0.0.1:8792/ |
+| `mise run film` | Renders the video above, music included (needs Chromium and ffmpeg) |
+
+## License
+
+The code is under the [MIT license](LICENSE). The font is under the [GUST Font License](sources/GUST-FONT-LICENSE.txt), because its letters come from [New Computer Modern](https://ctan.org/pkg/newcomputermodern) by Antonis Tsolomitis and [Latin Modern](https://www.gust.org.pl/projects/e-foundry/latin-modern) by Bogusław Jackowski and Janusz M. Nowacki, which are based on Donald Knuth's Computer Modern. The spacing follows TeX's own font metrics.
