@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TexFont: a font that typesets LaTeX</title>
+  <meta name="description" content="Type LaTeX into any text box and the font typesets it as you go. No JavaScript, and copying gives you the source back.">
+  <link rel="canonical" href="https://theblazehen.github.io/texfont/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://theblazehen.github.io/texfont/">
+  <meta property="og:title" content="TexFont: a font that typesets LaTeX">
+  <meta property="og:description" content="Type LaTeX into any text box and the font typesets it as you go. No JavaScript, and copying gives you the source back.">
+  <meta property="og:image" content="https://theblazehen.github.io/texfont/assets/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The quadratic formula as LaTeX source in Arial, and the same text typeset in TexFont">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@theblazehen">
+  <link rel="preload" href="texfont.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/newcm-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#e9ece5">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar" id="top">
+    <div class="wrap topbar__inner">
+      <a class="wordmark" href="#top" aria-label="TexFont home">TexFont</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#film">Film</a>
+        <a href="#how">How it works</a>
+        <a href="#examples-section">Examples</a>
+        <a href="#limits">Limits</a>
+        <a href="https://github.com/theblazehen/texfont">GitHub</a>
+      </nav>
+      <div class="topbar__actions">
+        <button type="button" class="font-switch" id="page-font-toggle" aria-pressed="false" title="Switch the entire page between TexFont and raw LaTeX source (shortcut: S)">
+          <span class="font-switch__opt is-active" data-mode="tex">TexFont</span>
+          <span class="font-switch__opt" data-mode="raw">Raw source</span>
+        </button>
+        <a class="btn btn--primary topbar__dl" href="texfont.otf" download>Download</a>
+      </div>
+    </div>
+  </header>
+
+  <p class="sr-only" id="font-announce" aria-live="polite"></p>
+
+  <main id="main">
+    <!-- 1. HERO: First screen & live TeX workbench (keeper composition) -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <h1 id="hero-title" class="hero__title lines tex-scope" aria-label="A font that typesets LaTeX" data-clean-label="A font that typesets LaTeX">
+            <span class="line"><span data-line style="--i:0">\textbf{A font that}</span></span>
+            <span class="line"><span data-line style="--i:1">\textbf{typesets \LaTeX}</span></span>
+          </h1>
+          <p class="hero__lead tex-scope" data-load style="--d:320ms">
+            Put <span class="tex-inline">$\frac{a}{b}$</span> in any text box set in TexFont and the font typesets it as you type. No JavaScript, and copying gives your LaTeX back.
+          </p>
+          <div class="hero__actions" data-load style="--d:420ms">
+            <a class="btn btn--primary" href="texfont.otf" download>Download OTF (14&nbsp;MB)</a>
+            <a class="text-link" href="texfont.woff2" download>WOFF2 (1.90&nbsp;MB)</a>
+            <button type="button" class="text-link text-link--btn" id="hero-flip-btn">See this page’s source</button>
+          </div>
+        </div>
+
+        <div class="workbench" id="workbench" data-ui data-load style="--d:220ms">
+          <div class="wb__bar">
+            <label class="wb__check"><input type="checkbox" id="source"> Show source</label>
+            <label class="wb__range">Size <input type="range" id="size" min="14" max="48" value="20"></label>
+            <label class="wb__file">
+              <span>Open a paper</span>
+              <input type="file" id="file" accept=".tex,.gz,.tgz,.tar,.zip">
+            </label>
+            <button type="button" class="wb__btn" id="copy" hidden>Copy as text</button>
+            <button type="button" class="wb__btn wb__btn--close" id="back" hidden>Close paper</button>
+          </div>
+          <p id="status" class="wb__status" role="status" hidden></p>
+          <textarea id="t" class="wb__editor" spellcheck="false" aria-label="Live TeX text box">\section{The quadratic formula}
+If $ax^2+bx+c=0$ and $a\neq 0$, then $x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$.
+$$\sum_{n=1}^{\infty}\frac{1}{n^2}=\frac{\pi^2}{6}$$
+$$\int_{-\infty}^{\infty}e^{-x^2}\,dx=\sqrt{\pi} \qquad \lim_{n\to\infty}\left(1+\frac{x}{n}\right)^n=e^x$$
+$$R=\begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix} \qquad |x|=\begin{cases} x & \text{if } x\ge 0 \\ -x & \text{otherwise} \end{cases}$$
+$$\binom{n}{k}=\frac{n!}{k!\,(n-k)!} \qquad f(x)=\frac{1}{1+\frac{1}{1+\frac{1}{x}}}$$
+\textbf{Theorem.} For all $\hat{f}\in L^2(\mathbb{R})$, \emph{energy is preserved}: $\lVert\hat{f}\rVert=\lVert f\rVert$.
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}The font runs macros too: $$\pd{u}{t}=\alpha\,\pd{^2u}{x^2}$$</textarea>
+          <article id="paper" class="wb__paper" hidden></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FILM: Launch video full-width on the blackboard -->
+    <section class="band band--board film" id="film" aria-labelledby="film-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="film-title" class="section-heading tex-scope" aria-label="One text box" data-clean-label="One text box" data-reveal>\section{One text box}</h2>
+          <p class="sec-head__lead tex-scope" data-reveal style="--rd:70ms">
+            One text box typed live in <span class="tex-inline">\emph{TexFont}</span>, then switched to Arial to reveal the raw source.
+          </p>
+        </div>
+
+        <figure class="film__frame" data-reveal style="--rd:120ms">
+          <video controls muted playsinline preload="metadata" poster="assets/film.webp" src="assets/film.mp4" width="1920" height="1080"></video>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 3. HOW IT WORKS: Four plain-English steps for web developers + visuals + raw trace <details> -->
+    <section class="band band--surface how" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="how-title" class="section-heading tex-scope" aria-label="How it works" data-clean-label="How it works" data-reveal>\section{How it works}</h2>
+          <p class="sec-head__lead tex-scope" data-reveal style="--rd:70ms">
+            Fonts carry rules for swapping and moving letters. TexFont uses 158,816 of them to lay out math. Here is how <span class="tex-inline">$\frac{a}{b}$</span> becomes a stacked fraction.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-panel" data-reveal style="--rd:50ms">
+            <div>
+              <h3 class="step-panel__title">Replace character runs</h3>
+              <p class="step-panel__copy">Fonts already swap letter runs for ligatures like <code>fi</code>. TexFont uses the same substitution rules to turn <code>\frac</code> into one token, pair matching braces and dollar signs up to 7 levels deep, and mark the numerator and denominator.</p>
+            </div>
+            <div class="diagram" aria-hidden="true">
+              <div class="diag-row">
+                <span class="tok">$</span><span class="tok tok--hi">\frac</span><span class="tok">{</span><span class="tok tok--math">a</span><span class="tok">}</span><span class="tok">{</span><span class="tok tok--math">b</span><span class="tok">}</span><span class="tok">$</span>
+              </div>
+              <div class="diag-arrow">↓</div>
+              <div class="diag-row">
+                <span class="pill pill--ink">frac</span>
+                <span class="pill pill--board">num: a</span>
+                <span class="pill pill--soft">den: b</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="step-panel" data-reveal style="--rd:110ms">
+            <div>
+              <h3 class="step-panel__title">Carry sizes as invisible digits</h3>
+              <p class="step-panel__copy">Each math piece expands to itself plus three invisible base-16 digit glyphs that store its width in 10-unit steps, alongside its height and depth. Here <code>a</code> is 43 units wide (430 font units) and <code>b</code> is 35 (350 font units).</p>
+            </div>
+            <div class="diagram" aria-hidden="true">
+              <div class="diag-metric">
+                <span class="diag-glyph">a</span>
+                <span class="diag-eq">width 43 =</span>
+                <span class="reg">2×16</span><span class="reg">11</span>
+                <span class="diag-note">430u · h 190</span>
+              </div>
+              <div class="diag-metric">
+                <span class="diag-glyph">b</span>
+                <span class="diag-eq">width 35 =</span>
+                <span class="reg">2×16</span><span class="reg">3</span>
+                <span class="diag-note">350u · h 330</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="step-panel" data-reveal style="--rd:170ms">
+            <div>
+              <h3 class="step-panel__title">Add and subtract with carries</h3>
+              <p class="step-panel__copy">Contextual lookup rules add and subtract those digit glyphs with carries and borrows. Comparing 43 and 35 sets the fraction bar to 43 units wide and finds the 8-unit gap, halved to +4 (40 font units) to centre <code>b</code>.</p>
+            </div>
+            <div class="diagram" aria-hidden="true">
+              <div class="diag-calc">
+                <div class="diag-calc-row"><span>bar width</span><strong>max(43, 35) = 43 (430u)</strong></div>
+                <div class="diag-calc-row"><span>centre shift for b</span><strong>(43 − 35) ÷ 2 = +4 (+40u)</strong></div>
+              </div>
+              <div class="diag-bar-wrap">
+                <span class="diag-bar-a">a (430u)</span>
+                <span class="diag-bar-rule"></span>
+                <span class="diag-bar-b">+40u · b (350u)</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="step-panel" data-reveal style="--rd:230ms">
+            <div>
+              <h3 class="step-panel__title">Chain moves with cursive anchors</h3>
+              <p class="step-panel__copy">The font spells out visible glyphs with invisible “move” glyphs between them. Cursive attachment, which fonts have for Arabic and Urdu script, locks each glyph’s exit point onto the next glyph’s entry point, placing everything in 2D.</p>
+            </div>
+            <div class="diagram diagram--svg">
+              <svg viewBox="0 0 460 176" width="460" height="176" role="img" aria-label="2D cursive anchor layout: move up 395 to draw a, down to y -345 and right 40 to draw b, up to y +250 for the 430-unit fraction bar, then back to baseline y = 0">
+                <line x1="16" y1="108" x2="148" y2="108" stroke="#101216" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <line x1="16" y1="84" x2="148" y2="84" stroke="#21493d" stroke-opacity="0.4" stroke-width="1.5"/>
+                <path d="M28 108 L28 46 L46 46" fill="none" stroke="#21493d" stroke-width="2"/>
+                <path d="M28 108 L28 142 L56 142" fill="none" stroke="#21493d" stroke-width="2"/>
+                <path d="M132 84 L132 108" fill="none" stroke="#21493d" stroke-width="2"/>
+                <circle cx="28" cy="108" r="3.5" fill="#101216"/>
+                <circle cx="46" cy="46" r="3.5" fill="#21493d"/>
+                <circle cx="56" cy="142" r="3.5" fill="#21493d"/>
+                <circle cx="132" cy="108" r="3.5" fill="#101216"/>
+                <text x="68" y="64" font-family="TexFont, serif" font-size="44" fill="#101216">a</text>
+                <rect x="52" y="81" width="64" height="5" fill="#101216"/>
+                <text x="72" y="148" font-family="TexFont, serif" font-size="44" fill="#101216">b</text>
+                <text x="166" y="38" font-family="NewCMSans, sans-serif" font-size="14" font-weight="700" fill="#21493d">↑395 → draw a (434 adv) → ←430</text>
+                <text x="166" y="76" font-family="NewCMSans, sans-serif" font-size="14" font-weight="700" fill="#21493d">↑595 → bar (430 wide at y +250) → ↓250</text>
+                <text x="166" y="112" font-family="NewCMSans, sans-serif" font-size="14" fill="#4b4f58">baseline y = 0</text>
+                <text x="166" y="148" font-family="NewCMSans, sans-serif" font-size="14" font-weight="700" fill="#21493d">↓740 → →40 → draw b (352 adv) → ←390</text>
+              </svg>
+            </div>
+          </article>
+        </div>
+
+        <details class="trace-details" data-reveal style="--rd:120ms">
+          <summary>Raw HarfBuzz trace for <code>$\frac{a}{b}$</code> (53 changing lookups, 17 output glyphs)</summary>
+          <div class="trace-body">
+            <pre><code>L0     t_0024 t_005C t_0066 t_0072 t_0061 t_0063 t_007B t_0061 t_007D t_007B t_0062 t_007D t_0024
+L4926  t_0024 c_frac t_007B t_0061 t_007D t_007B t_0062 t_007D t_0024
+L5023  ok_T M_frac o_1_num M_a c_1_num o_1_den M_b c_1_den c0_d
+L5075  ... g1_a r_1_0_11 r_1_1_2 r_1_2_0 HR_1_19 ... g1_b r_1_0_3 r_1_1_2 r_1_2_0 HR_1_33 ...
+L6275  k_12 v_395 g1_a km_0_11 km_1_2 v_-395 v_-345 kp_0_4 g1_b km_0_3 km_1_2 km_0_4 v_595 bar_0_11 bar_1_2 v_-250 k_12</code></pre>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 4. EXAMPLES: 10 visible + "Show all 19" button, paired with Things to try -->
+    <section class="band band--paper examples-sec" id="examples-section" aria-labelledby="examples-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="examples-title" class="section-heading tex-scope" aria-label="Examples" data-clean-label="Examples" data-reveal>\section{Examples}</h2>
+          <p class="sec-head__lead tex-scope" data-reveal style="--rd:70ms">
+            Select Add on any row to insert it into the live box above. Every rendered cell is live text in <span class="tex-inline">\textbf{TexFont}</span>.
+          </p>
+        </div>
+
+        <div class="examples-sec__grid">
+          <div class="examples-sec__table-wrap" data-reveal style="--rd:90ms">
+            <table id="examples" class="examples-table">
+              <caption class="sr-only">LaTeX examples rendered live in TexFont with source code and Add buttons</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Rendered by font</th>
+                  <th scope="col">LaTeX source</th>
+                  <th scope="col"><span class="sr-only">Action</span></th>
+                </tr>
+              </thead>
+              <tbody id="examples-body"></tbody>
+            </table>
+            <div class="examples-more">
+              <button type="button" class="btn btn--surface" id="toggle-examples" aria-expanded="false">Show all 19</button>
+            </div>
+          </div>
+
+          <aside class="try-panel" data-reveal style="--rd:130ms">
+            <h3 class="sub-heading tex-scope" aria-label="Things to try" data-clean-label="Things to try">\textbf{Things to try}</h3>
+            <ul class="try-list">
+              <li data-reveal style="--rd:40ms">Type <code>$\frac{a+b}{\sqrt{c}}$</code> by hand. It stays source until the closing <code>$</code>.</li>
+              <li data-reveal style="--rd:80ms">Put the cursor right after a formula and press Backspace. No <code>! Missing $ inserted.</code>: its source comes back so you can edit it and type <code>$</code> again.</li>
+              <li data-reveal style="--rd:120ms">Type <code>it costs $5 and $6</code>. That stays text because a closing <code>$</code> cannot follow a space.</li>
+              <li data-reveal style="--rd:160ms">Define a macro and use it on the same line: <code>\newcommand{\R}{\mathbb{R}}Let $x\in\R^n$.</code></li>
+              <li data-reveal style="--rd:200ms">Select a formula, copy it, and paste it anywhere else. You get the LaTeX back.</li>
+              <li data-reveal style="--rd:240ms">Nest more than 7 levels deep. TexFont leaves it as source instead of breaking.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. WHAT IT UNDERSTANDS AND LIMITS (one compact section + proof sentence) -->
+    <section class="band band--surface limits" id="limits" aria-labelledby="limits-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="limits-title" class="section-heading tex-scope" aria-label="What it knows" data-clean-label="What it knows" data-reveal>\section{What it knows}</h2>
+          <p class="sec-head__lead" data-reveal style="--rd:70ms">
+            75,142 of 75,148 formulas typeset across 94 unseen arXiv papers; identical output in four HarfBuzz versions and HarfRust.
+          </p>
+        </div>
+
+        <div class="ref-cols">
+          <div class="ref-block" data-reveal style="--rd:80ms">
+            <h3 class="sub-heading tex-scope" aria-label="Supported syntax" data-clean-label="Supported syntax">\textbf{Supported syntax}</h3>
+            <p><code>$…$</code> and <code>\(…\)</code> for inline math; <code>$$…$$</code> and <code>\[…\]</code> for display style. Inside: <code>^ _ '</code>, <code>\frac</code>, <code>\binom</code>, <code>\sqrt</code>, <code>\left</code>, <code>\right</code>, <code>\sum</code>, <code>\int</code>, <code>\lim</code> and other operators, accents, <code>\overset</code>, <code>\underset</code>, <code>\xrightarrow</code>, <code>\mathbb</code>, <code>\mathcal</code>, <code>\mathbf</code>, <code>\bm</code>, <code>\text</code> and other alphabets, Greek and about 450 symbols, plus <code>matrix</code>, <code>pmatrix</code>, <code>bmatrix</code>, <code>cases</code>, <code>aligned</code>, <code>array</code>, <code>align</code> and <code>gather</code> up to 10 columns by 20 rows.</p>
+            <p>Outside math: <code>\section</code>, <code>\subsection</code>, <code>\paragraph</code>, <code>\textbf</code>, <code>\emph</code>, <code>\texttt</code>, <code>\textsc</code>, <code>\item</code>, text accents such as <code>\'e</code>, and <code>\cite</code>, <code>\ref</code>. Macros: <code>\newcommand</code>, <code>\renewcommand</code>, <code>\def</code> and <code>\DeclareMathOperator</code> with up to 4 arguments.</p>
+          </div>
+
+          <div class="ref-block ref-block--plain" data-reveal style="--rd:140ms">
+            <h3 class="sub-heading tex-scope" aria-label="Limits and papers" data-clean-label="Limits and papers">\textbf{Limits and papers}</h3>
+            <p>A formula must fit on one line. If a line wraps mid-formula, or nesting goes past 7 levels, TexFont leaves it as source. Closing <code>$</code> signs cannot follow a space, so ordinary amounts like <code>$5 and $6</code> stay text.</p>
+            <p>Use <strong>Open a paper</strong> in the editor above to load a <code>.tex</code> file or an arXiv “TeX Source” archive (<code>.gz</code>, <code>.tgz</code>, <code>.tar</code>, <code>.zip</code>). Because an OpenType font sees one line at a time, <code>flatten.js</code> expands author macros, numbers sections and equations, fills references, and puts each paragraph and equation on one line. Figures are omitted except for captions. Files stay on your computer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. FOOTER: Compact invitation, GitHub, licences, cropped wordmark -->
+  <footer class="footer">
+    <div class="wrap footer__top">
+      <div class="footer__invite">
+        <h2 class="footer__heading tex-scope" aria-label="Get TexFont" data-clean-label="Get TexFont">\section{Get TexFont}</h2>
+        <p class="footer__lead">Two files, free and open source.</p>
+        <div class="footer__btns">
+          <a class="btn btn--inverse" href="texfont.otf" download>Download OTF (14&nbsp;MB)</a>
+          <a class="btn btn--ghost-inv" href="texfont.woff2" download>Download WOFF2 (1.90&nbsp;MB)</a>
+        </div>
+      </div>
+
+      <div class="footer__links">
+        <a href="#top">Live editor</a>
+        <a href="#film">Film</a>
+        <a href="#how">How it works</a>
+        <a href="#examples-section">Examples</a>
+        <a href="#limits">Limits</a>
+        <a href="https://github.com/theblazehen/texfont">GitHub</a>
+        <button type="button" class="footer__flip" id="footer-flip-btn">See this page’s source</button>
+      </div>
+    </div>
+
+    <div class="wrap footer__meta">
+      <p>Code: MIT License. Font: GUST Font License (glyph shapes from Latin Modern and New Computer Modern).</p>
+    </div>
+
+    <div class="footer__mark-wrap" aria-hidden="true">
+      <span class="footer__mark">TexFont</span>
+    </div>
+  </footer>
+
+  <script src="flatten.js"></script>
+  <script src="page.js"></script>
+</body>
+</html>

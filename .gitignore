@@ -5,3 +5,4 @@ _site/
 corpus*/
 target/
 node_modules/
+!/site/
