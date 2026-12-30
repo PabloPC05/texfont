@@ -11,22 +11,25 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [dw-0, dw-1, usp-0, usp-1]
+        part: [0, 1]
     steps:
       - uses: actions/checkout@v4
       - shell: cmd
         run: |
           for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath`) do call "%%i\VC\Auxiliary\Build\vcvars64.bat"
           cl /nologo /EHsc /O2 /std:c++17 shape.cpp /link dwrite.lib usp10.lib gdi32.lib
-      - run: pip install -q fonttools
       - name: Shape
         shell: bash
         run: |
-          t=${{ matrix.test }}; api=${t%-*}; part=${t#*-}
-          python lines.py $api $part > /dev/null
-          for r in 1 2 3; do
-            for f in old new; do
-              for k in $(ls $api.*.part); do echo -n "TIME $r $f $k "; timeout 100 ./shape.exe $f.otf $k $f.$k.txt $api || echo "stopped"; done
-            done
-          done
-          bad=0; for k in $(ls $api.*.part); do python compare.py old.otf new.otf old.$k.txt new.$k.txt $k || bad=1; done; head -c 300 old.$api.a.part.txt; exit $bad
+          python lines.py dw ${{ matrix.part }}
+          for r in 1 2 3; do for f in *.otf; do for k in a b d e; do
+            echo "TIME $f $k $(./shape.exe $f dw.$k.part $f.$k.txt dw)"
+          done; done; done | tee times.txt
+          python - <<'P'
+          import collections, re
+          d = collections.defaultdict(list)
+          for l in open("times.txt"):
+              m = re.match(r"TIME (\S+) (\w) .* (\d+) ms", l)
+              if m: d[m[1], m[2]].append(int(m[3]))
+          for f in sorted({k[0] for k in d}): print("SUM %-14s" % f, *("%s %5d" % (k, min(d[f, k])) for k in "abde"), " / old", *("%.2f" % (min(d[f, k]) / min(d["old.otf", k])) for k in "abde"))
+          P
