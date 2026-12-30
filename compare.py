@@ -19,7 +19,7 @@ def names(s, order):
 cmap = {g for g in TTFont(sys.argv[1], lazy=True).getBestCmap().values()}
 def source(x):
     """Did the shaper give up, and show the text as it was typed?"""
-    return all(g.split(':')[0] in cmap for g in x if ':' in g)
+    return all(g.split(':')[0] in cmap | {'.notdef', 'nul'} for g in x if ':' in g)
 gave_up = worse = bad = err = typeset = 0
 for i, (a, b) in enumerate(zip(A, B)):
     x, y = names(a, o), names(b, n)
