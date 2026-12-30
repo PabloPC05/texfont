@@ -5,14 +5,13 @@ on:
 permissions:
   contents: read
 jobs:
-  compare:
+  time:
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        api: [dw, usp]
-        part: [0, 1, 2, 3]
+        test: [dw-0, dw-1, usp-0, usp-1]
     steps:
       - uses: actions/checkout@v4
       - shell: cmd
@@ -23,6 +22,11 @@ jobs:
       - name: Shape
         shell: bash
         run: |
-          python -c "import sys; d=open('lines.txt','rb').read().split(b'\n')[:-1][${{ matrix.part }}::4]; open('part.txt','wb').write(b''.join(x+b'\n' for x in d))"
-          ./shape.exe old.otf part.txt old.txt ${{ matrix.api }} & ./shape.exe new.otf part.txt new.txt ${{ matrix.api }} & wait
-          head -c 600 old.txt; echo; python compare.py old.otf new.otf old.txt new.txt part.txt
+          t=${{ matrix.test }}; api=${t%-*}; part=${t#*-}
+          python lines.py $api $part > /dev/null
+          for r in 1 2 3; do
+            for f in old new; do
+              for k in $(ls $api.*.part); do echo -n "TIME $r $f $k "; timeout 100 ./shape.exe $f.otf $k $f.$k.txt $api || echo "stopped"; done
+            done
+          done
+          bad=0; for k in $(ls $api.*.part); do python compare.py old.otf new.otf old.$k.txt new.$k.txt $k || bad=1; done; head -c 300 old.$api.a.part.txt; exit $bad
