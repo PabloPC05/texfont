@@ -1,5 +1,6 @@
 """compare.py old.otf new.otf old.txt new.txt lines.txt : the same glyphs, by name, at the same places?"""
 import json, re, sys
+sys.stdout.reconfigure(encoding="utf8")
 from fontTools.ttLib import TTFont
 def order(p):
     J = json.load(open(p[:-4] + ".json"))
