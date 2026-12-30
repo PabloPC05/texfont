@@ -47,7 +47,7 @@ HV = heights(136)
 NV = len(HV)
 DEPTH = 7  # deepest brace nesting
 AXIS, RULE = 250, 40
-THIN = [40, 40, 28, 20]  # rules get thinner in scripts
+THIN = [40, 40, 34, 24]  # rules get thinner in scripts
 D, T, SC, SS = range(4)  # display, text, script, scriptscript
 STY = range(4)
 SCALE = [1, 1, 0.7, 0.5]
@@ -133,7 +133,7 @@ for j, v in itertools.product(J, range(1, 16)):
     draw(f"bar_{j}_{v}", [("rect", 0, -RULE // 2, min(w, 30000) + 4, RULE // 2)], w)
 
 
-    for th in (34, 28, 20):
+    for th in (34, 28, 24):
         draw(f"bar_t{th}_{j}_{v}", [("rect", 0, -th // 2, min(w, 30000) + 4, th // 2)], w)
     draw(f"bar_l{j}_{v}", [("rect", -min(w, 30000) - 4, -RULE // 2, 0, RULE // 2)], 0)  # leftwards
     exits[f"bar_l{j}_{v}"] = (-w, 0)
@@ -420,7 +420,7 @@ for n in sorted({cmd_tok[c] for c in S.BIGOPS} | {n for n in tokens if n.startsw
     integral = 0x222B <= int(n[1:-1], 16) <= 0x2233
     if (many := "∫∬∭⨌".find(chr(int(n[1:-1], 16)))) > 0:  # as amsmath makes them
         one = "x222Bp"
-        for z, step in enumerate((333, 233, 167, 500)):
+        for z, step in enumerate((500, 350, 250, 667)):
             draw(f"g{z}_{n}", [(f, h_, Transform(*tr[:4], tr[4] + step * j, tr[5])) for j in range(many + 1) for f, h_, tr in outline[f"g{z}_{one}"]], advance[f"g{z}_{one}"] + step * many)
             metrics[n, z] = (metrics[one, z][0] + round(step * many / UNIT), *metrics[one, z][1:])
             slant[n, z] = slant[one, z]
@@ -436,22 +436,27 @@ for n in sorted({cmd_tok[c] for c in S.BIGOPS} | {n for n in tokens if n.startsw
             metrics[n, z] = (round(x / UNIT), *metrics[n, z][1:])
             slant[n, z] = round(19 * k)
     air = 0 if integral else 100
-    metrics[n, 3] = (w, idx(b[3] + dy + air), idx(-b[1] - dy + air))
+    top, bot = (b[3] + dy + air, -b[1] - dy + air) if integral else (AXIS + 800, 800 - AXIS)
+    metrics[n, 3] = (w, idx(top), idx(bot))
 
+mark("M_strut")
+tokens["strut"] = None
+for z in range(3):
+    draw(f"g{z}_strut", [], 0)
+    metrics["strut", z] = (0, idx(840), idx(360))
 mark("M_not")
 tokens["not"] = None
 for z, k in enumerate([1, 0.7, 0.5]):
     draw(f"g{z}_not", [("math", mg("/"), Transform(k, 0, 0, k, 140 * k, 0))], 0)
     metrics["not", z] = (0, 0, 0)
-for c in "23456789nmkpdqrs":  # \\sqrt[n]
+for c in "23456789nmkpdqrs":  # \\sqrt[n], always in scriptscript size
     n = f"ix{ord(c):02X}"
     tokens[n] = None
     mark("M_" + n)
-    for z, k in enumerate([1, 0.7, 0.5]):
-        g = sized(mg(MI.get(c, c)), 2)
-        w = gsets["math"][g].width * 0.5 * k
-        draw(f"g{z}_{n}", [("math", g, Transform(0.5 * k, 0, 0, 0.5 * k, (480 * k - w), 420 * k))], round(6 * k) * UNIT)
-        metrics[n, z] = (round(6 * k), idx(700 * k), 0)
+    (f_, g_), w_, ic_, sx_, dx_, _ = metric("math", mg(MI.get(c, c)), 2)
+    draw(f"g0_{n}", [(f_, g_, Transform(0.5 * sx_, 0, 0, 0.5, dx_, 0))], w_ + ic_)
+    for z in range(3):
+        metrics[n, z] = (round((w_ + ic_) / UNIT), 0, 0)
 
 LIMTOK = {cmd_tok[c] for c in [*S.BIGOPS, *S.LIMFUNCS, *S.SPLIT]}
 
@@ -697,6 +702,10 @@ for c in "23456789nmkpdqrs":
     base(f"idx_{c}")
     SPELL[f"idx_{c}"] = lit("\\sqrt[" + c + "]")
 e.liga({(C("sqrt"), t("["), t(c), t("]")): f"idx_{c}" for c in "23456789nmkpdqrs"}, "root index")
+base("cfrac_in", "cstrut")
+SPELL["cstrut"] = lit("")
+e.liga({(C("cfrac"), LB): "cfrac_in"}, "cfrac")
+e.simple({"cfrac_in": [C("dfrac"), LB, "cstrut"]}, "cfrac")
 DSRC = [(t(k), v) for k, v in S.DELIMS.items()] + [(C(k), v) for k, v in S.DELIM_CMDS.items()]
 bigs = {}
 for cmd in S.BIG:
@@ -712,7 +721,7 @@ MAT = {"c": (10, lambda k: "c", lambda k: 100, T), "l": (10, lambda k: "l", lamb
        "a": (8, lambda k: "rl"[k % 2], lambda k: 0 if k % 2 else 100, D), "e": (3, lambda k: "rcl"[k], lambda k: 28, D),
        "g": (1, lambda k: "c", lambda k: 0, D), "s": (6, lambda k: "c", lambda k: 40, SC)}
 # table -> its columns, how its rows are spaced, and room before and after it
-TABLES = {"c": ("c", 0, 0, 0), "A": ("c", 0, 50, 50), "l": ("l", 3, 0, 0), "B": ("l", 0, 50, 50), "L": ("L", 3, 0, 0), "a": ("a", 1, 17, 0), "e": ("e", 1, 0, 0),
+TABLES = {"c": ("c", 0, 0, 0), "A": ("c", 0, 50, 50), "l": ("l", 3, 0, 0), "B": ("l", 0, 50, 50), "L": ("L", 3, 0, 0), "a": ("a", 1, 0, 0), "e": ("e", 1, 0, 0),
           "g": ("g", 1, 17, 0), "s": ("s", 2, 17, 17), "k": ("s", 4, 0, 0)}
 ENVS = {"matrix": ("c",), "pmatrix": ("c", "(", ")"), "bmatrix": ("c", "[", "]"), "Bmatrix": ("c", "{", "}"), "vmatrix": ("c", "|", "|"),
         "Vmatrix": ("c", "‖", "‖"), "array": ("A",), "arrayl": ("B",), "cases": ("l", "{", None), "dcases": ("L", "{", None), "rcases": ("l", None, "}"),
@@ -895,7 +904,7 @@ tok.update({alph_glyphs["rm"][t(c)]: "M_" + n for c, n in ALPH["rm"].items() if 
 for a in STYLED:  # \\textbf inside math
     tok.update({g: "M_" + ({"tit": ALPH["it"], "tt": ALPH["tt"], "sf": ALPH["sf"], "sc": ALPH["rm"]}.get(a, ALPH["bf"]).get(chr(int(src[2:], 16))) or ALPH["rm"][chr(int(src[2:], 16))]) for src, g in alph_glyphs[a].items() if g[len(a) + 1:] not in LOGOS})
 tok.update({SPACE: "M_space", t("^"): "M_sup", t("_"): "M_sub", "nul": "M_nul", C("not"): "M_not", **{C(k): mark(m_) for k, m_ in STYLES.items()},
-            **{C(k): "M_" + k for k in ARGS if C(k) in SPELL and k not in ("sup", "sub")}, C("cfrac"): "M_dfrac", C("dbinom"): "M_binom", C("tbinom"): "M_binom",
+            **{C(k): "M_" + k for k in ARGS if C(k) in SPELL and k not in ("sup", "sub")}, C("cfrac"): "M_dfrac", "cstrut": "M_strut", C("dbinom"): "M_binom", C("tbinom"): "M_binom",
             **{g: "M_nul" for g in [*SPEC.values(), "sp_end"]}, **{C(k): "M_nul" for k in ("hline", "limits", "nolimits", "nonumber", "notag")},
             **{C(k): "M_F_" + f for k, f in S.FONT_CMDS.items()}, **{C(k): "M_S_" + f for k, f in S.FONT_SWITCHES.items()},
             **{C(k): ["M_F_rm", "M_ar_" + k] if k == "operatorname" else "M_ar_" + k for k in S.AROUND},
@@ -921,7 +930,7 @@ e.ctx([([m, "M_sup"], {f"vo_{d}_g": [f"vo_{d}_g", f"M_prime{i}"] for d in LV}, [
 e.ctx([([], {m: "M_nul" for m in prime_runs.values()}, ["M_sup"])], see=MTOK | SV, tag="primes")
 e.ctx([([(OK if d == 0 else {f"vo_{d}_{k}" for k in "glm"}) | {f"vc_{d+1}"}], {m: ["M_sup", f"vo_{d+1}_g", f"M_prime{i}", f"vc_{d+1}"] for i, m in prime_runs.items()}, []) for d in range(DEPTH)],
       see=SV | OK | C0, tag="primes")
-e.simple({**SPELL, **{g: SPELL.get(src, src) for src, g in alph_glyphs["rm"].items()}, **{C(c): "nul" for c in S.QUIET}, C(","): kern(17), C("quad"): kern(100), C("qquad"): kern(200),
+e.simple({**SPELL, "cstrut": "nul", **{g: SPELL.get(src, src) for src, g in alph_glyphs["rm"].items()}, **{C(c): "nul" for c in S.QUIET}, C(","): kern(17), C("quad"): kern(100), C("qquad"): kern(200),
           **{C(c): t(x) for c, x in S.LETTERS.items()}, **{C(c): lit(x) or "nul" for c, x in S.TEXT_SYMBOLS.items()}, C("TeX"): "logo_TeX", C("LaTeX"): "logo_LaTeX", C("{"): LB, C("}"): RB}, "commands outside math")
 
 RIGHT = {"M_" + n for n, c in tokens.items() if c == "c" and n not in ("s21", "s3F")} | {f"R_{k}" for k in KINDS.values() if f"R_{k}" in e.kind} | C0
@@ -1186,6 +1195,10 @@ for d, s in itertools.product(LV0, STY):
             mark(g)
         m["M_" + n] = ([cmark(cls, d, s)] if cls else []) + pads + [mark(f"Mi_{d}_{MIDDLE[n]}") if n in MIDDLE else glyph_of.get((n, z), f"g{z}_{n}")] + (item(d, dwidth[MIDDLE[n], 3], 0, 0) if n in MIDDLE else item(d, *metrics[n, z])) + ic(d, slant.get((n, z), 0)) + skewed(d, n, z) + ([mark(f"BX_{d}")] if cls == "p" or n in BOXY else []) + \
             ([mark(f"OW_{w // 2}")] if pads else []) + ([cmark("O", d, s)] if n in MIDDLE else [])
+    for c in "23456789nmkpdqrs":
+        n = f"ix{ord(c):02X}"
+        k5, k10 = round(27.78 * SCALE[s]), round(55.56 * SCALE[s])
+        m["M_" + n] = [cmark("o", d, s), kern(k5), mark(f"IXa_{d}"), mark(f"IXb_{d}"), f"g0_{n}", mark(f"IXc_{d}"), mark(f"IXd_{d}"), kern(-k10)] + digits(d, k5 + metrics[n, 0][0] - k10)
     for g, w in SPC.items():
         n = round(w * (1 if abs(w) >= 100 or g == "M_sp_" + C(" ") else [1, 1, 0.82, 0.75][s]))
         m[g] = [kern(n)] + digits(d, n) + ["M_nul"]
@@ -1331,6 +1344,7 @@ def pitch(x, u, v):
 
 
 SKIPS = 2 * NM + 14
+NSUM = 300  # taller than any height that the font can hold
 mark("VS", "TV", "PY", *(f"{f}_{x}" for f in ("RWHr", "RWDr") for x in range(5)))
 for x in range(5):
     mark(f"SK_{x}")
@@ -1595,7 +1609,10 @@ def matrix(d):
     e.ctx([([f"YT_{a}"], {"TV": move(a * VM), "PY": f"PY1_{a}"}, []) for a in range(TOT)], tag="total height")
     e.ctx([([f"RWD_{u}"], {f"PY1_{a}": f"PY2_{min(TOT - 1, a + u)}" for a in range(TOT)}, []) for u in range(NM)], tag="total height")
     # PYv is offset by NM, so that it is never negative
-    e.ctx([([f"SKF_{h}"], {f"PY2_{a}": [f"PYv_{max(0, min(TOT - 1, a - h + NM))}", f"HR_{p}_{idx((a + h) * VM / 2 + AXIS)}", f"DR_{p}_{idx((a + h) * VM / 2 - AXIS)}", mark(f"BX_{p}")] for a in range(TOT)}, []) for h in range(NM)], tag="centring")
+    mark(f"BX_{p}", *(f"PYt_{v}" for v in range(NSUM)))
+    e.simple({f"PY2_{a}": [f"PY1_{a}", f"PY2_{a}", f"BX_{p}"] for a in range(TOT)}, "centring")
+    e.ctx([([f"SKF_{h}"], {**{f"PY1_{a}": f"PYv_{max(0, min(TOT - 1, a - h + NM))}" for a in range(TOT)}, **{f"PY2_{a}": f"PYt_{min(NSUM - 1, a + h)}" for a in range(TOT)}}, []) for h in range(NM)], tag="centring")
+    e.simple({f"PYt_{v}": [f"HR_{p}_{idx(v * VM / 2 + AXIS)}", f"DR_{p}_{idx(v * VM / 2 - AXIS)}"] for v in range(NSUM)}, "centring")
     e.ctx([([], {"PY0": move(AXIS + (v - NM) * VM // 2)}, [f"PYv_{v}"]) for v in range(TOT)], tag="raise matrix")
     e.simple({f"PYv_{v}": move(-(AXIS + (v - NM) * VM // 2)) for v in range(TOT)}, "lower matrix")
     # columns: compare widths digit by digit from the top, row after row
@@ -1670,7 +1687,7 @@ for d in reversed(LV):
     # closing braces emit the box's layout program, registers still blank
     m = {}
     bx = mark(f"BX_{p}")
-    mark("NB", "YB", "TH_40", "TH_34", "TH_28", "TH_20")
+    mark("NB", "YB", "TH_40", "TH_34", "TH_28", "TH_24")
     for s in STY:
         nds, kss = NDS, KSS
         z = SIZE[s]
@@ -1783,7 +1800,7 @@ for d in reversed(LV):
     # S-valued digits here stand for "width taken from the numerator"
     copy_back([("B", "F"), ("S", "F")], tag="box width")
     e.ctx([(["NB"], {val(f, j, v): kp(j, v) for f in "SB" for j in J for v in HEX}, [])], see={"YB"}, tag="no rule")
-    e.ctx([([f"TH_{th}"], {val(f, j, v): bar(j, v, th) for f in ("S", "B", "RB") for j in J for v in HEX}, []) for th in (34, 28, 20)], see={"TH_40", "NB"}, tag="rule thickness")
+    e.ctx([([f"TH_{th}"], {val(f, j, v): bar(j, v, th) for f in ("S", "B", "RB") for j in J for v in HEX}, []) for th in (34, 28, 24)], see={"TH_40", "NB"}, tag="rule thickness")
     e.simple({val("S", j, v): bar(j, v) for j in J for v in HEX} | {val("B", j, v): bar(j, v) for j in J for v in HEX}, "rule")
     clip(["U", "Z"], half=True)
     copy_ahead("Uh", "S")
@@ -1869,6 +1886,8 @@ for d in reversed(LV):
     e.ctx([([f"RE_{k}"], {"Rf": move(-20 * k), **{f"OHk_{v}": f"HR_{p}_{idx(HV[v] + 20 * k)}" for v in range(NV)}, **{f"ODr_{v}": f"DR_{p}_{idx(HV[v] + 20 * k)}" for v in range(NV)}}, [])
            for k in range(KROOM)], tag="room in the root")
     e.simple({f"Rzv_{i}": f"rad_{i}" for i in range(len(RTOT))}, "root sign")
+    for reg, box_, sign in (("IXa", "HR", .6), ("IXc", "HR", -.6), ("IXb", "DR", -.6), ("IXd", "DR", .6)):
+        look_ahead(f"{box_}_{p}", lambda v: {f"{reg}_{p}": move(sign * HV[v])})
 
     # --- accents: halve the width, centre, come back
     # over a lone character they follow its slant, and scripts ignore them
@@ -1911,7 +1930,7 @@ for d in reversed(LV):
     done.update({f"YT_{v}": "nul" for v in range(TOT)} | {f"SKv_{v}": "nul" for v in range(SKIPS)})
     for f in ("WH", "WD", "NH", "ND", "MH", "MD", "RH", "XH", "GNH", "GND", "GMH", "GMD", "GD"):
         done.update({f"{f}_{v}": "nul" for v in range(NV)})
-    done.update(dict.fromkeys(("NB", "YB", "TH_40", "TH_34", "TH_28", "TH_20"), "nul"))
+    done.update(dict.fromkeys(("NB", "YB", "TH_40", "TH_34", "TH_28", "TH_24"), "nul"))
     done.update({f"RS_{v}": "nul" for v in range(NRS)} | {f"RE_{k}": "nul" for k in range(KROOM)})
     e.simple(done, "boxes done")
 
