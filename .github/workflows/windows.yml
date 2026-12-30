@@ -1,0 +1,28 @@
+name: Windows shaping
+on:
+  push:
+    branches: [windows-check]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [dw, usp]
+        part: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - shell: cmd
+        run: |
+          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath`) do call "%%i\VC\Auxiliary\Build\vcvars64.bat"
+          cl /nologo /EHsc /O2 /std:c++17 shape.cpp /link dwrite.lib usp10.lib gdi32.lib
+      - run: pip install -q fonttools
+      - name: Shape
+        shell: bash
+        run: |
+          python -c "import sys; d=open('lines.txt','rb').read().split(b'\n')[:-1][${{ matrix.part }}::4]; open('part.txt','wb').write(b''.join(x+b'\n' for x in d))"
+          ./shape.exe old.otf part.txt old.txt ${{ matrix.api }} & ./shape.exe new.otf part.txt new.txt ${{ matrix.api }} & wait
+          head -c 600 old.txt; echo; python compare.py old.otf new.otf old.txt new.txt part.txt
