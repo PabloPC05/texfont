@@ -709,7 +709,7 @@ e.liga(bigs, "\\big")
 
 # type -> (columns, alignment of column k, space before column k, cell style, line spacing)
 MAT = {"c": (10, lambda k: "c", lambda k: 100, T), "l": (10, lambda k: "l", lambda k: 100, T), "L": (4, lambda k: "l", lambda k: 100, D),
-       "a": (8, lambda k: "rl"[k % 2], lambda k: 0 if k % 2 else 200, D), "e": (3, lambda k: "rcl"[k], lambda k: 28, D),
+       "a": (8, lambda k: "rl"[k % 2], lambda k: 0 if k % 2 else 100, D), "e": (3, lambda k: "rcl"[k], lambda k: 28, D),
        "g": (1, lambda k: "c", lambda k: 0, D), "s": (6, lambda k: "c", lambda k: 40, SC)}
 # table -> its columns, how its rows are spaced, and room before and after it
 TABLES = {"c": ("c", 0, 0, 0), "A": ("c", 0, 50, 50), "l": ("l", 3, 0, 0), "B": ("l", 0, 50, 50), "L": ("L", 3, 0, 0), "a": ("a", 1, 17, 0), "e": ("e", 1, 0, 0),
@@ -2101,7 +2101,7 @@ def main(out="dist/texfont"):
                        "licenseInfoURL": "https://tug.org/fonts/licenses/GUST-FONT-LICENSE.txt",
                        "vendorURL": "https://github.com/theblazehen/texfont"})
     fb.setupOS2(sTypoAscender=1050, sTypoDescender=-550, sTypoLineGap=0, usWinAscent=1050, usWinDescent=550,
-                fsSelection=0xC0, version=4, sxHeight=431, sCapHeight=683)
+                fsSelection=0xC0, fsType=0, version=4, sxHeight=431, sCapHeight=683)
     fb.setupPost()
     gsub, gdef = e.build(["ccmp"])
     fb.font["GSUB"], fb.font["GDEF"] = gsub, gdef
