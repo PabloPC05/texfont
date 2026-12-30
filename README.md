@@ -62,7 +62,7 @@ Macros run before all that, as their own little machine: `\newcommand` stores th
 - **No memory between lines.** A macro works on the line that defines it. There's no equation numbering and no `\ref`, other than what the demo page fills in when it opens a paper.
 - **Seven levels of nesting.** Deeper than that stays as source.
 - **Size.** The OTF is 14 MB, and the WOFF2 is 1.9 MB.
-- **Safari wraps too early.** It measures a line by its source, so it can break a formula that would fit. In your own pages, `white-space: pre` on the text box keeps formulas whole.
+- **Safari needs help from the page.** It measures a line by its source, so it can break a formula that would fit, and it widens spaces inside math. In your own pages, set `white-space: pre` on the text box and start each line with the invisible character U+FE0E.
 - **It depends on the app.** I've tested Chromium, Firefox and Pango, the text library in GTK apps such as Geany. People report that TextEdit and LibreOffice work too. Windows apps such as Notepad and Word use Microsoft's own text layout, which I haven't tested. If you try another app, please [open an issue](https://github.com/theblazehen/texfont/issues) and say what happened.
 
 ## Build it

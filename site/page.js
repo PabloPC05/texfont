@@ -85,7 +85,8 @@
   function room(el, text) {
     if (!pen) return;
     const m = pen.measureText(tight(text));
-    el.style.padding = `${Math.max(0.25, m.actualBoundingBoxAscent / 100 - 0.8)}em 0 ${Math.max(0.25, m.actualBoundingBoxDescent / 100 - 0.2)}em`;
+    const least = sourceWidths ? 0.7 : 0.25; // Safari's canvas doesn't report the height of a formula
+    el.style.padding = `${Math.max(least, m.actualBoundingBoxAscent / 100 - 0.8)}em 0 ${Math.max(least, m.actualBoundingBoxDescent / 100 - 0.2)}em`;
   }
 
   // Safari lays text out by the width of its source, although its canvas knows the typeset width.
@@ -99,8 +100,12 @@
     document.documentElement.classList.toggle('source-widths', sourceWidths);
   }
 
+  // Safari also widens every space a formula swallows, unless its text has a character like this invisible one.
+  const FULL_SHAPING = '\uFE0E';
+
   function fit(el) {
     if (!sourceWidths) return;
+    el.textContent = FULL_SHAPING + el.textContent;
     el.classList.add('fit');
     el.style.setProperty('--fit', `${pen.measureText(el.textContent).width / 100}em`);
   }
@@ -141,7 +146,17 @@
     if (!pen) return;
     pen.font = '100px TexFont';
     findSourceWidths();
+    if (!sourceWidths) return;
     document.querySelectorAll('.tex-inline').forEach(fit);
+    t.value = t.value.replace(/^(?=.)/gm, FULL_SHAPING);
+  });
+
+  // Copied text is the reader's LaTeX, without FULL_SHAPING.
+  document.addEventListener('copy', (e) => {
+    const text = document.activeElement === t ? t.value.slice(t.selectionStart, t.selectionEnd) : String(getSelection());
+    if (!text.includes(FULL_SHAPING)) return;
+    e.clipboardData.setData('text/plain', text.replaceAll(FULL_SHAPING, ''));
+    e.preventDefault();
   });
 
   fileInput.addEventListener('change', async (e) => {
@@ -232,8 +247,9 @@ na\"ive caf\'e, Erd\H{o}s, 50\%, wait\ldots
         t.focus();
         t.setSelectionRange(t.value.length, t.value.length);
         const prefix = t.value && !t.value.endsWith('\n') ? '\n' : '';
-        if (!document.execCommand('insertText', false, prefix + text)) {
-          t.value += prefix + text;
+        const line = prefix + (sourceWidths ? FULL_SHAPING : '') + text;
+        if (!document.execCommand('insertText', false, line)) {
+          t.value += line;
         }
         t.scrollTop = t.scrollHeight;
         document.getElementById('top')?.scrollIntoView({ behavior: 'smooth', block: 'start' });

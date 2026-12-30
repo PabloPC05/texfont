@@ -184,6 +184,8 @@ pre code {
   display: inline-block;
   width: var(--fit);
   white-space: nowrap;
+  /* Makes Safari paint above and below the line, where it otherwise cuts tall formulas off. */
+  text-shadow: 0 3em transparent, 0 -3em transparent;
 }
 
 body.raw-source .fit,
