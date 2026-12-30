@@ -1,6 +1,7 @@
 """Build texfont: an OpenType font that typesets TeX math while it is shaped."""
 import bisect
 import collections
+import functools
 import itertools
 import json
 import re
@@ -16,7 +17,7 @@ from fontTools.misc.psCharStrings import T2CharString, calcSubrBias
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.t2CharStringPen import T2CharStringPen
 from fontTools.pens.transformPen import TransformPen
-from fontTools.ttLib import TTFont, newTable
+from fontTools.ttLib import TTFont, newTable, woff2
 from fontTools.ttLib.tables import otTables as ot
 import uharfbuzz as hb
 
@@ -2483,6 +2484,8 @@ def main(out="dist/texfont"):
     fb.font["GPOS"] = gpos(fb.font)
     print(f"{len(e.order)} glyphs, {len(e.main)} lookups, {sum(len(p) for k, p, _, _ in e.main + e.nested if k in FLAGS)} rules, {time.time()-t0:.1f}s", flush=True)
     fb.save(out + ".otf")
+    # with longer blocks to choose codes for, Brotli makes it 2% smaller
+    woff2.brotli.compress = functools.partial(woff2.brotli.compress, lgblock=24)
     fb.font.flavor = "woff2"
     fb.save(out + ".woff2")
     import os
