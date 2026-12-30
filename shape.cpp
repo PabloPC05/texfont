@@ -1,11 +1,13 @@
 // shape FONT.otf LINES.txt OUT.txt dw|usp : shapes every line with DirectWrite or Uniscribe and writes the glyphs and positions
 #define NOMINMAX
 #include <windows.h>
+#include <d2d1.h>
 #include <dwrite_3.h>
 #include <usp10.h>
 #include <wrl/client.h>
 #include <algorithm>
 #include <chrono>
+#include <cmath>
 #include <cstdio>
 #include <fstream>
 #include <string>
@@ -47,6 +49,23 @@ struct Sink : IDWriteTextRenderer {
   HRESULT __stdcall DrawInlineObject(void*, FLOAT, FLOAT, IDWriteInlineObject*, BOOL, BOOL, IUnknown*) override { return S_OK; }
 };
 
+// The outline of a glyph as DirectWrite draws it
+struct Outline : IDWriteGeometrySink {
+  unsigned long long h = 14695981039346656037ull; int n = 0;
+  void add(int v) { h = (h ^ (unsigned)v) * 1099511628211ull; n++; }
+  void pt(D2D1_POINT_2F p) { add((int)floor(p.x * 8 + .5)); add((int)floor(p.y * 8 + .5)); }
+  HRESULT __stdcall QueryInterface(REFIID, void** p) override { *p = this; return S_OK; }
+  ULONG __stdcall AddRef() override { return 1; }
+  ULONG __stdcall Release() override { return 1; }
+  void __stdcall SetFillMode(D2D1_FILL_MODE) override {}
+  void __stdcall SetSegmentFlags(D2D1_PATH_SEGMENT) override {}
+  void __stdcall BeginFigure(D2D1_POINT_2F p, D2D1_FIGURE_BEGIN) override { add(1); pt(p); }
+  void __stdcall AddLines(const D2D1_POINT_2F* p, UINT32 c) override { for (UINT32 i = 0; i < c; i++) { add(2); pt(p[i]); } }
+  void __stdcall AddBeziers(const D2D1_BEZIER_SEGMENT* p, UINT32 c) override { for (UINT32 i = 0; i < c; i++) { add(3); pt(p[i].point1); pt(p[i].point2); pt(p[i].point3); } }
+  void __stdcall EndFigure(D2D1_FIGURE_END) override { add(4); }
+  HRESULT __stdcall Close() override { return S_OK; }
+};
+
 int wmain(int, wchar_t** a) {
   std::ifstream in(a[2], std::ios::binary); std::ofstream out(a[3], std::ios::binary);
   bool dw = !wcscmp(a[4], L"dw"); std::string line; double ms = 0; int n = 0;
@@ -67,6 +86,16 @@ int wmain(int, wchar_t** a) {
     if (!AddFontResourceExW(a[1], FR_PRIVATE, nullptr)) { fprintf(stderr, "font not added\n"); return 2; }
     HFONT h = CreateFontW(-100, 0, 0, 0, 400, 0, 0, 0, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, 0, 0, 0, L"TexFont");
     SelectObject(dc, h); wchar_t name[100]; GetTextFaceW(dc, 100, name); fwprintf(stderr, L"face %s\n", name);
+  }
+  if (!wcscmp(a[4], L"outlines")) {
+    ComPtr<IDWriteFontFile> file; ComPtr<IDWriteFontFace> face; ComPtr<IDWriteFactory> g; wchar_t full[MAX_PATH]; GetFullPathNameW(a[1], MAX_PATH, full, nullptr);
+    CK(DWriteCreateFactory(DWRITE_FACTORY_TYPE_ISOLATED, __uuidof(IDWriteFactory), (IUnknown**)g.GetAddressOf()));
+    CK(g->CreateFontFileReference(full, nullptr, &file)); IDWriteFontFile* fs[] = {file.Get()}; CK(g->CreateFontFace(DWRITE_FONT_FACE_TYPE_CFF, 1, fs, 0, DWRITE_FONT_SIMULATIONS_NONE, &face));
+    for (int i = 0; i < face->GetGlyphCount(); i++) {
+      UINT16 id = (UINT16)i; Outline o; DWRITE_GLYPH_METRICS m; CK(face->GetDesignGlyphMetrics(&id, 1, &m)); CK(face->GetGlyphRunOutline(1000, &id, nullptr, nullptr, 1, FALSE, FALSE, &o));
+      out << m.advanceWidth << " " << m.leftSideBearing << " " << m.rightSideBearing << " " << o.n << " " << o.h << "\n";
+    }
+    return 0;
   }
   while (std::getline(in, line)) {
     std::wstring w = wide(line); auto t = std::chrono::steady_clock::now(); std::string s;

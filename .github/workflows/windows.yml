@@ -5,6 +5,27 @@ on:
 permissions:
   contents: read
 jobs:
+  same:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - shell: cmd
+        run: |
+          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath`) do call "%%i\VC\Auxiliary\Build\vcvars64.bat"
+          cl /nologo /EHsc /O2 /std:c++17 shape.cpp /link dwrite.lib usp10.lib gdi32.lib
+      - run: pip install -q fonttools
+      - shell: bash
+        run: |
+          python -c "import sys; d=open('lines.txt','rb').read().split(b'\n')[:-1][${{ matrix.part }}::6]; open('part.txt','wb').write(b''.join(x+b'\n' for x in d))"
+          for f in old new; do ./shape.exe $f.otf part.txt $f.txt dw & ./shape.exe $f.otf part.txt $f.out outlines & done; wait
+          python compare.py old.otf new.otf old.txt new.txt part.txt; a=$?
+          python outlines.py; b=$?
+          exit $((a + b))
   time:
     runs-on: windows-latest
     timeout-minutes: 15
