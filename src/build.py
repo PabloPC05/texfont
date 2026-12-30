@@ -2211,12 +2211,15 @@ def main(out="dist/texfont"):
     fb.setupHorizontalMetrics(metricsH)
     fb.setupHorizontalHeader(ascent=1050, descent=-550)
     fb.setupNameTable({"familyName": "TexFont", "styleName": "Regular", "psName": "TexFont-Regular", "fullName": "TexFont",
-                       "uniqueFontIdentifier": "TexFont 1.0", "version": "Version 1.000",
+                       "uniqueFontIdentifier": "TexFont 2.0", "version": "Version 2.000",
                        "licenseDescription": "Outlines from New Computer Modern and Latin Modern. This font is released under the GUST Font License.",
                        "licenseInfoURL": "https://tug.org/fonts/licenses/GUST-FONT-LICENSE.txt",
                        "vendorURL": "https://github.com/theblazehen/texfont"})
     fb.setupOS2(sTypoAscender=1050, sTypoDescender=-550, sTypoLineGap=0, usWinAscent=1050, usWinDescent=550,
                 fsSelection=0xC0, fsType=0, version=4, sxHeight=431, sCapHeight=683)
+    fb.font["head"].fontRevision = 2.0
+    # Without these, Windows takes the font for one without Latin letters, and Word uses Courier New.
+    fb.font["OS/2"].recalcCodePageRanges(fb.font)
     fb.setupPost()
     gsub, gdef = e.build(["ccmp"])
     fb.font["GSUB"], fb.font["GDEF"] = gsub, gdef
