@@ -1141,10 +1141,10 @@ for d in LV0:
     for c in CLASSES:
         mark(f"C_{c}_{d}_0", f"C_{c}_{d}_1", *(f"CS_{c}_{d}_{x}" for x in range(5)))
     for v in range(NV):
-        mark(f"HR_{d}_{v}", f"DR_{d}_{v}", f"HA_{d}_{v}", f"DA_{d}_{v}")
+        mark(f"HR_{d}_{v}", f"DR_{d}_{v}")
     if d:
         for j, v in itertools.product(J, HEX):
-            mark(f"r_{d}_{j}_{v}", f"a_{d}_{j}_{v}_0", f"a_{d}_{j}_{v}_1")
+            mark(f"r_{d}_{j}_{v}")
 
 
 def digits(d, w):
@@ -1437,15 +1437,15 @@ def below(h): return max(600, 167 + HV[h])
 
 def val(f, j, v): return f"{f}_{j}_{v}"
 def anyv(f, j): return {val(f, j, v) for v in HEX}
-def A(d, j, v): return {f"a_{d}_{j}_{v}_0", f"a_{d}_{j}_{v}_1"}
-def Aany(d, j): return set().union(*(A(d, j, v) for v in HEX))
-def total(d, j, v=None): return ({f"r0_{d}_{j}"} if not v else set()) | (Aany(d, j) if v is None else A(d, j, v))
+def A(j, v): return {f"a_{j}_{v}_0", f"a_{j}_{v}_1"}
+def Aany(j): return set().union(*(A(j, v) for v in HEX))
+def total(j, v=None): return ({f"r0_{j}"} if not v else set()) | (Aany(j) if v is None else A(j, v))
 
 
-def fill(d, fams):
-    """Copy the finished running sum of level d into registers next to it."""
+def fill(fams):
+    """Copy the finished running sum of this level into registers next to it."""
     done = [set().union(*(anyv(f, j) for f in fams)) for j in J]
-    rs = [([total(d, j, x)] + [total(d, i) for i in range(j + 1, 3)] + done[:j],
+    rs = [([total(j, x)] + [total(i) for i in range(j + 1, 3)] + done[:j],
            {f"{f}_{j}": val(f, j, x) for f in fams}, []) for j in J for x in HEX]
     e.ctx(rs, tag=f"fill {fams}")
 
@@ -1640,7 +1640,7 @@ def matrix(d):
     # rows: each is lowered by the usual line spacing, or more if it would touch
     e.ctx([([f"RWH_{v}"], {f"SK_{x}": f"SK1_{x}_{v}" for x in range(5)}, []) for v in ROW_STEPS], tag="row height")
     e.ctx([([f"RWD_{u}"], {f"SK1_{x}_{v}": f"SKv_{pitch(x, u, v)}" for x in range(5) for v in ROW_STEPS}, []) for u in ROW_STEPS] +
-          [([], {f"SK1_{x}_{v}": f"SKF_{v}" for x in range(5) for v in ROW_STEPS}, [])], see={f"OP_{d}"}, tag="row skip")
+          [([], {f"SK1_{x}_{v}": f"SKF_{v}" for x in range(5) for v in ROW_STEPS}, [])], see={"OP"}, tag="row skip")
     row_totals()
     size = {f"{x}_{v}": f"{y}_{p}_{v}" for x, y in (("PYh", "HR"), ("PYd", "DR")) for v in range(NV) if f"{x}_{v}" in e.kind}
     e.simple({**size, "PYb": mark(f"BX_{p}")}, "centring")
@@ -1686,6 +1686,45 @@ def matrix(d):
     copy_ahead("Vs", "PO")
 
 
+def registers(d):
+    """Short names for the registers of one level, from measure to boxes done."""
+    return {f"{x}_{d}": x for x in ("OP", "HR0", "DR0")} | \
+        {f"{x}_{d}_{v}": f"{x}_{v}" for x in ("HR", "DR") for v in range(NV)} | \
+        {f"{x}_{d}_{v}": f"{x}_{v}" for x in ("CR", "CE") for v in range(5)} | \
+        {f"r0_{d}_{j}": f"r0_{j}" for j in J} | {f"r_{d}_{j}_{v}": f"r_{j}_{v}" for j in J for v in HEX}
+
+
+totals = {mark(f"{x}_{v}") for x in ("HA", "DA") for v in range(NV)} | {mark(g) for j in J for g in Aany(j)}
+
+
+@shared
+def measure():
+    # running sum of widths, running max of height and depth
+    rs = []
+    for j in J:
+        for a, b in itertools.product(HEX, (0, 1) if j else (0,)):
+            back = [A(j, a)] + [Aany(i) for i in range(j + 1, 3)]
+            for i in range(j):
+                back.append({f"a_{i}_{v}_{b if i == j-1 else k}" for v in HEX for k in (0, 1)})
+            s = a + b
+            rs.append((back, {f"r_{j}_{v}": f"a_{j}_{(v+s) % 16}_{(v+s) // 16}" for v in HEX}, []))
+    rs.append(([], {f"r_{j}_{v}": f"a_{j}_{v}_0" for j in J for v in HEX}, []))
+    rows = {f"{c}_{x}" for c in ("CR", "CE") for x in range(5)}
+    e.ctx(rs, see={"OP"} | rows, tag="sum")
+    for R, X in (("HR", "HA"), ("DR", "DA")):
+        e.ctx([([f"{X}_{a}"], {f"{R}_{v}": f"{X}_{max(a, v)}" for v in range(NV)}, []) for a in range(1, NV)] +
+              [([], {f"{R}_{v}": f"{X}_{v}" for v in range(NV)}, [])], see={"OP", f"{R}0", f"{X}_0"} | rows, tag="max")
+
+
+@shared
+def dimensions():
+    fill(["N", "M", "R", "A", "E", "Q", "H", "X", "CW", "RR", "KW", "BL", "BN"])
+    fill(["U", "RB", "W", "P"])
+    fill(["B", "O"])  # O can follow RB, so it needs its own pass
+    e.ctx([([{f"HA_{v}"} | ({"HR0"} if v == 0 else set())], {f: f"{f}_{v}" for f in ("WH", "NH", "MH", "RH", "AH", "BH", "XH", "OH", "GNH", "GMH")} | {f"RWHr_{x}": f"RWH_{round(max(HV[v], STRUT[x][0]) / VM)}" for x in range(5)}, []) for v in range(NV)], tag="H")
+    e.ctx([([{f"DA_{v}"} | ({"DR0"} if v == 0 else set())], {f: f"{f}_{v}" for f in ("WD", "ND", "MD", "RD", "AD", "BD", "OD", "ODr", "GND", "GMD", "GD")} | {f"RWDr_{x}": f"RWD_{round(max(HV[v], STRUT[x][1]) / VM)}" for x in range(5)}, []) for v in range(NV)], tag="D")
+
+
 for d in reversed(LV):
     p = d - 1
     # after a slanted letter, a superscript drawn second starts further right
@@ -1698,21 +1737,8 @@ for d in reversed(LV):
     tuck = lambda n: {f"Pkm_{p}": [kern(-n)] + digits(d, -n), f"Pkp_{p}": [kern(n)] + digits(d, n)}
     e.ctx([([f"IC_{p}_{n}"], tuck(n), []) for n in slants],
           see=tall(p) | {f"OP_{p}"} | {f"c_{d}_{r_}_{s}" for r_ in CROLES if r_ not in ("sup1", "sub1", "hi1", "lo1") for s in STY} - bare, tag="italic correction")
-    # running sum of widths, running max of height and depth
-    rs = []
-    for j in J:
-        for a, b in itertools.product(HEX, (0, 1) if j else (0,)):
-            back = [A(d, j, a)] + [Aany(d, i) for i in range(j + 1, 3)]
-            for i in range(j):
-                back.append({f"a_{d}_{i}_{v}_{b if i == j-1 else k}" for v in HEX for k in (0, 1)})
-            s = a + b
-            rs.append((back, {f"r_{d}_{j}_{v}": f"a_{d}_{j}_{(v+s) % 16}_{(v+s) // 16}" for v in HEX}, []))
-    rs.append(([], {f"r_{d}_{j}_{v}": f"a_{d}_{j}_{v}_0" for j in J for v in HEX}, []))
-    rows = {f"{c}_{d}_{x}" for c in ("CR", "CE") for x in range(5)}
-    e.ctx(rs, see={f"OP_{d}"} | rows, tag=f"sum {d}")
-    for R, X in (("HR", "HA"), ("DR", "DA")):
-        e.ctx([([f"{X}_{d}_{a}"], {f"{R}_{d}_{v}": f"{X}_{d}_{max(a, v)}" for v in range(NV)}, []) for a in range(1, NV)] +
-              [([], {f"{R}_{d}_{v}": f"{X}_{d}_{v}" for v in range(NV)}, [])], see={f"OP_{d}", f"{R}0_{d}", f"{X}_{d}_0"} | rows, tag=f"max {d}")
+    e.simple({name: mark(short) for name, short in registers(d).items()}, "measure this level")
+    measure()
 
     # closing braces emit the box's layout program, registers still blank
     m = {}
@@ -1785,18 +1811,14 @@ for d in reversed(LV):
             m[f"c_{d}_{r1}_{s}"] = ["TWO", own_, "AH", "AD"] + PH("A") + ["Vx", "Vu", f"{x}_{s}"]
             m[f"c_{d}_{r2}_{s}"] = [own_, "AH", "AD"] + PH("E") + PH("Y") + ["Vx", "Vu"] + un + ss + PH("W") + [f"{x}_{s}"]
     for x in range(5):
-        m[f"CR_{d}_{x}"] = PH("RR") + [f"RWHr_{x}", f"SK_{x}", "YC", f"RWDr_{x}", "VS"]
-        m[f"CE_{d}_{x}"] = PH("RR") + [f"RWHr_{x}", f"SK_{x}", "YC", f"RWDr_{x}", "TV", "PY"]
+        m[f"CR_{x}"] = PH("RR") + [f"RWHr_{x}", f"SK_{x}", "YC", f"RWDr_{x}", "VS"]
+        m[f"CE_{x}"] = PH("RR") + [f"RWHr_{x}", f"SK_{x}", "YC", f"RWDr_{x}", "TV", "PY"]
     m[f"PC_{d}"] = PH("PO")
     for r in [*DENS.values(), "ub", "ob", "ubd", "obd", "rad", "overline", "underline", "xra", "xla", *(f"ar_{a}" for a in S.AROUND)]:
         for s in STY:
             m[f"c_{d}_{r}_{s}"] = [*m[f"c_{d}_{r}_{s}"], bx]
     e.simple(m, "close boxes")
-    fill(d, ["N", "M", "R", "A", "E", "Q", "H", "X", "CW", "RR", "KW", "BL", "BN"])
-    fill(d, ["U", "RB", "W", "P"])
-    fill(d, ["B", "O"])  # O can follow RB, so it needs its own pass
-    e.ctx([([{f"HA_{d}_{v}"} | ({f"HR0_{d}"} if v == 0 else set())], {f: f"{f}_{v}" for f in ("WH", "NH", "MH", "RH", "AH", "BH", "XH", "OH", "GNH", "GMH")} | {f"RWHr_{x}": f"RWH_{round(max(HV[v], STRUT[x][0]) / VM)}" for x in range(5)}, []) for v in range(NV)], tag="H")
-    e.ctx([([{f"DA_{d}_{v}"} | ({f"DR0_{d}"} if v == 0 else set())], {f: f"{f}_{v}" for f in ("WD", "ND", "MD", "RD", "AD", "BD", "OD", "ODr", "GND", "GMD", "GD")} | {f"RWDr_{x}": f"RWD_{round(max(HV[v], STRUT[x][1]) / VM)}" for x in range(5)}, []) for v in range(NV)], tag="D")
+    dimensions()
 
     matrix(d)
     # --- a brace is at least BRACE wide; it and what it covers are centred on each other
@@ -1921,7 +1943,7 @@ for d in reversed(LV):
 
     # --- accents: halve the width, centre, come back
     # over a lone character they follow its slant, and scripts ignore them
-    lone = [f"OP_{d}", {f"HR0_{d}"}, {f"HA_{d}_{v}" for v in range(NV)}]
+    lone = ["OP", {"HR0"}, {f"HA_{v}" for v in range(NV)}]
     e.ctx([([*lone, f"IC_{d}_{n}"], {"ICa": [mark(f"HX_{p}"), mark(f"IC_{p}_{n}")]}, []) for n in range(2, 100) if f"IC_{d}_{n}" in e.kind] +
           [([*lone, mark(f"HX_{d}"), f"IC_{d}_{n}"], {"ICa": [f"HX_{p}", f"IC_{p}_{n}"]}, []) for n in range(2, 100) if f"IC_{d}_{n}" in e.kind] +
           [(lone, {"ICa": f"HX_{p}"}, []), ([*lone, f"HX_{d}"], {"ICa": f"HX_{p}"}, []), ([], {"ICa": bx}, [])], see={mark(f"BX_{d}")}, tag="lone character")
@@ -1962,6 +1984,7 @@ for d in reversed(LV):
         done.update({f"{f}_{v}": "nul" for v in range(NV)})
     done.update(dict.fromkeys(("NB", "YB", "TH_40", "TH_34", "TH_28", "TH_24"), "nul"))
     done.update({f"RS_{v}": "nul" for v in range(NRS)} | {f"RE_{k}": "nul" for k in range(KROOM)})
+    done.update(dict.fromkeys(totals | set(registers(d).values()), "nul"))
     e.simple(done, "boxes done")
 
     # --- scripts: shift by the nucleus' height or depth
@@ -2220,6 +2243,8 @@ def order_glyphs(e, outline, reused):
     nin = collections.Counter()
     for x in e.main:
         k, p, m, t_ = e.main[x[1]] if x[0] == "same" else x
+        if t_ == "sweep up":  # takes every mark, whatever its use
+            continue
         gs = p if k == "simple" else {q[0] for q in p} if k == "liga" else set().union(*(r[1] for r in p))
         for g in gs:
             nin[g] += 1
