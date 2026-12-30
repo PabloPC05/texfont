@@ -10,6 +10,7 @@ import unicodedata
 from fontTools.fontBuilder import FontBuilder
 from fontTools.misc.transform import Transform
 from fontTools.otlLib import builder as ob
+from fontTools.misc.psCharStrings import T2CharString, calcSubrBias
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.t2CharStringPen import T2CharStringPen
 from fontTools.pens.transformPen import TransformPen
@@ -2036,15 +2037,75 @@ e.ctx([([set(seen) - {t(c) for c in "/=~"}], {t("~"): tname(0xA0)}, [{*seen, "nu
 
 
 # =============================================================================
+# Output
+# =============================================================================
+# Up to here every piece moves the pen, often backwards, and Pango turns such
+# moves around. So each piece now hangs from the one before it, as an accent
+# hangs from its letter, and the formula pays for its width once, at the end.
+# The width is added up in five hex digits, as a two's complement number.
+PIECES = [*SHOWN, "nul"]
+MOVE = {g: exits.get(g, (advance[g], 0)) for g in PIECES}
+# No marks are left in the text by now, so their glyphs can be used again.
+slots = []
+
+
+def slot(it=(g for g in e.order if e.kind[g] == 3 and g not in outline and g[0] != "z")):
+    slots.append(next(it))
+    return slots[-1]
+
+
+pad = slot()
+digit = {(j, v): slot() for j in range(5) for v in HEX}
+total = {(j, v, c): slot() for j in range(5) for v in HEX for c in (0, 1)}
+sign = [slot(), slot()]
+FITS, BELOW, OVER = (slot() for _ in range(3))  # the width so far: in range, negative, too big for five digits
+hung = {g: slot() for g in PIECES}
+
+
+def pay(units):
+    """Blank glyphs that are this wide together."""
+    big, rest = divmod(units, 1 << 14)
+    for w in {big and 1 << 14, rest} - {0}:
+        if f"pay_{w}" not in e.kind:
+            draw(f"pay_{w}", [], w)
+    return [f"pay_{1 << 14}"] * big + [f"pay_{rest}"] * (rest > 0) or [pad]
+
+
+e.simple({g: [hung[g], *(digit[j, x >> 4*j & 15] for j in range(5)), sign[x < 0]] for g, (x, _) in MOVE.items()}, "hang")
+for j in range(5):
+    e.ctx([(([{total[j, p, c] for c in (0, 1)}] if p is not None else []) + ([{total[j - 1, v, carry] for v in HEX}] if j else []),
+            {digit[j, v]: total[(j, *divmod((p or 0) + v + carry, 16)[::-1])] for v in HEX}, [])
+           for p in [*HEX, None] for carry in ((0, 1) if j else (0,))], base=True, tag="add widths")
+STATE = {FITS: 0, BELOW: -1, OVER: None, None: 0}
+e.ctx([([was] * (was is not None) + [{total[4, v, c] for v in HEX}],
+        {sign[neg]: OVER if STATE[was] is None else {0: FITS, -1: BELOW}.get(STATE[was] + c - neg, OVER) for neg in (0, 1)}, [])
+       for was in STATE for c in (0, 1)], base=True, tag="width in range")
+e.reverse([({FITS: OVER, BELOW: OVER}, [OVER])], base=True, tag="width in range")
+for j in range(5):
+    keep = {total[j, v, c]: digit[j, v] for v in HEX for c in (0, 1)}
+    drop = dict.fromkeys(keep, pad)
+    e.ctx([([], drop, [{BELOW, OVER}]), ([], drop, [set(keep)]), ([], keep, [])], base=True, tag="last width")
+e.simple({digit[j, v]: pay(v << 4*j) for j in range(5) for v in HEX}, "pay")
+e.simple({FITS: pad, BELOW: pad}, "pay")
+# A formula that is too wide to add up goes back to moving the pen.
+e.liga({(pad,) * 5 + (OVER,): OVER, (pad,) * 6: pad}, "tidy")
+e.liga({(hung[g], OVER): g for g in PIECES}, "too wide")
+
+
+# =============================================================================
 # Font file
 # =============================================================================
-def gpos(ids):
-    """Horizontal moves are cursive exits with dx, vertical ones exits with dy."""
+def gpos(font):
+    """Pieces hang from each other. In formulas too wide for that, moves are cursive exits."""
     def anchor(x, y): return ob.buildAnchor(int(x), int(y))
-    chained = {*SHOWN, "nul"}
+    ids = font.getReverseGlyphMap()
+    hang = ob.MarkMarkPosBuilder(font, None)
+    for g, to in [(pad, (0, 0)), *((hung[g], MOVE[g]) for g in PIECES)]:
+        hang.marks[g] = ("piece", anchor(0, 0))
+        hang.baseMarks[g] = {"piece": anchor(*to)}
     cur = ot.Lookup()
     cur.LookupType, cur.LookupFlag = 3, 0
-    att = {g: (anchor(0, 0), anchor(*exits.get(g, (advance[g], 0)))) for g in chained}
+    att = {g: (anchor(0, 0), anchor(*MOVE[g])) for g in PIECES}
     cur.SubTable = [ob.buildCursivePosSubtable(att, ids)]
     cur.SubTableCount = 1
     # kerning for running text, read back from the source font
@@ -2071,8 +2132,21 @@ def gpos(ids):
     kl.SubTableCount = len(kl.SubTable)
     tab = newTable("GPOS")
     # Microsoft's layout for Latin text lists mark as required and doesn't list curs.
-    tab.table = layout_table(ot.GPOS(), [cur, kl], {"curs": [0], "kern": [1], "mark": [0]})
+    tab.table = layout_table(ot.GPOS(), [hang.build(), cur, kl], {"mkmk": [0], "curs": [1], "kern": [2], "mark": [0, 1]})
     return tab
+
+
+def share_outlines(subrs, charstrings):
+    """Keep one copy of each outline that several glyphs draw."""
+    same = {}
+    for c in charstrings:
+        same.setdefault(tuple(c.program[1:-1]), []).append(c)  # without the width and endchar
+    shared = [(body, cs) for body, cs in same.items() if len(cs) > 1 and len(body) > 8]
+    bias = calcSubrBias(shared)
+    for i, (body, cs) in enumerate(shared):
+        subrs.append(T2CharString(program=[*body, "return"], globalSubrs=subrs))
+        for c in cs:
+            c.program[1:-1] = [i - bias, "callgsubr"]
 
 
 def main(out="dist/texfont"):
@@ -2083,18 +2157,20 @@ def main(out="dist/texfont"):
     # 14: contextual lookups skip ids 32512-32767. Heading letters go there, as
     # no contextual rule replaces them.
     quiet = [g for g in e.order if g.startswith(("h0_", "h1_"))][:256]
-    parked = set(quiet)
+    parked, reused = set(quiet), set(slots)
     e.order = [g for g in sorted(e.order, key=lambda g: (g != ".notdef", e.kind[g] == 3)) if g not in parked]
     e.order[32512:32512] = quiet
     # HarfBuzz skips a lookup when no glyph id of the text can be in it, going by
     # a few bits of the id. Keep the macro machine clear of the letters' bits.
     like_text = lambda i: 128 <= i % 4096 < 240
-    spare = {k: [i for i, g in enumerate(e.order) if e.kind[g] == k and g[0] != "z" and not outline.get(g) and g not in parked and g != ".notdef" and not like_text(i)] for k in (1, 3)}
+    spare = {k: [i for i, g in enumerate(e.order) if e.kind[g] == k and g[0] != "z" and not outline.get(g) and g not in parked and g not in reused and g != ".notdef" and not like_text(i)] for k in (1, 3)}
     for i, g in enumerate(e.order):
         if g[0] == "z" and like_text(i):
             j = spare[e.kind[g]].pop()
             e.order[i], e.order[j] = e.order[j], g
     assert len(quiet) == 256 and e.order[32512] == quiet[0]
+    assert max(map(e.order.index, slots)) < 32512
+    ink = outline | {hung[g]: outline[g] for g in PIECES}
     fb = FontBuilder(1000, isTTF=False)
     fb.setupGlyphOrder(e.order)
     fb.setupCharacterMap(cmap)
@@ -2102,7 +2178,7 @@ def main(out="dist/texfont"):
     for g in e.order:
         w = advance.get(g, 0) if g != ".notdef" else 500
         pen = T2CharStringPen(w, None)
-        for part in outline.get(g, []):
+        for part in ink.get(g, []):
             if part[0] == "rect":
                 _, x0, y0, x1, y1 = part
                 pen.moveTo((x0, y0)); pen.lineTo((x1, y0)); pen.lineTo((x1, y1)); pen.lineTo((x0, y1)); pen.closePath()
@@ -2112,6 +2188,7 @@ def main(out="dist/texfont"):
         cs[g] = pen.getCharString()
         metricsH[g] = (w, 0)
     fb.setupCFF("TexFont-Regular", {"FullName": "TexFont"}, cs, {})
+    share_outlines(fb.font["CFF "].cff.GlobalSubrs, cs.values())
     fb.setupHorizontalMetrics(metricsH)
     fb.setupHorizontalHeader(ascent=1050, descent=-550)
     fb.setupNameTable({"familyName": "TexFont", "styleName": "Regular", "psName": "TexFont-Regular", "fullName": "TexFont",
@@ -2124,7 +2201,7 @@ def main(out="dist/texfont"):
     fb.setupPost()
     gsub, gdef = e.build(["ccmp"])
     fb.font["GSUB"], fb.font["GDEF"] = gsub, gdef
-    fb.font["GPOS"] = gpos({g: i for i, g in enumerate(e.order)})
+    fb.font["GPOS"] = gpos(fb.font)
     print(f"{len(e.order)} glyphs, {len(e.main)} + {len(e.pools)} lookups, {sum(len(p) for k, p, _, _ in e.main if k in ('ctx', 'base'))} rules, {time.time()-t0:.1f}s", flush=True)
     fb.save(out + ".otf")
     fb.font.flavor = "woff2"
@@ -2133,6 +2210,8 @@ def main(out="dist/texfont"):
     # what each glyph is made of, for compare.py
     import json
     json.dump({g: [[p[0], p[1], round(p[2][3], 3), p[2][4], p[2][5], round(p[2][0], 3)] if p[0] != "rect" else ["rect", *p[1:]] for p in ps] for g, ps in outline.items() if ps}, open("dist/glyphs.json", "w"))
+    # and which piece each reused glyph stands for, for shape.py
+    json.dump({pad: "pad"} | {h: g for g, h in hung.items()}, open("dist/pieces.json", "w"))
     print({x: os.path.getsize(out + x) for x in (".otf", ".woff2")}, f"{time.time()-t0:.1f}s")
 
 

@@ -63,8 +63,7 @@ Macros run before all that, as their own little machine: `\newcommand` stores th
 - **Seven levels of nesting.** Deeper than that stays as source.
 - **Size.** The OTF is 14 MB, and the WOFF2 is 1.9 MB.
 - **Safari wraps too early.** It measures a line by its source, so it can break a formula that would fit. In your own pages, `white-space: pre` on the text box keeps formulas whole.
-- **It depends on the app.** I've tested Chromium and Firefox, and people report that TextEdit and LibreOffice work too. Windows apps such as Notepad and Word use Microsoft's own text layout, which I haven't tested. If you try another app, please [open an issue](https://github.com/theblazehen/texfont/issues) and say what happened.
-- **GTK apps spread formulas out sideways.** Geany is one. TexFont stacks a fraction by moving back to the left, and GTK's text library, Pango, [turns those moves around](https://github.com/GNOME/pango/blob/main/pango/shape.c).
+- **It depends on the app.** I've tested Chromium, Firefox and Pango, the text library in GTK apps such as Geany. People report that TextEdit and LibreOffice work too. Windows apps such as Notepad and Word use Microsoft's own text layout, which I haven't tested. If you try another app, please [open an issue](https://github.com/theblazehen/texfont/issues) and say what happened.
 
 ## Build it
 
