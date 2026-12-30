@@ -826,7 +826,7 @@ for k in "gilm":
 for l in DOL:
     mark(f"bad_{l}", f"txt_{l}", f"c0_{l}")
 OPENERS = {"m_d": ("T", "d"), "m_do": ("T", "d"), "m_dd": ("D", "dd"), "m_lb": ("D", "lb"), "m_lp": ("T", "lp"), "m_be": ("D", "be")}
-for s, l in set(OPENERS.values()):
+for s, l in dict.fromkeys(OPENERS.values()):
     mark(f"o0_{s}_{l}")
 CLOSERS = {"m_d": "d", "m_dc": "d", "m_dd": "dd", "m_rb": "rb", "m_rp": "rp", "m_ee": "ee"}
 O0 = {f"o0_{s}_{l}" for s, l in OPENERS.values()}
