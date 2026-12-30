@@ -447,7 +447,8 @@ class Engine:
         """The subtables for a group. Every format gives the same result for the same
         work, but for each class-based subtable of a lookup in the feature HarfBuzz
         keeps 1.3 KB of memory, so rules of few glyphs are written as glyphs, and
-        few rules one by one, if `apart`."""
+        few rules one by one, if `apart`. DirectWrite takes longer the more subtables a
+        glyph goes through, so lookups that see the letters are kept in one."""
         args = ids, base_nested, base_pool, base_sp
         runs = []
         for rule in group:
@@ -573,7 +574,8 @@ class Engine:
             if kind == "simple":
                 single = all(isinstance(v, str) for v in payload.values())
                 items = [(k, v if single or not isinstance(v, str) else (v,)) for k, v in payload.items()]
-                return (0, None, self._compile_replace(items, single, ids))
+                # DirectWrite tries every subtable on every glyph that a lookup doesn't ignore
+                return (0x06 if all(self.kind[g] == 3 for g in payload) else 0, None, self._compile_replace(items, single, ids))
             if kind == "liga":
                 keys = sorted(payload, key=lambda k: (ids[k[0]], -len(k), [ids[g] for g in k]))
                 sts = []
@@ -597,7 +599,7 @@ class Engine:
             fl = 0x10 | (0 if kind == "base" else 0x06)
             sts = []
             for group in group_rules(payload if tag.startswith("macros") else self._often_first(payload)):
-                sts += self._compile_ctx(group, ids, base_nested, base_pool, base_sp, apart)
+                sts += self._compile_ctx(group, ids, base_nested, base_pool, base_sp, apart and kind != "base")
             return (fl, ms, sts)
 
         for kind, payload, marks, tag in unique_main:
