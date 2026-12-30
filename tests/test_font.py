@@ -192,14 +192,14 @@ def macros():
 
 def budget():
     """HarfBuzz gives up on a line that takes too much work, and charges long
-    distances. This one takes 97% of what it allows."""
-    s = r"\def\b#1{" + "#1" * 36 + "}$" + r"\b{{\begin{aligned}x&y\end{aligned}}}" * 4 + "$xxx"
+    distances. This one takes 94% of what it allows."""
+    s = r"\def\b#1{" + "#1" * 40 + "}$" + r"\b{{\begin{aligned}x&y\end{aligned}}}" * 4 + "$xxx"
     try:
         got = shape(s)[3]
     except MemoryError:
         got = "out of budget"
-    print("budget:", "ok" if got == 2322 else f"BAD, {got}")
-    return got != 2322
+    print("budget:", "ok" if got == 2579 else f"BAD, {got}")
+    return got != 2579
 
 
 def speed():

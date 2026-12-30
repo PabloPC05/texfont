@@ -326,7 +326,8 @@ class Engine:
         return out, marks
 
     def ctx(self, rules, see=(), base=False, tag=""):
-        """rules: (back, mapping, ahead); first match wins.
+        """rules: (back, mapping, ahead); first match wins. Glyphs mapped to None stay
+        as they are, not even marked as replaced: HarfBuzz hides some characters if nothing did.
 
         Only marks mentioned by a rule or listed in `see` are visible. With
         base=True ordinary (base) glyphs are visible as well.
@@ -373,6 +374,10 @@ class Engine:
                         for g in (list(k) if kind == "liga" else [k]):
                             if g not in self.kind:
                                 raise KeyError(f"{tag}: unknown glyph {g!r}")
+                    if None in m.values():
+                        if kind not in FLAGS or any(v is not None for v in m.values()):
+                            raise ValueError(f"{tag}: a rule of ctx or nested_ctx can keep all its glyphs, or replace them")
+                        continue
                     calls = {v for v in m.values() if isinstance(v, Call)}
                     if not calls:
                         for v in m.values():
@@ -420,6 +425,8 @@ class Engine:
         call = next(iter(mapping.values()))
         if isinstance(call, Call):
             return [(0, base_nested + call.idx)]
+        if call is None:
+            return []
         kind, pi = self._place_subst(mapping, ids)
         li = (base_sp if kind == "sp" else base_pool) + pi
         return [(0, li)]
@@ -564,7 +571,7 @@ class Engine:
             for kind, payload, marks, tag in lst:
                 if kind in ("ctx", "base"):
                     for _, mp, _ in payload:
-                        if not isinstance(next(iter(mp.values())), Call):
+                        if not isinstance(next(iter(mp.values())), (Call, type(None))):
                             self._place_subst(mp, ids)
 
         base_pool = base_nested + n_nested

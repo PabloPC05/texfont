@@ -2124,7 +2124,7 @@ nuls_into_the_piece_before()
 # may be left. Move the spaces of \text into a nul of the piece before them.
 CLOSER = [f"k_{n}" for n in range(-20, 0) if f"k_{n}" in e.kind]  # takes back the slant of a letter before a space
 e.simple({g: [g, "nul"] for g in SHOWN}, "word spaces")
-e.ctx([([to, k], {"nul": "nul"}, []) for to in moved.values() for k in CLOSER] +
+e.ctx([([set(moved.values()), set(CLOSER)], {"nul": "nul"}, [])] +
       [([], {"nul": ["nul", k, to]}, [k, "nul", g]) for g, to in moved.items() for k in CLOSER] +
       [([], {"nul": ["nul", to]}, [g]) for g, to in moved.items()], base=True, tag="word spaces")
 e.ctx([([to], dict.fromkeys([g, *CLOSER], "nul"), []) for g, to in moved.items()] +
@@ -2162,10 +2162,12 @@ def slot(it=(g for g in e.order if e.kind[g] == 3 and g not in outline and g[0] 
 
 
 pad = slot()
-digit = {(j, v): slot() for j in range(5) for v in HEX}
-total = {(j, v, c): slot() for j in range(5) for v in HEX for c in (0, 1)}
-sign = [slot(), slot()]
-FITS, BELOW, OVER = (slot() for _ in range(3))  # the width so far: in range, negative, too big for five digits
+digit = {(j, v): slot() for j in range(4) for v in HEX}
+total = {(j, v, c): slot() for j in range(4) for v in HEX for c in (0, 1)}
+# The highest digit of the width so far, and whether that is in range or negative. OVER: it doesn't fit five digits
+FITS, BELOW = 0, -1
+high = {(v, state): slot() for state in (FITS, BELOW) for v in HEX}
+OVER, EARLY = slot(), slot()  # EARLY: this isn't the end of the formula, or its width is negative
 hung = {g: slot() for g in PIECES}
 
 
@@ -2178,24 +2180,41 @@ def pay(units):
     return [f"pay_{1 << 14}"] * big + [f"pay_{rest}"] * (rest > 0) or [pad]
 
 
-e.simple({g: [hung[g], *(digit[j, x >> 4*j & 15] for j in range(5)), sign[x < 0]] for g, (x, _) in MOVE.items()}, "hang")
-for j in range(5):
-    e.ctx([(([{total[j, p, c] for c in (0, 1)}] if p is not None else []) + ([{total[j - 1, v, carry] for v in HEX}] if j else []),
-            {digit[j, v]: total[(j, *divmod((p or 0) + v + carry, 16)[::-1])] for v in HEX}, [])
-           for p in [*HEX, None] for carry in ((0, 1) if j else (0,))], base=True, tag="add widths")
-STATE = {FITS: 0, BELOW: -1, OVER: None, None: 0}
-e.ctx([([was] * (was is not None) + [{total[4, v, c] for v in HEX}],
-        {sign[neg]: OVER if STATE[was] is None else {0: FITS, -1: BELOW}.get(STATE[was] + c - neg, OVER) for neg in (0, 1)}, [])
-       for was in STATE for c in (0, 1)], base=True, tag="width in range")
-e.reverse([({FITS: OVER, BELOW: OVER}, [OVER])], base=True, tag="width in range")
-for j in range(5):
-    keep = {total[j, v, c]: digit[j, v] for v in HEX for c in (0, 1)}
-    drop = dict.fromkeys(keep, pad)
-    e.ctx([([], drop, [{BELOW, OVER}]), ([], drop, [set(keep)]), ([], keep, [])], base=True, tag="last width")
-e.simple({digit[j, v]: pay(v << 4*j) for j in range(5) for v in HEX}, "pay")
-e.simple({FITS: pad, BELOW: pad}, "pay")
-# A formula that is too wide to add up goes back to moving the pen.
-e.liga({(pad,) * 5 + (OVER,): OVER, (pad,) * 6: pad}, "tidy")
+assert all(abs(x) < 1 << 19 for x, _ in MOVE.values())  # so the highest bit of the highest digit is the sign
+alone = {v: high[v, FITS - (v >> 3)] for v in HEX}  # the highest digit of one piece
+# CoreText puts these glyphs in place of deleted letters if there are enough, and Safari makes a
+# blank that takes the place of a space as wide as a space. One glyph more makes that rare.
+e.simple({g: [hung[g], *(total[j, x >> 4*j & 15, 0] for j in range(4)), alone[x >> 16 & 15], pad] for g, (x, _) in MOVE.items()}, "hang")
+e.liga({(g, pad): g for g in alone.values()}, "hang")
+# A piece adds the widths before it to its own. The first one has nothing to add.
+for j in range(4):
+    e.ctx([([{total[j, p, c] for c in (0, 1)}] + ([{total[j - 1, v, carry] for v in HEX}] if j else []),
+            {total[j, v, 0]: total[(j, *divmod(p + v + carry, 16)[::-1])] if p or carry else None for v in HEX}, [])
+           for p in HEX for carry in ((0, 1) if j else (0,))], base=True, tag="add widths")
+
+
+def highest(so_far, v, carry):
+    if so_far == OVER:
+        return OVER
+    p, state = so_far
+    c, v_ = divmod(p + v + carry, 16)
+    return high.get((v_, state + c - (v >> 3)), OVER)
+
+
+e.ctx([([g, {total[3, v, carry] for v in HEX}], {alone[v]: highest(so_far, v, carry) if so_far != (0, FITS) or carry else None for v in HEX}, []) for carry in (0, 1)
+       for so_far, g in [*high.items(), (OVER, OVER)]], base=True, tag="add widths")
+# If a width doesn't fit, the whole formula goes back to moving the pen.
+e.reverse([(dict.fromkeys(high.values(), OVER), [OVER])], base=True, tag="width in range")
+# Only the last width counts. Windows doesn't run the lookup above, so do this in order.
+ends = {high[v, FITS] for v in HEX}
+e.ctx([([], dict.fromkeys(high.values(), EARLY), [{total[0, v, c] for v in HEX for c in (0, 1)}]), ([], {high[v, BELOW]: EARLY for v in HEX}, [])], base=True, tag="last width")
+for j in (3, 2, 1, 0):
+    e.ctx([([], {total[j, v, c]: digit[j, v] for v in HEX for c in (0, 1)}, [ends if j == 3 else {digit[j + 1, v] for v in HEX}])], base=True,
+          see={OVER, EARLY, *(total[j + 1, v, c] for v in HEX for c in (0, 1) if j < 3)}, tag="last width")
+wide = {v: total[0, v, 0] for v in HEX if v}  # the highest digit takes many glyphs: with a pad after it, none is in the place of a space
+e.simple({**{digit[j, v]: pay(v << 4*j) for j, v in digit}, **{high[v, FITS]: [wide.get(v, pad), pad] for v in HEX}, **dict.fromkeys(total.values(), pad)}, "pay")
+e.simple({g: pay(v << 16) for v, g in wide.items()}, "pay")
+e.liga({(pad,) * 4 + (OVER,): OVER, (pad,) * 4 + (EARLY,): pad, (pad,) * 6: pad}, "tidy")
 e.liga({(hung[g], OVER): g for g in PIECES}, "too wide")
 
 
@@ -2257,7 +2276,7 @@ def share_outlines(subrs, charstrings):
             c.program[wide:-1] = [i - bias, "callgsubr"]
 
 
-def order_glyphs(e, outline, reused):
+def order_glyphs(e, outline, slots):
     """Choose the glyph ids.
 
     Two glyph cache bugs in shipped HarfBuzz versions limit the order. 12: ligature
@@ -2274,7 +2293,7 @@ def order_glyphs(e, outline, reused):
     """
     TEXT_SET = set(TEXT) | {0xFB00, 0xFB01, 0xFB02, 0xFB03, 0xFB04}
     quiet = [g for g in e.order if g.startswith(("h0_", "h1_"))][:256]
-    parked = set(quiet)
+    parked, reused = set(quiet), set(slots)
 
     # how many lookups take each glyph, counting repeats
     nin = collections.Counter()
@@ -2309,7 +2328,7 @@ def order_glyphs(e, outline, reused):
     nonvis_bases = sorted([g for g in other_bases if g[0] != "z" and not outline.get(g)], key=fam_key)
     z_bases = sorted([g for g in other_bases if g[0] == "z"], key=fam_key)
 
-    marks = [g for g in e.order if e.kind[g] == 3 and g not in parked]
+    marks = [g for g in e.order if e.kind[g] == 3 and g not in parked and g not in reused]
     fams = collections.defaultdict(list)
     # The macro machine's marks: HarfBuzz looks a mark up in one step if the marks that a
     # lookup sees span at most 512 ids. So first what the copying of letters sees, then
@@ -2334,7 +2353,7 @@ def order_glyphs(e, outline, reused):
             cold_fams.append(gs)
         else:
             hot_fams.append(gs)
-    cold_pool = [g for gs in cold_fams if reused.isdisjoint(gs) for g in gs]
+    cold_pool = [g for gs in cold_fams for g in gs]
     hot_fams.sort(key=lambda gs: (gs[0][0] == "z", -len(gs), gs[0]))
 
     total = len(e.order)
@@ -2355,12 +2374,11 @@ def order_glyphs(e, outline, reused):
         pos = next_free(pos)
         res[pos] = g
         pos += 1
-    # then, whole, the families of the marks that end up as pieces of the formula
-    for gs in [gs for gs in hot_fams + cold_fams if not reused.isdisjoint(gs)]:
-        for g in gs:
-            pos = next_free(pos)
-            res[pos] = g
-            pos += 1
+    # then the marks that end up as pieces of the formula, in order for the lookups that add their widths
+    for g in slots:
+        pos = next_free(pos)
+        res[pos] = g
+        pos += 1
     assert pos < 32512, f"visible glyphs overflowed 32512: {pos}"
 
     # macro bases, with cold marks in the places they may not take
@@ -2387,8 +2405,6 @@ def order_glyphs(e, outline, reused):
         return True
 
     for gs in hot_fams:
-        if not reused.isdisjoint(gs):
-            continue
         L = len(gs)
         placed = False
         for scan_start in (pos, TXT_LIM):
@@ -2429,7 +2445,7 @@ def order_glyphs(e, outline, reused):
 
 def main(out="dist/texfont"):
     t0 = time.time()
-    order_glyphs(e, outline, set(slots))
+    order_glyphs(e, outline, slots)
     ink = outline | {hung[g]: outline[g] for g in PIECES}
     fb = FontBuilder(1000, isTTF=False)
     fb.setupGlyphOrder(e.order)
@@ -2473,7 +2489,7 @@ def main(out="dist/texfont"):
     # what each glyph is made of, for compare.py
     json.dump({g: [[p[0], p[1], round(p[2][3], 3), p[2][4], p[2][5], round(p[2][0], 3)] if p[0] != "rect" else ["rect", *p[1:]] for p in ps] for g, ps in outline.items() if ps}, open("dist/glyphs.json", "w"))
     # and what each reused glyph stands for, for shape.py and trace.py
-    names = {pad: "pad"} | {h: g for g, h in hung.items()} | {g: f"w_{j}_{v}" for (j, v), g in digit.items()} | {g: f"s_{j}_{v}_{c}" for (j, v, c), g in total.items()}
+    names = {pad: "pad"} | {h: g for g, h in hung.items()} | {g: f"w_{j}_{v}" for (j, v), g in digit.items()} | {g: f"s_{j}_{v}_{c}" for (j, v, c), g in total.items()} | {g: f"s_4_{v}_{-state}" for (v, state), g in high.items()} | {OVER: "over", EARLY: "early"}
     json.dump(names, open("dist/pieces.json", "w"))
     print({x: os.path.getsize(out + x) for x in (".otf", ".woff2")}, f"{time.time()-t0:.1f}s")
 
