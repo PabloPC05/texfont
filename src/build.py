@@ -1901,17 +1901,17 @@ for d in reversed(LV):
     look_back("RH", lambda v: {**{f"Rv_{s}": move(HV[v] + RCLR[s] + RTH[s] / 2) for s in STY},
                                **{f"Rw_{s}": move(-(HV[v] + RCLR[s] + RTH[s] / 2)) for s in STY},
                                **{f"{x}_{s}": f"{y}_{idx(HV[v] + RCLR[s] + 2 * RTH[s])}" for s in STY for x, y in (("OHq", "OHk"),)}})
-    def need(v, s): return v * RSU + RCLR[s] + RTH[s]
-    rs, room = [], []
-    for s in STY:
-        for i in RSTY[s]:
-            tot = RTOT[i]
-            fit = [v for v in range(NRS) if i == len(RTOT) - 1 or need(v, s) <= tot]
-            rs.append(([{f"RS_{v}" for v in fit}], {f"Rz_{s}": f"Rzv_{i}"}, []))
-            for k, vs in itertools.groupby(fit, key=lambda v: min(KROOM - 1, round(max(0, tot - need(v, s)) / 2 / 20))):
-                room.append(([{f"RS_{v}" for v in vs}], {f"Re_{s}": [move(20 * k), f"RE_{k}"]}, [f"Rzv_{i}"]))
-    e.ctx(rs, tag="root size")
-    e.ctx(room, tag="room in the root")
+    def root(v, s):
+        need = v * RSU + RCLR[s] + RTH[s]
+        i = next(i for i in RSTY[s] if i == len(RTOT) - 1 or need <= RTOT[i])
+        return i, min(KROOM - 1, round(max(0, RTOT[i] - need) / 2 / 20))
+    fits = [(v, [root(v, s) for s in STY]) for v in range(NRS)]
+    e.ctx([([{f"RS_{v}" for v in vs}], {f"Rz_{s}": f"Rzv_{i}" for s, i in zip(STY, sizes)}, [])
+           for sizes, vs in groups((v, tuple(i for i, _ in row)) for v, row in fits)], tag="root size")
+    # Re and Rz come together, in the same style, and see the same RS.
+    signs = {f"Rzv_{i}" for i in range(len(RTOT))}
+    e.ctx([([{f"RS_{v}" for v in vs}], {f"Re_{s}": [move(20 * k), f"RE_{k}"] for s, k in zip(STY, rooms)}, [signs])
+           for rooms, vs in groups((v, tuple(k for _, k in row)) for v, row in fits)], tag="room in the root")
     e.ctx([([], {f"Pr_{p}": [kern(rwidth[i])] + digits(p, rwidth[i])}, [f"Rzv_{i}"]) for i in range(len(RTOT))], tag="root indent")
     e.ctx([([f"RE_{k}"], {"Rf": move(-20 * k), **{f"OHk_{v}": f"HR_{p}_{idx(HV[v] + 20 * k)}" for v in range(NV)}, **{f"ODr_{v}": f"DR_{p}_{idx(HV[v] + 20 * k)}" for v in range(NV)}}, [])
            for k in range(KROOM)], tag="room in the root")
