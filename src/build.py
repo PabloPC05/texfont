@@ -1408,7 +1408,7 @@ for s in STY:
     mark(f"QH_{s}", f"QD_{s}")
 for f in ("FH", "FD"):
     for s in range(8):
-        mark(f"{f}_{s}", *(f"{f}t_{s}_{v}" for v in range(NV)))
+        mark(f"{f}_{s}")
 mark("QDn")
 for f in ("QH", "QD"):
     for v in range(NV):
@@ -1642,6 +1642,24 @@ def place_scripts():
     waiting = {g for g in e.kind if g.startswith(("Pu_", "Pl_", "Pl2_"))}
     for rs, see, f in ((rs1, ups, "Pux"), (rs2, downs, "Plx"), (rs3, downs, "Plx2"), (rs4, ups, "Pux2")):
         e.ctx(rs + [([see], {f"{f}_{s}": PX(0) for s in range(8)}, [])], see=see | waiting | ad(range(NV)) | ah(range(NV)) | {"ONE", "TWO"}, tag="script distance")
+
+
+@shared
+def fraction_sizes():
+    for f, first, second, out, shift, axis in (("FH", "NH", "ND", "OH", rnum, AXIS), ("FD", "MD", "MH", "OD", rden, -AXIS)):
+        names, rows, same = {}, {}, {}
+        for s in range(8):
+            floor = DTOT[BDL[s - 4]] / 2 + axis if s > 3 else 0
+            for h in range(NV):
+                row = tuple(idx(max(shift(v, s) + HV[h], floor)) for v in range(NV))
+                # Stacks also read styles 0 and 1, each by its own name.
+                g = f"{f}t_{s}_{h}"
+                if s >= 2:
+                    g = same.setdefault(row, g)
+                names[s, h] = mark(g)
+                rows[g] = row
+        look_back(first, lambda h: {f"{f}_{s}": names[s, h] for s in range(8)})
+        look_back(second, lambda v: {g: f"{out}_{row[v]}" for g, row in rows.items()})
 
 
 @shared
@@ -1884,10 +1902,7 @@ for d in reversed(LV):
     look_back("ND", lambda v: {f"Vn_{s}": move(-rnum(v, s)) for s in range(8)})
     look_ahead("MH", lambda v: {f"Vd_{s}": move(-rden(v, s)) for s in range(8)})
     look_back("MH", lambda v: {f"Vdx_{s}": move(round(rden(v, s)) + round(AXIS * SCALE[s % 4])) for s in range(8)})
-    look_back("NH", lambda v: {f"FH_{s}": f"FHt_{s}_{v}" for s in range(8)})
-    look_back("ND", lambda v: {f"FHt_{s}_{h}": f"OH_{idx(max(rnum(v, s) + HV[h], DTOT[BDL[s - 4]] / 2 + AXIS if s > 3 else 0))}" for s in range(8) for h in range(NV)})
-    look_back("MD", lambda v: {f"FD_{s}": f"FDt_{s}_{v}" for s in range(8)})
-    look_back("MH", lambda v: {f"FDt_{s}_{h}": f"OD_{idx(max(rden(v, s) + HV[h], DTOT[BDL[s - 4]] / 2 - AXIS if s > 3 else 0))}" for s in range(8) for h in range(NV)})
+    fraction_sizes()
 
     # --- one thing over or under another
     G = {k: {f"{k}_{v}" for v in range(NV)} for k in ("GNH", "GMH")}
