@@ -2229,8 +2229,9 @@ def main(out="dist/texfont"):
     # what each glyph is made of, for compare.py
     import json
     json.dump({g: [[p[0], p[1], round(p[2][3], 3), p[2][4], p[2][5], round(p[2][0], 3)] if p[0] != "rect" else ["rect", *p[1:]] for p in ps] for g, ps in outline.items() if ps}, open("dist/glyphs.json", "w"))
-    # and which piece each reused glyph stands for, for shape.py
-    json.dump({pad: "pad"} | {h: g for g, h in hung.items()}, open("dist/pieces.json", "w"))
+    # and what each reused glyph stands for, for shape.py and trace.py
+    names = {pad: "pad"} | {h: g for g, h in hung.items()} | {g: f"w_{j}_{v}" for (j, v), g in digit.items()} | {g: f"s_{j}_{v}_{c}" for (j, v, c), g in total.items()}
+    json.dump(names, open("dist/pieces.json", "w"))
     print({x: os.path.getsize(out + x) for x in (".otf", ".woff2")}, f"{time.time()-t0:.1f}s")
 
 

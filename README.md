@@ -37,20 +37,21 @@ Press Backspace after a formula and its source comes back, so you can edit it an
 
 | Test | Result |
 |---|---|
-| Formulas in 94 recent arXiv papers it wasn't tuned on | 75,142 of 75,148 typeset, the other 6 left as source |
+| Formulas in 94 recent arXiv papers it wasn't tuned on | 82,244 of 82,294 typeset in full (99.94%): 75,142 of 75,148 inline, 7,102 of 7,146 displayed |
 | 418 sample lines in HarfBuzz 10.2, 12.1, 14.2 and 15.0, and in HarfRust 0.16 | The same glyphs in the same places in all five |
-| Shaping a line of 830 characters | 38 ms |
+| Shaping a line of 830 characters | about 45 ms |
 
 "Typeset" means that nothing was left as source, not that every formula was compared with TeX by eye. The papers go through [`flatten.js`](site/flatten.js) first, which puts each paragraph on one line and expands package macros. The [demo page](https://theblazehen.github.io/texfont/) does the same when you open a paper there.
 
 ## How it works
 
-Fonts can carry rules for replacing and moving glyphs. They exist so that `fi` can become a ligature and Arabic letters can join up. TexFont has 158,816 of them, and together they lay out math:
+Fonts can carry rules for replacing and moving glyphs. They exist so that `fi` can become a ligature and Arabic letters can join up. TexFont has about 163,000 of them, and together they lay out math:
 
 1. **Read.** Ligature rules turn `\frac` into one glyph. Contextual rules match up the braces, up to 7 deep, and only accept a formula that is complete.
 2. **Measure.** Every piece carries its width as digits, in base 16. The digits are invisible glyphs.
 3. **Add.** More rules add those digits up, with carries. That's how the font knows how long to draw a fraction bar, and how far back to go to center the numerator over it.
-4. **Draw.** The result is a row of visible glyphs with invisible "move" glyphs in between. They are chained with cursive attachment, the feature that lets Urdu script slope down along a line.
+4. **Draw.** The result is a row of visible glyphs with invisible "move" glyphs in between. Each one hangs from the one before it by mark attachment, the feature that puts an accent on its letter.
+5. **Pay.** Hanging glyphs take up no room, so the text after the formula would land on top of it. The font adds up all the moves, in base 16 again, and ends the formula with blanks of that width.
 
 Macros run before all that, as their own little machine: `\newcommand` stores the body, and each use copies it back in with its arguments.
 
@@ -61,9 +62,9 @@ Macros run before all that, as their own little machine: `\newcommand` stores th
 - **Formulas can't wrap.** If a line breaks in the middle of one, you see its source.
 - **No memory between lines.** A macro works on the line that defines it. There's no equation numbering and no `\ref`, other than what the demo page fills in when it opens a paper.
 - **Seven levels of nesting.** Deeper than that stays as source.
-- **Size.** The OTF is 14 MB, and the WOFF2 is 1.9 MB.
+- **Size.** The OTF is 11 MB, and the WOFF2 is 1.7 MB.
 - **Safari needs help from the page.** It measures a line by its source, so it can break a formula that would fit, and it widens spaces inside math. In your own pages, set `white-space: pre` on the text box and start each line with the invisible character U+FE0E.
-- **It depends on the app.** I've tested Chromium, Firefox and Pango, the text library in GTK apps such as Geany. People report that TextEdit and LibreOffice work too. Windows apps such as Notepad and Word use Microsoft's own text layout, which I haven't tested. If you try another app, please [open an issue](https://github.com/theblazehen/texfont/issues) and say what happened.
+- **It depends on the app.** I've tested Chromium, Firefox, Safari 27 and Pango, the text library in GTK apps such as Geany. People report that TextEdit and LibreOffice work too. Windows apps such as Notepad and Word use Microsoft's own text layout, which I haven't tested. If you try another app, please [open an issue](https://github.com/theblazehen/texfont/issues) and say what happened.
 
 ## Build it
 

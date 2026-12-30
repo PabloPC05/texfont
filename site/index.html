@@ -61,8 +61,8 @@
             Put <span class="tex-inline">$\frac{a}{b}$</span> in any text box set in TexFont and the font typesets it as you type. No JavaScript, and copying gives your LaTeX back.
           </p>
           <div class="hero__actions" data-load style="--d:420ms">
-            <a class="btn btn--primary" href="texfont.otf" download>Download OTF (14&nbsp;MB)</a>
-            <a class="text-link" href="texfont.woff2" download>WOFF2 (1.90&nbsp;MB)</a>
+            <a class="btn btn--primary" href="texfont.otf" download>Download OTF (11&nbsp;MB)</a>
+            <a class="text-link" href="texfont.woff2" download>WOFF2 (1.70&nbsp;MB)</a>
             <button type="button" class="text-link text-link--btn" id="hero-flip-btn">See this page’s source</button>
           </div>
         </div>
@@ -114,7 +114,7 @@ $$\binom{n}{k}=\frac{n!}{k!\,(n-k)!} \qquad f(x)=\frac{1}{1+\frac{1}{1+\frac{1}{
         <div class="sec-head">
           <h2 id="how-title" class="section-heading tex-scope" aria-label="How it works" data-clean-label="How it works" data-reveal>\section{How it works}</h2>
           <p class="sec-head__lead tex-scope" data-reveal style="--rd:70ms">
-            Fonts carry rules for swapping and moving letters. TexFont uses 158,816 of them to lay out math. Here is how <span class="tex-inline">$\frac{a}{b}$</span> becomes a stacked fraction.
+            Fonts carry rules for swapping and moving letters. TexFont uses about 163,000 of them to lay out math. Here is how <span class="tex-inline">$\frac{a}{b}$</span> becomes a stacked fraction.
           </p>
         </div>
 
@@ -147,13 +147,13 @@ $$\binom{n}{k}=\frac{n!}{k!\,(n-k)!} \qquad f(x)=\frac{1}{1+\frac{1}{1+\frac{1}{
                 <span class="diag-glyph">a</span>
                 <span class="diag-eq">width 43 =</span>
                 <span class="reg">2×16</span><span class="reg">11</span>
-                <span class="diag-note">430u · h 190</span>
+                <span class="diag-note">430u · h 301</span>
               </div>
               <div class="diag-metric">
                 <span class="diag-glyph">b</span>
                 <span class="diag-eq">width 35 =</span>
                 <span class="reg">2×16</span><span class="reg">3</span>
-                <span class="diag-note">350u · h 330</span>
+                <span class="diag-note">350u · h 486</span>
               </div>
             </div>
           </article>
@@ -178,11 +178,11 @@ $$\binom{n}{k}=\frac{n!}{k!\,(n-k)!} \qquad f(x)=\frac{1}{1+\frac{1}{1+\frac{1}{
 
           <article class="step-panel" data-reveal style="--rd:230ms">
             <div>
-              <h3 class="step-panel__title">Chain moves with cursive anchors</h3>
-              <p class="step-panel__copy">The font spells out visible glyphs with invisible “move” glyphs between them. Cursive attachment, which fonts have for Arabic and Urdu script, locks each glyph’s exit point onto the next glyph’s entry point, placing everything in 2D.</p>
+              <h3 class="step-panel__title">Hang each piece from the last</h3>
+              <p class="step-panel__copy">The font spells out visible glyphs with invisible “move” glyphs between them. Each one hangs from the one before it by mark attachment, which fonts have for putting an accent on a letter. Hanging glyphs take up no room, so the font adds up the moves and ends with blanks that are as wide as the formula.</p>
             </div>
             <div class="diagram diagram--svg">
-              <svg viewBox="0 0 460 176" width="460" height="176" role="img" aria-label="2D cursive anchor layout: move up 395 to draw a, down to y -345 and right 40 to draw b, up to y +250 for the 430-unit fraction bar, then back to baseline y = 0">
+              <svg viewBox="0 0 460 176" width="460" height="176" role="img" aria-label="How the pieces hang: move up 395 to draw a, down to y -345 and right 40 to draw b, up to y +250 for the 430-unit fraction bar, then back to baseline y = 0">
                 <line x1="16" y1="108" x2="148" y2="108" stroke="#101216" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="4 4"/>
                 <line x1="16" y1="84" x2="148" y2="84" stroke="#21493d" stroke-opacity="0.4" stroke-width="1.5"/>
                 <path d="M28 108 L28 46 L46 46" fill="none" stroke="#21493d" stroke-width="2"/>
@@ -205,13 +205,15 @@ $$\binom{n}{k}=\frac{n!}{k!\,(n-k)!} \qquad f(x)=\frac{1}{1+\frac{1}{1+\frac{1}{
         </div>
 
         <details class="trace-details" data-reveal style="--rd:120ms">
-          <summary>Raw HarfBuzz trace for <code>$\frac{a}{b}$</code> (53 changing lookups, 17 output glyphs)</summary>
+          <summary>Raw HarfBuzz trace for <code>$\frac{a}{b}$</code> (66 changing lookups, 20 output glyphs besides empty ones)</summary>
           <div class="trace-body">
             <pre><code>L0     t_0024 t_005C t_0066 t_0072 t_0061 t_0063 t_007B t_0061 t_007D t_007B t_0062 t_007D t_0024
 L4926  t_0024 c_frac t_007B t_0061 t_007D t_007B t_0062 t_007D t_0024
-L5023  ok_T M_frac o_1_num M_a c_1_num o_1_den M_b c_1_den c0_d
-L5075  ... g1_a r_1_0_11 r_1_1_2 r_1_2_0 HR_1_19 ... g1_b r_1_0_3 r_1_1_2 r_1_2_0 HR_1_33 ...
-L6275  k_12 v_395 g1_a km_0_11 km_1_2 v_-395 v_-345 kp_0_4 g1_b km_0_3 km_1_2 km_0_4 v_595 bar_0_11 bar_1_2 v_-250 k_12</code></pre>
+L4980  ok_T c_frac vo_1_g t_0061 vc_1 vo_1_g t_0062 vc_1 c0_d
+L5077  ... g1_a r_1_0_11 r_1_1_2 r_1_2_0 HR_1_19 ... g1_b r_1_0_3 r_1_1_2 r_1_2_0 HR_1_33 ...
+L6319  k_12 v_395 g1_a km_0_11 km_1_2 v_-395 v_-345 kp_0_4 g1_b km_0_3 km_1_2 km_0_4 v_595 bar_0_11 bar_1_2 v_-250 k_12
+L6346  ... k_12 w_0_4 w_1_10 w_2_2 w_3_0 w_4_0     (4 + 10×16 + 2×256 = 676 units wide)
+L6348  ... k_12 pay_4 pay_160 pay_512</code></pre>
           </div>
         </details>
       </div>
@@ -265,7 +267,7 @@ L6275  k_12 v_395 g1_a km_0_11 km_1_2 v_-395 v_-345 kp_0_4 g1_b km_0_3 km_1_2 km
         <div class="sec-head">
           <h2 id="limits-title" class="section-heading tex-scope" aria-label="What it knows" data-clean-label="What it knows" data-reveal>\section{What it knows}</h2>
           <p class="sec-head__lead" data-reveal style="--rd:70ms">
-            75,142 of 75,148 formulas typeset across 94 unseen arXiv papers; identical output in four HarfBuzz versions and HarfRust.
+            82,244 of 82,294 formulas typeset in full across 94 unseen arXiv papers; identical output in four HarfBuzz versions and HarfRust.
           </p>
         </div>
 
@@ -293,8 +295,8 @@ L6275  k_12 v_395 g1_a km_0_11 km_1_2 v_-395 v_-345 kp_0_4 g1_b km_0_3 km_1_2 km
         <h2 class="footer__heading tex-scope" aria-label="Get TexFont" data-clean-label="Get TexFont">\section{Get TexFont}</h2>
         <p class="footer__lead">Two files, free and open source.</p>
         <div class="footer__btns">
-          <a class="btn btn--inverse" href="texfont.otf" download>Download OTF (14&nbsp;MB)</a>
-          <a class="btn btn--ghost-inv" href="texfont.woff2" download>Download WOFF2 (1.90&nbsp;MB)</a>
+          <a class="btn btn--inverse" href="texfont.otf" download>Download OTF (11&nbsp;MB)</a>
+          <a class="btn btn--ghost-inv" href="texfont.woff2" download>Download WOFF2 (1.70&nbsp;MB)</a>
         </div>
       </div>
 
