@@ -8,7 +8,7 @@ A font that typesets LaTeX as you type. Set a text box in TexFont, type `$\frac{
 
 ## Use it
 
-Install `texfont.otf` and pick it in any app that shapes text with HarfBuzz, or put it on a web page:
+Install `texfont.otf`, choose TexFont as the font in your app ([which apps work](#what-it-cant-do)), and type a formula with its dollar signs. Or put it on a web page:
 
 ```html
 <style>
@@ -63,7 +63,8 @@ Macros run before all that, as their own little machine: `\newcommand` stores th
 - **Seven levels of nesting.** Deeper than that stays as source.
 - **Size.** The OTF is 14 MB, and the WOFF2 is 1.9 MB.
 - **Safari wraps too early.** It measures a line by its source, so it can break a formula that would fit. In your own pages, `white-space: pre` on the text box keeps formulas whole.
-- **I've tested it in Chromium and Firefox.** People report that it also works in TextEdit and LibreOffice. If you try Word or another app, please [open an issue](https://github.com/theblazehen/texfont/issues) and say what happened.
+- **It depends on the app.** I've tested Chromium and Firefox, and people report that TextEdit and LibreOffice work too. Windows apps such as Notepad and Word use Microsoft's own text layout, which I haven't tested. If you try another app, please [open an issue](https://github.com/theblazehen/texfont/issues) and say what happened.
+- **GTK apps spread formulas out sideways.** Geany is one. TexFont stacks a fraction by moving back to the left, and GTK's text library, Pango, [turns those moves around](https://github.com/GNOME/pango/blob/main/pango/shape.c).
 
 ## Build it
 

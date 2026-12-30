@@ -2051,7 +2051,8 @@ def gpos(ids):
     kl.SubTable = ob.buildPairPosGlyphs(pairs, ids)
     kl.SubTableCount = len(kl.SubTable)
     tab = newTable("GPOS")
-    tab.table = layout_table(ot.GPOS(), [cur, kl], {"curs": [0], "kern": [1]})
+    # Microsoft's layout for Latin text lists mark as required and doesn't list curs.
+    tab.table = layout_table(ot.GPOS(), [cur, kl], {"curs": [0], "kern": [1], "mark": [0]})
     return tab
 
 
