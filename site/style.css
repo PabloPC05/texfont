@@ -179,6 +179,27 @@ pre code {
   white-space: nowrap;
 }
 
+/* page.js sets these where the browser lays formulas out by the width of their source */
+.fit {
+  display: inline-block;
+  width: var(--fit);
+  white-space: nowrap;
+}
+
+body.raw-source .fit,
+.source .fit {
+  display: inline;
+  width: auto;
+}
+
+.source-widths body:not(.raw-source) [data-ui] .wb__editor:not(.source) {
+  white-space: pre;
+}
+
+.source-widths main {
+  overflow-x: clip;
+}
+
 body.raw-source .tex-scope {
   letter-spacing: -0.01em;
 }

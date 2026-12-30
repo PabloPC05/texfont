@@ -62,7 +62,8 @@ Macros run before all that, as their own little machine: `\newcommand` stores th
 - **No memory between lines.** A macro works on the line that defines it. There's no equation numbering and no `\ref`, other than what the demo page fills in when it opens a paper.
 - **Seven levels of nesting.** Deeper than that stays as source.
 - **Size.** The OTF is 14 MB, and the WOFF2 is 1.9 MB.
-- **I've tested it in Chromium and Firefox.** Safari, Word and other apps with their own shapers are unknown. If you try one, please [open an issue](https://github.com/theblazehen/texfont/issues) and say what happened.
+- **Safari wraps too early.** It measures a line by its source, so it can break a formula that would fit. In your own pages, `white-space: pre` on the text box keeps formulas whole.
+- **I've tested it in Chromium and Firefox.** People report that it also works in TextEdit and LibreOffice. If you try Word or another app, please [open an issue](https://github.com/theblazehen/texfont/issues) and say what happened.
 
 ## Build it
 

@@ -88,6 +88,23 @@
     el.style.padding = `${Math.max(0.25, m.actualBoundingBoxAscent / 100 - 0.8)}em 0 ${Math.max(0.25, m.actualBoundingBoxDescent / 100 - 0.2)}em`;
   }
 
+  // Safari lays text out by the width of its source, although its canvas knows the typeset width.
+  let sourceWidths = false;
+  function findSourceWidths() {
+    const probe = document.body.appendChild(document.createElement('span'));
+    probe.textContent = '$\\frac{a}{b}$';
+    probe.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;font:100px TexFont';
+    sourceWidths = probe.getBoundingClientRect().width > 2 * pen.measureText(probe.textContent).width;
+    probe.remove();
+    document.documentElement.classList.toggle('source-widths', sourceWidths);
+  }
+
+  function fit(el) {
+    if (!sourceWidths) return;
+    el.classList.add('fit');
+    el.style.setProperty('--fit', `${pen.measureText(el.textContent).width / 100}em`);
+  }
+
   function show(list) {
     blocks = list;
     paper.replaceChildren(
@@ -99,6 +116,7 @@
           d.append(b.text.slice(at, m.index));
           const s = d.appendChild(document.createElement('span'));
           s.textContent = m[0];
+          fit(s);
           at = m.index + m[0].length;
         }
         d.append(b.text.slice(at));
@@ -120,7 +138,10 @@
   }
 
   const ready = document.fonts.load('100px TexFont').then(() => {
-    if (pen) pen.font = '100px TexFont';
+    if (!pen) return;
+    pen.font = '100px TexFont';
+    findSourceWidths();
+    document.querySelectorAll('.tex-inline').forEach(fit);
   });
 
   fileInput.addEventListener('change', async (e) => {
@@ -192,6 +213,7 @@ na\"ive caf\'e, Erd\H{o}s, 50\%, wait\ldots
       const d = document.createElement('div');
       d.textContent = text;
       room(d, text);
+      fit(d);
       shown.appendChild(d);
 
       const srcCell = document.createElement('td');
