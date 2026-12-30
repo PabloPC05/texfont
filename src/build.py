@@ -2246,14 +2246,15 @@ def gpos(font):
 def share_outlines(subrs, charstrings):
     """Keep one copy of each outline that several glyphs draw."""
     same = {}
-    for c in charstrings:
-        same.setdefault(tuple(c.program[1:-1]), []).append(c)  # without the width and endchar
+    for g, c in charstrings.items():
+        wide = 1 if advance.get(g) else 0
+        same.setdefault(tuple(c.program[wide:-1]), []).append((c, wide))  # without the width and endchar
     shared = [(body, cs) for body, cs in same.items() if len(cs) > 1 and len(body) > 8]
     bias = calcSubrBias(shared)
     for i, (body, cs) in enumerate(shared):
         subrs.append(T2CharString(program=[*body, "return"], globalSubrs=subrs))
-        for c in cs:
-            c.program[1:-1] = [i - bias, "callgsubr"]
+        for c, wide in cs:
+            c.program[wide:-1] = [i - bias, "callgsubr"]
 
 
 def order_glyphs(e, outline, reused):
@@ -2435,7 +2436,7 @@ def main(out="dist/texfont"):
         cs[g] = pen.getCharString()
         metricsH[g] = (w, 0)
     fb.setupCFF("TexFont-Regular", {"FullName": "TexFont"}, cs, {})
-    share_outlines(fb.font["CFF "].cff.GlobalSubrs, cs.values())
+    share_outlines(fb.font["CFF "].cff.GlobalSubrs, cs)
     fb.setupHorizontalMetrics(metricsH)
     fb.setupHorizontalHeader(ascent=1050, descent=-550)
     fb.setupNameTable({"familyName": "TexFont", "styleName": "Regular", "psName": "TexFont-Regular", "fullName": "TexFont",
