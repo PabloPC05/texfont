@@ -2018,11 +2018,30 @@ e.simple({g: "nul" for g, k in e.kind.items() if k == 3}, "sweep up")
 for _ in range(3):
     e.liga({("nul",) * n: "nul" for n in range(2, 17)}, "collapse")
 SHOWN = [g for g in e.order if e.kind[g] == 1 and g.startswith(("g0_", "g1_", "g2_", "g3_", "v_", "k_", "kp_", "km_", "bar_", "dl_", "rad_", "acc_", "ar_", "cb_", "fu_", "fd_"))]
-# One nul on each side of every join, so that both halves of it get merged.
-e.simple({"nul": ["nul", "nul"]}, "one cluster")
-e.liga({(g, "nul"): g for g in SHOWN}, "one cluster")
-e.liga({("nul", g): g for g in SHOWN}, "one cluster")
-e.liga({("nul",) * n: "nul" for n in range(2, 5)}, "one cluster")
+WORD_SPACES = [f"g{z}_{ALPH['rm'][' ']}" for z in range(3)]
+moved = {g: draw(f"k_w{g}", [], advance[g]) for g in WORD_SPACES}
+SHOWN += moved.values()
+
+
+def nuls_into_the_piece_before():
+    # A merged glyph counts as coming from its first part.
+    e.liga({("nul",) * n: "nul" for n in range(2, 5)}, "one cluster")
+    e.liga({(g, "nul"): g for g in SHOWN}, "one cluster")
+
+
+# Each piece brings a nul that joins it to the leftovers before it.
+e.simple({g: ["nul", g] for g in SHOWN}, "one cluster")
+nuls_into_the_piece_before()
+# Safari makes every glyph that comes from a space as wide as a space, so none
+# may be left. Move the spaces of \text into a nul of the piece before them.
+CLOSER = [f"k_{n}" for n in range(-20, 0) if f"k_{n}" in e.kind]  # takes back the slant of a letter before a space
+e.simple({g: [g, "nul"] for g in SHOWN}, "word spaces")
+e.ctx([([to, k], {"nul": "nul"}, []) for to in moved.values() for k in CLOSER] +
+      [([], {"nul": ["nul", k, to]}, [k, "nul", g]) for g, to in moved.items() for k in CLOSER] +
+      [([], {"nul": ["nul", to]}, [g]) for g, to in moved.items()], base=True, tag="word spaces")
+e.ctx([([to], dict.fromkeys([g, *CLOSER], "nul"), []) for g, to in moved.items()] +
+      [([to, "nul", "nul"], {g: "nul"}, []) for g, to in moved.items()], base=True, tag="word spaces")
+nuls_into_the_piece_before()
 
 # --- text niceties, once formulas are out of the way ---
 for n, cp in (("ff", 0xFB00), ("fi", 0xFB01), ("fl", 0xFB02), ("ffi", 0xFB03), ("ffl", 0xFB04)):
