@@ -1112,17 +1112,38 @@ def own(r, s):
 CROLES = ["ord", "inD", "inT", "inS", "inU", "lr", "num1", "den", "sup", "sub", "sup1", "sub1", "sup2", "sub2", "rad", "overline",
           "hi", "lo", "hi1", "lo1", "hi2", "lo2", "underline", "ub", "ob", "ubn1", "ubd", "obn1", "obd", "xra", "xla", *(x for n in NUMS[1:] for x in (NUM1[n], DENS[n]))] + \
     [f"acc_{a}" for a in [*S.ACCENTS, *S.WIDE]] + [f"ar_{a}" for a in S.AROUND] + [f"mat_{x}" for x in TABLES] + CELLS
+
+
+def opened(d, r, s):
+    # A cell has its own style. A matrix, style switch, frame or brace
+    # only needs to know whether the outer atom is in a script.
+    if r in CELLS:
+        s = 0
+    elif r.startswith(("mat_", "in")) or r in ("ar_boxed", "ub", "ob", "ubn", "obn"):
+        s = int(s >= SC)
+    return f"o_{d}_{r}_{s}"
+
+
+def closed(d, r, s):
+    # The next atom sees the parent's style on the closing brace.
+    if r in CELLS:
+        _, x, k = r.split("_")
+        r = f"col_{MAT[x][1](int(k))}_{k}"
+    elif r.startswith("in"):
+        r = "in"
+    return f"c_{d}_{r}_{s}"
+
+
 for d in LV:
-    for r in set(ROLES + CROLES):
-        for s in STY:
-            mark(f"o_{d}_{r}_{s}", f"c_{d}_{r}_{s}")
+    for s in STY:
+        mark(*(opened(d, r, s) for r in ROLES), *(closed(d, r, s) for r in CROLES))
 for d in LV:
     rs = []
     for s in STY:
         parents = ({f"ok_{'DT'[s]}"} if s < 2 else set()) if d == 1 else \
-            {f"o_{d-1}_{r}_{p}" for r in ROLES for p in STY if own(r, p) == s}
-        rs.append(([parents], {**{f"o_{d}_{r}": f"o_{d}_{r}_{s}" for r in ROLES},
-                               **{f"c_{d}_{r}": f"c_{d}_{r}_{s}" for r in CROLES}}, []))
+            {opened(d-1, r, p) for r in ROLES for p in STY if own(r, p) == s}
+        rs.append(([parents], {**{f"o_{d}_{r}": opened(d, r, s) for r in ROLES},
+                               **{f"c_{d}_{r}": closed(d, r, s) for r in CROLES}}, []))
     e.ctx(rs, tag="styles")
 
 # =============================================================================
@@ -1190,11 +1211,11 @@ for d, s in itertools.product(LV0, STY):
     if d == 0:
         if s > T:
             continue
-        see = {f"ok_{'DT'[s]}"} | {f"c_1_{r}_{s}" for r in CROLES}
+        see = {f"ok_{'DT'[s]}"} | {closed(1, r, s) for r in CROLES}
     else:
-        see = {f"o_{d}_{r}_{p}" for r in ROLES for p in STY if own(r, p) == s}
+        see = {opened(d, r, p) for r in ROLES for p in STY if own(r, p) == s}
         if d < DEPTH:
-            see |= {f"c_{d+1}_{r}_{s}" for r in CROLES}
+            see |= {closed(d+1, r, s) for r in CROLES}
     m = {}
     for n, cls in tokens.items():
         z = 3 if s == D and (n, 3) in metrics else SIZE[s]
@@ -1258,21 +1279,21 @@ for d, s in itertools.product(LV, STY):
         m[f"o_{d}_{r}_{s}"] = [cmark("r", p, s), kern(25)] + digits(p, 25) + [mark("Px")] + z
     m[f"o_{d}_underline_{s}"] = [cmark("o", p, s)] + z
     for r in ("ub", "ob"):
-        m[f"o_{d}_{r}_{s}"] = [cmark("p", p, s)] + PH("BS") + z
-        m[f"o_{d}_{r}n_{s}"] = [cmark("p", p, s)] + PH("S") + PH("BS") + z
+        m[opened(d, r, s)] = [cmark("p", p, s)] + PH("BS") + z
+        m[opened(d, r + "n", s)] = [cmark("p", p, s)] + PH("S") + PH("BS") + z
         m[f"o_{d}_{r}d_{s}"] = z
     for a, (cls, pre, _) in S.AROUND.items():
-        m[f"o_{d}_ar_{a}_{s}"] = [cmark(cls, p, s)] + affix(pre, p, s) + z
-    m[f"o_{d}_ar_boxed_{s}"] = [cmark("o", p, s), kern(FBOX)] + z + digits(d, 2 * FBOX)
+        m[opened(d, "ar_" + a, s)] = [cmark(cls, p, s)] + affix(pre, p, s) + z
+    m[opened(d, "ar_boxed", s)] = [cmark("o", p, s), kern(FBOX)] + z + digits(d, 2 * FBOX)
     for x, (_, _, before, _) in TABLES.items():
-        m[f"o_{d}_mat_{x}_{s}"] = [cmark("o", p, s)] + ([kern(before)] + digits(p, before) if before else []) + [mark("PY0")] + z
+        m[opened(d, "mat_" + x, s)] = [cmark("o", p, s)] + ([kern(before)] + digits(p, before) if before else []) + [mark("PY0")] + z
     for x, (n, al, gap, cs) in MAT.items():
         for k in range(n):
             g = round(gap(k) * SCALE[cs]) if k else 0
-            m[f"o_{d}_cell_{x}_{k}_{s}"] = ([mark(f"PC_{d}")] if al(k) != "l" else []) + z + ([kern(g)] + digits(d, g) if g else []) + \
+            m[opened(d, f"cell_{x}_{k}", s)] = ([mark(f"PC_{d}")] if al(k) != "l" else []) + z + ([kern(g)] + digits(d, g) if g else []) + \
                 ([cmark("o", d, cs)] if x in "ae" and k else [])
     for r in ("ord", "inD", "inT", "inS", "inU"):
-        m[f"o_{d}_{r}_{s}"] = [cmark("o", p, s)] + z
+        m[opened(d, r, s)] = [cmark("o", p, s)] + z
     m[f"o_{d}_lr_{s}"] = [cmark("i", p, s)] + z
     m[f"o_{d}_rad_{s}"] = [cmark("o", p, s), mark(f"Pr_{p}")] + z
     m[f"o_{d}_overline_{s}"] = [cmark("o", p, s)] + z
@@ -1293,7 +1314,7 @@ CRAMP = {"ubd", "sub", "sub2", "lo", "lo2", "den", "bden", "dden", "tden", "rad"
 for d in LV:
     mark(*(f"CF_{x}_{b}" for x in (d - 1, d) for b in (0, 1)))
     # restating the parent's mark lets the next group at this level see it too
-    op = {(b, up): {f"o_{d}_{r}_{s}": [f"o_{d}_{r}_{s}", f"CF_{d}_{0 if r in CELLS else 1 if r in CRAMP else b}", f"CF_{d-1}_{up}"] for r in ROLES for s in STY} for b, up in ((0, 0), (1, 1))}
+    op = {(b, up): {opened(d, r, s): [opened(d, r, s), f"CF_{d}_{0 if r in CELLS else 1 if r in CRAMP else b}", f"CF_{d-1}_{up}"] for r in ROLES for s in STY} for b, up in ((0, 0), (1, 1))}
     e.ctx([([f"CF_{d-1}_1"], op[1, 1], []), ([], op[0, 0], [])], see={f"CF_{d-1}_0"}, tag="cramped styles")
 for f in ("Pux", "Pux2", "Plx", "Plx2"):
     mark(*(f"{f}_{s}" for s in range(8)))
@@ -1304,7 +1325,7 @@ e.simple(m, "open boxes")
 for d in LV0:
     seeC = {f"C_{c}_{d}_{b}" for c in CLASSES for b in "01"}
     stop = {f"OP_{d}"}
-    ends = {f"c_{d}_{r}_{s}" for r in CROLES for s in STY} if d else C0
+    ends = {closed(d, r, s) for r in CROLES for s in STY} if d else C0
     tob = {f"C_b_{d}_{b}": f"C_o_{d}_{b}" for b in "01"}
     e.ctx([([stop | {f"C_{c}_{d}_{b}" for c in "bprOu" for b in "01"}], tob, []),
            ([], tob, [ends | {f"C_{c}_{d}_{b}" for c in "rcu" for b in "01"}])], see=seeC | stop | ends, tag="unary minus")
@@ -1736,7 +1757,7 @@ for d in reversed(LV):
     slants = [n for n in range(2, 100) if f"IC_{p}_{n}" in e.kind]
     tuck = lambda n: {f"Pkm_{p}": [kern(-n)] + digits(d, -n), f"Pkp_{p}": [kern(n)] + digits(d, n)}
     e.ctx([([f"IC_{p}_{n}"], tuck(n), []) for n in slants],
-          see=tall(p) | {f"OP_{p}"} | {f"c_{d}_{r_}_{s}" for r_ in CROLES if r_ not in ("sup1", "sub1", "hi1", "lo1") for s in STY} - bare, tag="italic correction")
+          see=tall(p) | {f"OP_{p}"} | {closed(d, r_, s) for r_ in CROLES if r_ not in ("sup1", "sub1", "hi1", "lo1") for s in STY} - bare, tag="italic correction")
     e.simple({name: mark(short) for name, short in registers(d).items()}, "measure this level")
     measure()
 
@@ -1750,12 +1771,12 @@ for d in reversed(LV):
         box = PH("O")
         m[f"c_{d}_ord_{s}"] = box + ["OH", "OD", mark("ICa"), mark("SWa")]
         for r in ("inD", "inT", "inS", "inU"):
-            m[f"c_{d}_{r}_{s}"] = box + ["OH", "OD", bx]
+            m[closed(d, r, s)] = box + ["OH", "OD", bx]
         for x, (*_, after) in TABLES.items():
             m[f"c_{d}_mat_{x}_{s}"] = PH("KW") + box + ([kern(after)] + digits(p, after) if after else [])
         for x, (n, al, *_ ) in MAT.items():
             for k in range(n):
-                m[f"c_{d}_cell_{x}_{k}_{s}"] = PH("CW") + [f"n{k}_{j}" for j in reversed(J)] + [f"w{k}_{j}" for j in reversed(J)] + PH("V") + \
+                m[closed(d, f"cell_{x}_{k}", s)] = PH("CW") + [f"n{k}_{j}" for j in reversed(J)] + [f"w{k}_{j}" for j in reversed(J)] + PH("V") + \
                     {"l": [], "r": PH("Vs"), "c": PH("Vm")}[al(k)] + PH("q") + ["OH", "OD"]
         m[f"c_{d}_lr_{s}"] = box + ["OH", "OD", f"LZ_{own('lr', s)}"]
         m[f"c_{d}_num1_{s}"] = PH("N") + ["NH", "ND"] + PH("Sb") + [f"Vn_{s}", f"Vd_{s}"] + PH("T")
