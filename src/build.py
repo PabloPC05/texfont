@@ -2311,8 +2311,20 @@ def order_glyphs(e, outline, reused):
 
     marks = [g for g in e.order if e.kind[g] == 3 and g not in parked]
     fams = collections.defaultdict(list)
-    for g in marks:
-        fk = fam_key(g)
+    # The macro machine's marks: HarfBuzz looks a mark up in one step if the marks that a
+    # lookup sees span at most 512 ids. So first what the copying of letters sees, then
+    # everything but the letters, and then each family of letters.
+    copied = frozenset().union(*(m for _, _, m, t_ in e.nested if t_ == "macros"))
+    assert len(copied) <= 512
+    size = collections.Counter(g.split("_")[0] for g in marks if g[0] == "z")
+    for i, g in enumerate(marks):
+        head = g.split("_")[0]
+        if g[0] != "z":
+            fk = fam_key(g)
+        elif g in copied:
+            fk = ("z copied", i)
+        else:
+            fk = (f"z {head}" if size[head] > 50 and g not in ("zm_o", "zm_c") else "z rest", i)
         fams[fk[0]].append((fk[1], g))
     hot_fams, cold_fams = [], []
     for fn in sorted(fams):

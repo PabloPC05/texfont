@@ -12,7 +12,7 @@ has just left. The copy point is one of two marks, and each pass turns it into t
 
 The line is kept in families of glyphs, one glyph per character in each:
     zm_ text    zb_ a definition's text, unread    zV_ under the cursor    zts_ read
-    zW_ read, in a pass that also copies it
+    zW_ just read, until the pass that copies it is over
     za1_ .. an argument, unread    zV1_ .. under that argument's cursor
 Structural braces are the characters "o" and "c", and "p" keeps a \\\\cdot apart
 from a letter that is pasted after it.
@@ -72,8 +72,8 @@ def install(e, chars, others, t, phases=10, name=14, body=96, nargs=4, arg=48, d
     hs1, hs2, hbo, hbc, hq, hqc, hh, nend, c1, c2, wb, zz, spent = \
         (letter("z" + n) for n in "hs1 hs2 hbo hbc hq hqc hh nend c1 c2 wb zz as".split())
     zh, zn = e.base("zzh"), e.base("zzn")
-    NB, NBa, BO, BOa, BOs, BC, BCh, BCw, VE, VEw, S, Sq, Sr, Sl, SITE, Rq, SX, SXk, RX, ao, acl, spd, SG, zx, bh = \
-        (mark("z" + n) for n in "NB NBa BO BOa BOs BC BCh BCw VE VEw S Sq Sr Sl SITE Rq SX SXk RX ao acl spd SG zx bh".split())
+    NB, NBa, BO, BOa, BOs, BC, BCh, BCw, VE, VEw, S, S1, Sq, Sr, Sf, SITE, Rq, SX, SXk, RX, ao, acl, spd, SG, zx, bh = \
+        (mark("z" + n) for n in "NB NBa BO BOa BOs BC BCh BCw VE VEw S S1 Sq Sr Sf SITE Rq SX SXk RX ao acl spd SG zx bh".split())
     kws = [w + st for w, ty in KEYWORDS.items() for st in ([""] if ty == "df" else ["*", ""])]
     Kw = {f: {w: mark(f"zK{f}_{i}") for i, w in enumerate(kws)} for f in "tbvardh"}
     type_ = {w: KEYWORDS[w.rstrip("*")] for w in kws}
@@ -200,28 +200,33 @@ def install(e, chars, others, t, phases=10, name=14, body=96, nargs=4, arg=48, d
     # appends the letter it leaves. HarfBuzz charges by distance, and measures it wrong in a
     # pass that also makes the line longer: the end of a definition gets its mark in between.
     # In a body that can't be read to its end the cursor is lost, and that letter is the last.
+    # A use keeps S1 if it never got a second letter, and Sf if the body was too long for it:
+    # both end up as an ellipsis.
     def move(left, leftp, ended, close, *points):
         return [([], {**{V[x]: left[x] for x in XS}, **{P["Vp"][j]: leftp[j] for j in N}}, [])] + list(points) + \
                [([read | vals(W) | vals(P["Wp"]) | {NBa, BOs}], {**{b[x]: V[x] for x in XS}, **{P["bp"][j]: P["Vp"][j] for j in N}, nend: ended, BC: close}, [])]
 
-    def append(point, after, cursor, params=(), then=()):
-        return ([([cursor[x], *then], {point: [m[x], after]}, []) for x in likely] +
-                [([params[j], *then], {point: [m["p"], H[j], after]}, []) for j in params])
+    def append(points, after, cursor, params=()):
+        rules = [([cursor[x]], dict.fromkeys(points, [m[x], after]), []) for x in likely]
+        rules[8:8] = [  # parameters are as common as the first letters
+            ([params[j]], dict.fromkeys(points, [m["p"], H[j], after]), []) for j in params]
+        return rules
 
     def finish(end, *points):
         return ([end], {x: m["p"] for x in points}, [])
 
     step(scan, move(s, P["sp"], VE, [VE, BC]), see={VE})
-    step(ctx, [finish(VE, S), *append(S, Sq, V, P["Vp"])])
+    step(ctx, [finish(VE, S), *append([S], S1, V, P["Vp"])])
     loop(prog[-2:-1], 2)
-    moved = vals(V) | vals(P["Vp"]) | {VEw, BCw}
-    last = ([], {Sl: e.nested_ctx([finish(VE, Sl)], tag="macros")}, [])
-    for x, y in ((Sq, Sr), (Sr, Sq)):
-        copy = e.nested_ctx([finish(VE, x), *append(x, y, W, P["Wp"], [moved]), *append(x, Sl, W, P["Wp"])], tag="macros")
-        step(scan, move(W, P["Wp"], VEw, BCw, ([], {x: copy}, []), last), see={VE})
-        step(e.simple, {VEw: VE, BCw: [VE, BC]}, "macros")
+    # Every call looks back for the letter in W, over the whole line and once per rule. So W
+    # has only the letter just left, and the calls see nothing else of the text.
+    left = {**{W[x]: s[x] for x in XS}, **{P["Wp"][j]: P["sp"][j] for j in N}}
+    for x, y in (((S1, Sq), Sr), ((Sr,), Sq)):
+        copy = e.nested_ctx([finish(VE, *x), *append(x, y, W, P["Wp"])], tag="macros")
+        step(scan, move(W, P["Wp"], VEw, BCw, ([], dict.fromkeys(x, copy), [])), see={VE})
+        step(e.simple, {VEw: VE, BCw: [VE, BC], **left}, "macros")
     loop(prog[-4:], body // 2 - 1)
-    step(ctx, [finish(VE, Sq, Sl), *append(Sq, Sr, V, P["Vp"])])
+    step(ctx, [finish(VE, Sq, Sr), *append([Sq], Sf, V, P["Vp"])])
 
     # Copy the arguments. The cursors stay in a pass of their own: a use to the left would
     # make the line longer before them.
@@ -230,14 +235,14 @@ def install(e, chars, others, t, phases=10, name=14, body=96, nargs=4, arg=48, d
     for x, y in ((H, Hq), (Hq, H)):
         move()
         for j in N:
-            step(ctx, [finish(VEj[j], x[j]), *append(x[j], y[j], Va[j])])
+            step(ctx, [finish(VEj[j], x[j]), *append([x[j]], y[j], Va[j])])
     loop(prog[-2 * (len(N) + 1):], arg // 2)
 
     # put the definition back together, and forget the rest
     step(scan, [([], {NBa: NB, BOs: BO, **{na[j]: nd[j] for j in N}}, []),
                 ([{NB} | {b[x] for x in LX}], {**{s[x]: b[x] for x in LX}, **{f[x]: b[x] for f in (V, W) for x in LX}, VE: nend}, []),
                 ([{BO} | vals(m)], {**{f[x]: m[x] for f in (s, V, W, b) for x in XS}, **{P[f][j]: [m["23"], m[f"3{j}"]] for f in P for j in N}, VE: zx}, [])])
-    step(e.simple, {**{x: zx for x in [SG, zz, bh, spent, SXk, RX, spd, *vals(A), *vals(VEj), *vals(E), *anyR]}, **{x: m["2026"] for x in [S, Sq, Sr, *vals(H), *vals(Hq)]},
+    step(e.simple, {**{x: zx for x in [SG, zz, bh, spent, SXk, RX, spd, *vals(A), *vals(VEj), *vals(E), *anyR]}, **{x: m["2026"] for x in [S, S1, Sf, *vals(H), *vals(Hq)]},
                     **{x: bs for x in vals(site)}, **{f[x]: m[x] for f in (k, K, d) for x in LX}, wb: bs, **{x: zx for j in N for x in [*vals(a[j]), *vals(Va[j])]},
                     **{Kw["r"][w]: Kw["v"][w] for w in kws}, **{Kw["a"][w]: Kw["d"][w] for w in kws}, **unlabel, ao: m["o"], acl: m["c"]}, "macros")
     for _ in range(phases - 1):
