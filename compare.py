@@ -1,7 +1,10 @@
 """compare.py old.otf new.otf old.txt new.txt lines.txt : the same glyphs, by name, at the same places?"""
-import re, sys
+import json, re, sys
 from fontTools.ttLib import TTFont
-o, n = (TTFont(p, lazy=True).getGlyphOrder() for p in sys.argv[1:3])
+def order(p):
+    J = json.load(open(p[:-4] + ".json"))
+    return [J.get(g, g) for g in TTFont(p, lazy=True).getGlyphOrder()]
+o, n = map(order, sys.argv[1:3])
 A, B = (open(p).read().split("\n")[:-1] for p in sys.argv[3:5])
 L = open(sys.argv[5], encoding="utf8", newline="\n").read().split("\n")[:-1]
 def names(s, order):
