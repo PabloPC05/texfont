@@ -344,9 +344,10 @@ class Engine:
         self.nested.append(("base" if base else "ctx", out, marks, tag))
         return Call(idx)
 
-    def reverse(self, rules, base=False, tag=""):
-        """Right-to-left single substitution: (mapping, ahead) with what follows already done."""
-        out, marks = [], set()
+    def reverse(self, rules, base=False, tag="", see=()):
+        """Right-to-left single substitution: (mapping, ahead) with what follows
+        already done. As in ctx, see lists any other marks that must be visible."""
+        out, marks = [], set(see)
         for mapping, ahead in rules:
             ahead = [fs(a) for a in ahead]
             out.append(([], dict(mapping), ahead))
