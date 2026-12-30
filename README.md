@@ -37,7 +37,7 @@ Press Backspace after a formula and its source comes back, so you can edit it an
 
 | Test | Result |
 |---|---|
-| Formulas in 94 recent arXiv papers it wasn't tuned on | 75,142 of 75,148 typeset, the other 6 left as source |
+| Formulas in 94 recent arXiv papers it wasn't tuned on | 82,244 of 82,294 typeset in full (99.94%): 75,142 of 75,148 inline, 7,102 of 7,146 displayed |
 | 418 sample lines in HarfBuzz 10.2, 12.1, 14.2 and 15.0, and in HarfRust 0.16 | The same glyphs in the same places in all five |
 | Shaping a line of 830 characters | 38 ms |
 
@@ -63,7 +63,7 @@ Macros run before all that, as their own little machine: `\newcommand` stores th
 - **Seven levels of nesting.** Deeper than that stays as source.
 - **Size.** The OTF is 14 MB, and the WOFF2 is 1.9 MB.
 - **Safari needs help from the page.** It measures a line by its source, so it can break a formula that would fit, and it widens spaces inside math. In your own pages, set `white-space: pre` on the text box and start each line with the invisible character U+FE0E.
-- **It depends on the app.** I've tested Chromium and Firefox, and people report that TextEdit and LibreOffice work too. Windows apps such as Notepad and Word use Microsoft's own text layout, which I haven't tested. If you try another app, please [open an issue](https://github.com/theblazehen/texfont/issues) and say what happened.
+- **It depends on the app.** I've tested Chromium, Firefox and Safari 27, and people report that TextEdit and LibreOffice work too. Windows apps such as Notepad and Word use Microsoft's own text layout, which I haven't tested. If you try another app, please [open an issue](https://github.com/theblazehen/texfont/issues) and say what happened.
 - **GTK apps spread formulas out sideways.** Geany is one. TexFont stacks a fraction by moving back to the left, and GTK's text library, Pango, [turns those moves around](https://github.com/GNOME/pango/blob/main/pango/shape.c).
 
 ## Build it
