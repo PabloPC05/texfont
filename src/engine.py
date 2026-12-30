@@ -274,9 +274,13 @@ def spec_ctx2(cov_gids, back_cd, in_cd, ahead_cd, class_sets):
             lambda o, ns=n_sets: struct.pack(f">HHHHHH{ns}H", 2, o[0], o[1], o[2], o[3], ns, *o[4:]))
 
 
+# what a ctx lookup ignores: base glyphs (2) and the letters of the macro machine (4)
+FLAGS = {"ctx": 6, "text": 2, "base": 0}
+
+
 class Engine:
     def __init__(self):
-        self.kind = {}  # glyph -> 1 base / 3 mark
+        self.kind = {}  # glyph -> 1 base / 2 ligature / 3 mark
         self.order = [".notdef"]
         self.kind[".notdef"] = 1
         self.main = []  # (kind, payload, filter, tag)
@@ -296,6 +300,15 @@ class Engine:
         for n in names:
             if n not in self.kind:
                 self.kind[n] = 1
+                self.order.append(n)
+        return names[0]
+
+    def letter(self, *names):
+        """The letters of the macro machine. They are no ligatures: with a class
+        apart, a lookup can skip them, or see them and skip the rest of the text."""
+        for n in names:
+            if n not in self.kind:
+                self.kind[n] = 2
                 self.order.append(n)
         return names[0]
 
@@ -323,7 +336,15 @@ class Engine:
             for x in back + ahead:
                 seen |= x
         marks = frozenset(g for g in seen if self.kind[g] == 3)
-        return out, marks
+        if not base:
+            text = {g for g in seen if self.kind[g] == 2}
+            if any(self.kind[g] == 1 for g in seen):
+                raise ValueError("rules with ordinary glyphs need base=True")
+            if text:
+                if len(text) != sum(k == 2 for k in self.kind.values()):
+                    raise ValueError("a lookup sees all the letters of the macro machine or none")
+                return out, marks, "text"
+        return out, marks, "base" if base else "ctx"
 
     def ctx(self, rules, see=(), base=False, tag=""):
         """rules: (back, mapping, ahead); first match wins. Glyphs mapped to None stay
@@ -332,17 +353,17 @@ class Engine:
         Only marks mentioned by a rule or listed in `see` are visible. With
         base=True ordinary (base) glyphs are visible as well.
         """
-        out, marks = self._prep_ctx(rules, see, base)
+        out, marks, kind = self._prep_ctx(rules, see, base)
         if out:
-            self.main.append(("base" if base else "ctx", out, marks, tag))
+            self.main.append((kind, out, marks, tag))
 
     def nested_ctx(self, rules, see=(), base=False, tag=""):
         """A ctx lookup that only runs where a rule calls it: return the Call."""
-        out, marks = self._prep_ctx(rules, see, base)
+        out, marks, kind = self._prep_ctx(rules, see, base)
         if not out:
             raise ValueError(f"{tag}: a call to no rules")
         idx = len(self.nested)
-        self.nested.append(("base" if base else "ctx", out, marks, tag))
+        self.nested.append((kind, out, marks, tag))
         return Call(idx)
 
     def reverse(self, rules, base=False, tag="", see=()):
@@ -382,7 +403,7 @@ class Engine:
                     if not calls:
                         for v in m.values():
                             check_val(v, tag)
-                    elif kind not in ("ctx", "base") or len(calls) > 1 or not all(isinstance(v, Call) for v in m.values()):
+                    elif kind not in FLAGS or len(calls) > 1 or not all(isinstance(v, Call) for v in m.values()):
                         raise ValueError(f"{tag}: a rule of ctx or nested_ctx can make one call, and nothing else")
 
     def _place_subst(self, mapping, ids):
@@ -569,7 +590,7 @@ class Engine:
         # fill the pools first: rules need the numbers of the lookups after them
         for lst in (unique_main, self.nested):
             for kind, payload, marks, tag in lst:
-                if kind in ("ctx", "base"):
+                if kind in FLAGS:
                     for _, mp, _ in payload:
                         if not isinstance(next(iter(mp.values())), (Call, type(None))):
                             self._place_subst(mp, ids)
@@ -583,7 +604,8 @@ class Engine:
                 single = all(isinstance(v, str) for v in payload.values())
                 items = [(k, v if single or not isinstance(v, str) else (v,)) for k, v in payload.items()]
                 # DirectWrite tries every subtable on every glyph that a lookup doesn't ignore
-                return (0x06 if all(self.kind[g] == 3 for g in payload) else 0, None, self._compile_replace(items, single, ids))
+                kinds = {self.kind[g] for g in payload}
+                return (0 if 1 in kinds else 2 if 2 in kinds else 6, None, self._compile_replace(items, single, ids))
             if kind == "liga":
                 keys = sorted(payload, key=lambda k: (ids[k[0]], -len(k), [ids[g] for g in k]))
                 sts = []
@@ -604,11 +626,10 @@ class Engine:
                     subs = [ids[mapping[g]] for g in sorted(mapping, key=ids.get)]
                     sts.append(spec_reverse(cov_g, ah_c, subs))
                 return (fl, ms, sts)
-            fl = 0x10 | (0 if kind == "base" else 0x06)
             sts = []
             for group in group_rules(payload if tag.startswith("macros") else self._often_first(payload)):
                 sts += self._compile_ctx(group, ids, base_nested, base_pool, base_sp, apart and kind != "base")
-            return (fl, ms, sts)
+            return (0x10 | FLAGS[kind], ms, sts)
 
         for kind, payload, marks, tag in unique_main:
             compiled.append(compile_one(kind, payload, marks, tag))
@@ -634,7 +655,7 @@ class Engine:
         total = sum(len(compiled[i][2]) for i in at)
         if total >= limit:
             copies = collections.Counter(main_at)
-            joined = {i: compile_one(*x, False) for i, x in enumerate(unique_main) if x[0] in ("ctx", "base")}
+            joined = {i: compile_one(*x, False) for i, x in enumerate(unique_main) if x[0] in FLAGS}
             saved = {i: len(compiled[i][2]) - len(x[2]) for i, x in joined.items()}
             for i in sorted(filter(saved.get, saved), key=lambda i: (-saved[i] / min(8, len(joined[i][2])), copies[i])):
                 if total < limit:

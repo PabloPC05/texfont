@@ -33,17 +33,23 @@ def install(e, chars, others, t, phases=10, name=14, body=96, nargs=4, arg=48, d
     if body < 4 or arg < 2 or body % 2 or arg % 2:
         raise ValueError("letters are copied in pairs: body and arg must be even, body at least 4 and arg at least 2")
     mark = e.mark
-    text, restore = set(), {}
+    text, taken, restore = set(), set(), {}
 
     def letter(g):
         text.add(g)
+        return e.letter(g)
+
+    def part(g):
+        # the text of a definition or argument that a cursor reads, and what stops it: the
+        # passes that move the cursor see it, and skip the letters of the ordinary text
+        taken.add(g)
         return mark(g)
 
     def temporary(g):
         # Restoring these letters needs a left context. In a broken definition
         # (e.g. \def\a!#1) a parameter can be left behind. Give any survivors
         # their original names and base class when we return to ordinary text.
-        tmp = letter("zt" + g[1:])
+        tmp = part("zt" + g[1:])
         restore[tmp] = e.base(g)
         return tmp
 
@@ -58,22 +64,22 @@ def install(e, chars, others, t, phases=10, name=14, body=96, nargs=4, arg=48, d
         return {x: glyph(f"z{f}_{x}") for x in xs}
     m = family("m", [x for x in XS if x not in "oc"], letter)
     m["o"], m["c"] = mark("zm_o"), mark("zm_c")
-    Y = {f"{cp:X}": letter(f"zm_{cp:X}") for cp in others}
-    b, V, W, s = family("b", XS, letter), family("V", XS, mark), family("W", XS, mark), family("s", XS, temporary)
+    Y = {f"{cp:X}": part(f"zm_{cp:X}") for cp in others}
+    b, V, W, s = family("b", XS, part), family("V", XS, mark), family("W", XS, mark), family("s", XS, temporary)
     Nn, G = (family(f, LX, mark) for f in ("N", "G"))
     Gq, g, d, k, K = (family(f, LX, letter) for f in ("Gq", "g", "d", "k", "K"))
-    a = {j: family(f"a{j}", XS, letter) for j in N}
+    a = {j: family(f"a{j}", XS, part) for j in N}
     Va = {j: family(f"V{j}", XS, mark) for j in N}
     A, E, VEj, H, Hq = ({j: mark(f"z{f}{j}") for j in N} for f in ("A", "E", "VE", "H", "Hq"))
     P = {f: family(f, N, temporary if f in ("bp", "sp") else mark) for f in ("bp", "Vp", "Wp", "sp")}
     nd, na = {j: mark(f"znd_{j}") for j in N}, {j: mark(f"zna_{j}") for j in N}
     site, R = {j: mark(f"zsite_{j}") for j in range(nargs + 1)}, {j: mark(f"zR_{j}") for j in N}
     lo, lc = {j: mark(f"zlo_{j}") for j in range(1, depth + 2)}, {j: mark(f"zlc_{j}") for j in range(1, depth + 2)}
-    hs1, hs2, hbo, hbc, hq, hqc, hh, nend, c1, c2, wb, zz, spent = \
-        (letter("z" + n) for n in "hs1 hs2 hbo hbc hq hqc hh nend c1 c2 wb zz as".split())
+    hs1, hs2, hbo, hbc, hq, hqc, hh, c1, c2, wb, zz = (letter("z" + n) for n in "hs1 hs2 hbo hbc hq hqc hh c1 c2 wb zz".split())
+    nend, spent = part("znend"), part("zas")
     zh, zn = e.base("zzh"), e.base("zzn")
-    NB, NBa, BO, BOa, BOs, BC, BCh, BCw, VE, VEw, S, S1, Sq, Sr, Sf, SITE, Rq, SX, SXk, RX, ao, acl, spd, SG, zx, bh = \
-        (mark("z" + n) for n in "NB NBa BO BOa BOs BC BCh BCw VE VEw S S1 Sq Sr Sf SITE Rq SX SXk RX ao acl spd SG zx bh".split())
+    NB, NBa, BO, BOa, BOs, BC, BCh, BCw, VE, VEw, S, S1, Sq, Sr, Sf, SITE, Rq, SX, SXk, RX, ao, acl, spd, SG, zx, bh, bhx = \
+        (mark("z" + n) for n in "NB NBa BO BOa BOs BC BCh BCw VE VEw S S1 Sq Sr Sf SITE Rq SX SXk RX ao acl spd SG zx bh bhx".split())
     kws = [w + st for w, ty in KEYWORDS.items() for st in ([""] if ty == "df" else ["*", ""])]
     Kw = {f: {w: mark(f"zK{f}_{i}") for i, w in enumerate(kws)} for f in "tbvardh"}
     type_ = {w: KEYWORDS[w.rstrip("*")] for w in kws}
@@ -89,14 +95,14 @@ def install(e, chars, others, t, phases=10, name=14, body=96, nargs=4, arg=48, d
         e.ctx(rules, see, tag="macros")
 
     def scan(rules, see=(), base=False):
-        """Read the text of definitions and uses. All its letters are marks, so
-        these passes can skip ordinary text altogether. Conversion below starts
+        """Read the text of definitions and uses. All its letters have a class
+        of their own, so these passes skip ordinary text. Conversion below starts
         at a keyword and stops at the first unreadable glyph. To reach another
         converted glyph across such a gap one would have to cross a keyword,
         which stays visible throughout. Setup and cleanup still see the
         ordinary glyphs. The reverse lookup also keeps them as it skips keywords.
         """
-        e.ctx(rules, {*see, *text, m["o"], m["c"], BC, *Kall}, base, "macros")
+        e.ctx(rules, {*see, *text, *taken, m["o"], m["c"], BC, *Kall}, base, "macros")
 
     # --- set up: only a line with a definition ever leaves its ordinary glyphs
     e.liga({tuple(lit("\\" + w)): Kw["t"][w] for w in kws}, "macros")
@@ -154,9 +160,11 @@ def install(e, chars, others, t, phases=10, name=14, body=96, nargs=4, arg=48, d
 
     step(ctx, [([kst("v") | kst("a")], {x: x for x in kst("v")}, []), ([], {Kw["v"][w]: Kw["a"][w] for w in kws}, [])])
     step(ctx, [([kst("a")], {NB: NBa}, []), ([{NBa} | vals(na)], {**{nd[j]: na[j] for j in N}, BO: BOa}, [])], see=Kall | {NB, BO} | vals(nd))
+    # a body is read up to a # before any of these
+    stuck = {m[x] for x in XS if x not in ("o", "c", "23") and m[x] not in digits}
     inbody = {BOa} | vals(b) | vals(P["bp"])
-    step(scan, [([bh], {**{x: P["bp"][j] for x, j in digits.items()}, hash_: b["23"]}, []), ([inbody], {hash_: bh}, []), ([inbody], {m[x]: b[x] for x in XS if x != "23"}, []),
-                ([c1], {bs: c2}, []), ([], {bs: c1}, [])], see={BC})
+    step(scan, [([bh], {**{x: P["bp"][j] for x, j in digits.items()}, hash_: b["23"]}, []), ([inbody], {hash_: bhx}, [stuck]), ([inbody], {hash_: bh}, []), ([inbody], {m[x]: b[x] for x in XS if x != "23"}, []),
+                ([c1], {bs: c2}, []), ([], {bs: c1}, [])], see={BC, bhx})
     read = vals(s) | vals(P["sp"])
 
     adv = step(scan, [([], {**{V[x]: s[x] for x in XS}, **{P["Vp"][j]: P["sp"][j] for j in N}}, []),
@@ -168,7 +176,7 @@ def install(e, chars, others, t, phases=10, name=14, body=96, nargs=4, arg=48, d
                       ([VE], {G[x]: K[x] for x in LX}, []), ([cur], {f[x]: d[x] for f in (Nn, G) for x in LX}, [])])
     loop([adv, cmp_], name)
     found = vals(k) | vals(K)
-    step(lambda: e.reverse([({g[x]: k[x] for x in LX} | {c1: SITE}, [found])], base=True, see=text, tag="macros"))
+    step(lambda: e.reverse([({g[x]: k[x] for x in LX} | {c1: SITE}, [found])], base=True, see=text | taken, tag="macros"))
     letters = {f[x]: m[x] for f in (Nn, G, Gq, g, d) for x in LX}
     step(e.simple, {**letters, c1: bs, c2: bs, BOa: BOs}, "macros")
     step(ctx, [([na[j]], {SITE: site[j]}, []) for j in N] + [([NBa], {SITE: site[0]}, [])])
@@ -206,6 +214,9 @@ def install(e, chars, others, t, phases=10, name=14, body=96, nargs=4, arg=48, d
         return [([], {**{V[x]: left[x] for x in XS}, **{P["Vp"][j]: leftp[j] for j in N}}, [])] + list(points) + \
                [([read | vals(W) | vals(P["Wp"]) | {NBa, BOs}], {**{b[x]: V[x] for x in XS}, **{P["bp"][j]: P["Vp"][j] for j in N}, nend: ended, BC: close}, [])]
 
+    # It sees the letters of the definitions and all that can cut a body short, but no ordinary text.
+    unread = {*vals(b), *vals(s), *vals(P["bp"]), *vals(P["sp"]), *vals(Y), bhx, nend, VE, BC, m["o"], m["c"], *Kall}
+
     def append(points, after, cursor, params=()):
         rules = [([cursor[x]], dict.fromkeys(points, [m[x], after]), []) for x in likely]
         rules[8:8] = [  # parameters are as common as the first letters
@@ -215,7 +226,7 @@ def install(e, chars, others, t, phases=10, name=14, body=96, nargs=4, arg=48, d
     def finish(end, *points):
         return ([end], {x: m["p"] for x in points}, [])
 
-    step(scan, move(s, P["sp"], VE, [VE, BC]), see={VE})
+    step(ctx, move(s, P["sp"], VE, [VE, BC]), see=unread)
     step(ctx, [finish(VE, S), *append([S], S1, V, P["Vp"])])
     loop(prog[-2:-1], 2)
     # Every call looks back for the letter in W, over the whole line and once per rule. So W
@@ -223,14 +234,14 @@ def install(e, chars, others, t, phases=10, name=14, body=96, nargs=4, arg=48, d
     left = {**{W[x]: s[x] for x in XS}, **{P["Wp"][j]: P["sp"][j] for j in N}}
     for x, y in (((S1, Sq), Sr), ((Sr,), Sq)):
         copy = e.nested_ctx([finish(VE, *x), *append(x, y, W, P["Wp"])], tag="macros")
-        step(scan, move(W, P["Wp"], VEw, BCw, ([], dict.fromkeys(x, copy), [])), see={VE})
+        step(ctx, move(W, P["Wp"], VEw, BCw, ([], dict.fromkeys(x, copy), [])), see=unread)
         step(e.simple, {VEw: VE, BCw: [VE, BC], **left}, "macros")
     loop(prog[-4:], body // 2 - 1)
     step(ctx, [finish(VE, Sq, Sr), *append([Sq], Sf, V, P["Vp"])])
 
     # Copy the arguments. The cursors stay in a pass of their own: a use to the left would
     # make the line longer before them.
-    move = lambda: step(scan, [([], {Va[j][x]: spent for j in N for x in XS}, []),
+    move = lambda: step(ctx, [([], {Va[j][x]: spent for j in N for x in XS}, []),
                                ([{spent} | vals(A)], {**{a[j][x]: Va[j][x] for j in N for x in XS}, **{E[j]: VEj[j] for j in N}}, [])])
     for x, y in ((H, Hq), (Hq, H)):
         move()
@@ -239,10 +250,9 @@ def install(e, chars, others, t, phases=10, name=14, body=96, nargs=4, arg=48, d
     loop(prog[-2 * (len(N) + 1):], arg // 2)
 
     # put the definition back together, and forget the rest
-    step(scan, [([], {NBa: NB, BOs: BO, **{na[j]: nd[j] for j in N}}, []),
-                ([{NB} | {b[x] for x in LX}], {**{s[x]: b[x] for x in LX}, **{f[x]: b[x] for f in (V, W) for x in LX}, VE: nend}, []),
-                ([{BO} | vals(m)], {**{f[x]: m[x] for f in (s, V, W, b) for x in XS}, **{P[f][j]: [m["23"], m[f"3{j}"]] for f in P for j in N}, VE: zx}, [])])
-    step(e.simple, {**{x: zx for x in [SG, zz, bh, spent, SXk, RX, spd, *vals(A), *vals(VEj), *vals(E), *anyR]}, **{x: m["2026"] for x in [S, S1, Sf, *vals(H), *vals(Hq)]},
+    step(scan, [([{NB, NBa} | {b[x] for x in LX}], {**{s[x]: b[x] for x in LX}, **{f[x]: b[x] for f in (V, W) for x in LX}, VE: nend}, []),
+                ([{BO, BOs} | vals(m)], {**{f[x]: m[x] for f in (s, V, W, b) for x in XS}, **{P[f][j]: [m["23"], m[f"3{j}"]] for f in P for j in N}, VE: zx}, [])])
+    step(e.simple, {NBa: NB, BOs: BO, **{na[j]: nd[j] for j in N}, **{x: zx for x in [SG, zz, bh, bhx, spent, SXk, RX, spd, *vals(A), *vals(VEj), *vals(E), *anyR]}, **{x: m["2026"] for x in [S, S1, Sf, *vals(H), *vals(Hq)]},
                     **{x: bs for x in vals(site)}, **{f[x]: m[x] for f in (k, K, d) for x in LX}, wb: bs, **{x: zx for j in N for x in [*vals(a[j]), *vals(Va[j])]},
                     **{Kw["r"][w]: Kw["v"][w] for w in kws}, **{Kw["a"][w]: Kw["d"][w] for w in kws}, **unlabel, ao: m["o"], acl: m["c"]}, "macros")
     for _ in range(phases - 1):

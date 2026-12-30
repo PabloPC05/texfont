@@ -22,7 +22,7 @@ import uharfbuzz as hb
 
 import symbols as S
 import macros
-from engine import Engine, layout_table
+from engine import FLAGS, Engine, layout_table
 
 UNIT = 10  # horizontal resolution, font units
 
@@ -2100,7 +2100,7 @@ for d in reversed(LV):
     e.ctx([([pl], {n: move(-y) for n, y in px.items()}, []), ([], {n: move(y) for n, y in px.items()}, [])], see=set(pu), tag="extra shifts")
     e.simple(done, "scripts done")
 
-e.simple({g: "nul" for g, k in e.kind.items() if k == 3}, "sweep up")
+e.simple({g: "nul" for g, k in e.kind.items() if k != 1}, "sweep up")
 # Collapse the leftovers with ligatures. That also merges each formula into a
 # single cluster, so carets and selections treat it as one wide character.
 for _ in range(3):
@@ -2328,7 +2328,7 @@ def order_glyphs(e, outline, slots):
     nonvis_bases = sorted([g for g in other_bases if g[0] != "z" and not outline.get(g)], key=fam_key)
     z_bases = sorted([g for g in other_bases if g[0] == "z"], key=fam_key)
 
-    marks = [g for g in e.order if e.kind[g] == 3 and g not in parked and g not in reused]
+    marks = [g for g in e.order if e.kind[g] != 1 and g not in parked and g not in reused]
     fams = collections.defaultdict(list)
     # The macro machine's marks: HarfBuzz looks a mark up in one step if the marks that a
     # lookup sees span at most 512 ids. So first what the copying of letters sees, then
@@ -2481,7 +2481,7 @@ def main(out="dist/texfont"):
     gsub, gdef = e.build(["ccmp"])
     fb.font["GSUB"], fb.font["GDEF"] = gsub, gdef
     fb.font["GPOS"] = gpos(fb.font)
-    print(f"{len(e.order)} glyphs, {len(e.main)} lookups, {sum(len(p) for k, p, _, _ in e.main + e.nested if k in ('ctx', 'base'))} rules, {time.time()-t0:.1f}s", flush=True)
+    print(f"{len(e.order)} glyphs, {len(e.main)} lookups, {sum(len(p) for k, p, _, _ in e.main + e.nested if k in FLAGS)} rules, {time.time()-t0:.1f}s", flush=True)
     fb.save(out + ".otf")
     fb.font.flavor = "woff2"
     fb.save(out + ".woff2")
