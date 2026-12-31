@@ -1,0 +1,1512 @@
+$\begin{pmatrix}1&2\\3&4\end{pmatrix}$
+$\begin{pmatrix}a+b&2\\3&c+d+e\end{pmatrix}$
+$\begin{pmatrix}1&0&0\\0&100&0\\0&0&1\end{pmatrix}$
+$\begin{cases}x&y>0\\-x+1&y\le0\end{cases}$
+$\begin{aligned}a&=b+c\\d+e&=f\\g&=h\\i+j+k&=l\end{aligned}$
+\def\R{\mathbb{R}}$x\in\R$
+\newcommand{\norm}[1]{\lVert #1\rVert}$\norm{x+y}$
+\def\abcdefghijklmn{x}$\abcdefghijklmn$
+$\left(\frac{a}{b}\middle|c\right)$
+$\left\{\frac{a}{b}\middle|c\middle/\frac12\right\}$
+$x=1\label{eq:one}$
+$x=1\label{eq:a-much-longer-label-name}$ end
+$u'+u^2=0$
+$b-h_Q\ge k+1$
+$7.5 < z < 9$
+$B=102$
+$\langle z \rangle = 9.8$
+$\nabla_u \widehat{\Psi}_k(u,s \, ; \, \sigma)$
+$0.667$
+$0$
+$T=S^{(\infty)}$
+$\Sigma_A$
+$\rho^-=(\rho_2,\rho_3,\ldots)$
+$\det(T,\mathrm{d}T\cdot T)=\frac12\det(\mathrm{d}T)\det(z,T)$
+$m_i$
+$K>0$
+$ACIKMOR$
+$z$
+$L$
+$\mathbb E[|\omega|]<\infty$
+$N \to \infty$
+$$\left.q_B^2\right|_{q_A^2=0}=-\frac{q_\perp^2+P^2x(1-x)}{x},\qquad \operatorname{Res}_{q_A^2=0}\frac{F\,\mathrm{d} q^-}{q_A^2q_B^2} =-\frac{\widehat F(x,q_\perp)}{2P^+[q_\perp^2+P^2x(1-x)]}. \qquad \text{(40)}$$
+$\sS$
+$d=D-m_0$
+$\mathbf{W}$
+$1/N_A$
+$b$
+$i = 1,2$
+$S^{2}$
+$$\widetilde{\ast}^g: \mathbb{C}^{d} \hookrightarrow \mathbb{C}^{d} \oplus \text{(others)}: v \mapsto (u_{g}v,0). \qquad \text{(4.26)}$$
+$q$
+$102$
+$p(\boldsymbol{\eta})=\prod_j p_j(\eta_j)$
+$f_z$
+$\delta^3(\mathbf P_{\rm tot})$
+$$\Delta \mathbf{W}=-\eta\left( s\,\operatorname{polar}(\mathbf{M} \mathbf{R}_a)\mathbf{R}_b +\lambda \mathbf{W} \mathbf{R}_b^2 \right). \qquad \text{(5)}$$
+$\mathrm{d} P_f$
+$b\le N$
+$16.23^{+3.93}_{-2.40}$
+$= 4.89$
+$B_{\gamma}$
+$W_{0,N}^\omega(0,\mathbf 1)$
+$N$
+$\sS$
+$9$
+$\lceil d/2\rceil$
+$w$
+$\mathbf{U}_t=\mathbf{0}$
+$\geq 2a + P'$
+$\mu$
+$a\ge2$
+$\nu\ge9$
+$|b|=40$
+$-3.8730\times10^{-3}$
+$\mathcal{H}_{\rm WZ}^{(k)}$
+$$u_t=\mathrm{VET}\big(z_{t-3},z_{t-2},z_{t-1}\big),\qquad u_t(p)\in\mathbb{R}^2\ \text{(pixels per step)}, \qquad \text{(12)}$$
+$Y:=Y(k,S_k)=e^{\beta\omega(k,S_k)}$
+$a_0\in(0,1)$
+$[f]$
+$of Definition \text{H.1}. By Lemma \text{H.4}\text{c} and \text{(87)}, the KL divergence of the noisy laws is at least \[ \frac{2a^2}{1+a}\Big(\frac1{12}-\E\rV_b\Big)\ge\frac{2a^2}{1+a}\Big(\frac1{12}-\frac1z\Big) \] with$
+$\sigma_{k,1}$
+$\widetilde{s}=\frac{\log n-2\log i}{y-i}$
+$\lambda = 0.1$
+$t=c$
+$\gamma$
+$r_1=6$
+$\rmG_i\in\R^m$
+$r=16$
+$f_\theta'(y)$
+$K_h$
+$S$
+$G(sP_3+tP_4)$
+$[7.50, 8.40)$
+$C_4$
+$\E[h(\rW)^2]=\E[\phi(\xi)h(\rW)]=\sum_a\pi_a\phi(a)\,x_a$
+$s$
+$\theta=(A,yB)$
+$h=2$
+$\sigma$
+$v = (0,2H,\chi)$
+$\mathrm{F444W}$
+$D$
+$\mathbf{C}$
+$i$
+$\mathcal{V}_a^i$
+$X_{\gamma_2}^\ell X_{\gamma_1+\gamma_2}^{m}$
+$D$
+$i,j$
+$r^{P*}$
+$\mathcal N$
+$\mathbb{P}, \mathbb{P}_x$
+$$C_{\mathrm{P}}(\lambda)\le C_{\mathrm{MLS}}(\lambda)\le C(\lambda) \le (2+\log(1/\lambda_{\min}))C_{\mathrm{P}}(\lambda).$$
+$0<\gamma\le\gamma_0$
+$u$
+$g>0$
+$$-V^{\omega}(x+1)=\sum_{i=1}^{x} \log \frac{\omega_i}{1-\omega_i},$$
+$\mathcal{J}_k(t)$
+$\Phi/4$
+$L$
+$k$
+$95\%$
+$\varepsilon>0$
+$Y_\mathrm{E}-H_\mathrm{E}$
+$\widehat{U}^{\,2}$
+${\cal O}(q,T;u)$
+$P$
+$$z(\delta(v))\leq\left\lceil y(\delta(v))/2\right\rceil \leq (q/2)b_v . \qquad \text{(67)}$$
+$\delta>0$
+$L$
+$O(m\log^3 m)$
+$\mathbb{T}_N^d$
+$q_j$
+$\sqrt{2}$
+$k<n$
+$F(\beta_n)\to F(\beta)$
+$$v_{i4}=k_i,\quad v_{i3}=l_i+u_i,\quad v_{i2}=h_i-3k_i-2(l_i+u_i),\quad v_{i1}=9-d_i-\sum_{j=2}^4v_{ij}.$$
+$$\begin{gathered} ABCDEFG,\quad AHIJM,\quad EILNP,\quad GJKNS, \\ FJLOQ,\quad DIKOR,\quad BHLRS,\quad CHKPQ, \\ NQR,\quad OPS,\quad CMN,\quad BMO,\quad EMS,\quad DMQ, \\ GMR,\quad FMP,\quad ANO,\quad AQS,\quad APR. \end{gathered}$$
+$\overline L$
+$\log$
+$28$
+$J_\mathrm{E}=24.5$
+$y\to+\infty$
+$\mathbf{W}_{t+1} \gets \mathbf{W}_t-\eta_t\bigl(\mathbf{D}_t+\lambda \mathbf{W}_t\mathbf{R}_t^2\bigr)$
+$C_t$
+$b_\rho(s)$
+$\hat{\mu}_{\tau}$
+$C(\mu)$
+$1.668\,{\scriptstyle\pm 0.023}$
+$1.04$
+$$M=(0,0),\qquad I=(1,0),\qquad S=(0,1),\qquad J=(j,0).$$
+$M_\mathrm{UV} = -20$
+$\gL_{\mathrm{SM}}(\sigma_\delta)$
+$n$
+$\mathbf{w}_{\text{out}}$
+$$\mathrm{rat} \colon \mathrm{MHM}(M) \to \mathrm{Perv}(M)$$
+$L$
+$$w_\delta(S):=(r_{N,I}^\omega(S)+\delta)^{-a} \leq \delta^{-a}, \qquad \text{(4.16)}$$
+$c_q = C_q$
+$Z$
+$\operatorname{KL}(\mu_{T}\|\nu_{T})\to\infty$
+$\sS=\sA^d$
+$A$
+$N_A = N_B$
+$\mathbf{P}_N^\omega(k,S_k)$
+$$\min\left(\binom a2,\ \lfloor g/2\rfloor,\ t+\boldsymbol{1}_{u>0}\right)$$
+$K_G = (\sigma_g^2 [f''(\alpha_0)/f''(\alpha_1)]^{1/2})^q = 1$
+$\chi_G = (q-1)/s$
+$\mathbb T^n$
+$D > 1/2$
+$3 < z < 9$
+$J\ge\frac43$
+$x_1$
+$h_x=h_y=0$
+$r(S)$
+$\xi=a$
+$P_4$
+$v_{\max}/4$
+$x_{\max}=x_{\max}(\omega)$
+$\lambda(\beta+t)=\infty$
+$3.938\,{\scriptstyle\pm 0.124}$
+$h^{\rm sub}_{z}$
+$\evy_1$
+$|F\cap\delta(v)|\leq b_v$
+$-\mathbb{E} \log I_q/(q-1)$
+$Y$
+$k=a$
+$\rmX$
+$1.089$
+$SO(4)$
+$K=(a,1)$
+$i-z$
+$21-3=18$
+$\langle\cdot,\cdot\rangle:\Gamma\times\Gamma\to \mathbb{C}$
+$F$
+$\log(1+\gamma)\ge\gamma/(1+\gamma)$
+$C_{\mathrm{P}}(p^{\mathrm{OU}}_{t_0+s})\le2$
+$(b-c)S_2$
+$Y$
+$k(\eta)$
+$v$
+$\tau_h$
+$\widehat{S}$
+$I_\mathrm{E}-Y_\mathrm{E}>2.5$
+$R_n^\omega$
+$\sum\delta=10$
+$\rY=\rX+\sqrt{v}\,\rG$
+$(b_k-1)^2\ge\frac14b_k^2$
+$u=\beta^2-\sigma^2$
+$^2$
+$512$
+$$\mathcal G_N^\omega\geq \mathcal G_0^\omega+(G_{n_0}(0,0)-\varepsilon)V_N^\omega -(1+\varepsilon)A_N^\omega+L_{N,H}^\omega. \qquad \text{(A.31)}$$
+$Q_N^\omega$
+$b_k^{\theta,(s)}(t)$
+$J_\mathrm{E}$
+$\alpha$
+$\nu$
+$\pm$
+$$U_{g} \coloneq \exp\left(i\omega^{a} \int_{0}^{2\pi} \frac{d\theta}{2\pi} J^{a}(\theta)\right), \qquad \text{(B.6)}$$
+$\gamma$
+$\mathbf{Q}$
+$h-1$
+$\mathbf{c}_t$
+$T > 0$
+$\mathbf{C}$
+$z_2,\dots,z_c$
+$\nu=7$
+$f_{\lambda\mu}^{\nu}(q,t)=0$
+$J_\mathrm{E}$
+$i\in A_j$
+$$\boxed{\mathcal I_\alpha(C)=\frac{(\bar R)^{(n-2)(n-3)/2}}{(-2)^{(n-2)(n-3)/2}} \prod_{(ij)\in\mathcal D}\frac{-(T_{ij}+U_{ij})}{(j\!\mid\!i)S_{ij}} ,} \qquad \text{(34)}$$
+$26$
+$F$
+$\square$
+$\nu_{d+1-i}=a+c-\eta_i$
+$$\Sigma X\coloneq (X\times[0,1])/\{(x,0)\sim (x_{0},0), (x,1)\sim (x_{0},1), (x_{0},t)\sim (x_{0},0)\} \qquad \text{(3.11)}$$
+$0.0479\,{\scriptstyle\pm0.0021}$
+$14$
+$t-1$
+$\square$
+$\sim$
+$\pm$
+$\epsilon_+\cdot\epsilon_-=1$
+$\widetilde{E}_{q,T}(X_\gamma)$
+$u \in [0,\infty)^K$
+$1-\rho^t$
+$2C$
+$, then$
+$\lambda$
+$P=p_\sigma$
+$r_i\le9$
+$\rho=k\le8$
+$\text{Jalal Jalali}^{* [diagram] \text{ |}}$
+$f(\alpha)$
+$17.57$
+$z_{jik}$
+$W|_L$
+$0.65\%$
+$\{a,b\}$
+$[x]_+ \!=\! \max\{0,x\}$
+$U$
+$r_x$
+$\rho$
+$\tilde{p}_u$
+$17\le X_{12}\le27$
+$u$
+$I\subset(0,\infty)$
+$0.0204$
+$\varepsilon$
+$\bar g=\frac1{|\sA|}\sum_ag(a)$
+$a_0=a_0(d)$
+$<0.01$
+$0.151$
+$8.97^{+0.15}_{-0.16}$
+$r_L=R(D)$
+$b$
+$M_C(1,\chi)$
+$g=1+s\phi$
+$x\mapsto-\log x$
+$\ell=\delta=d+2c_{13}$
+$27.21\,{\scriptstyle\pm 0.07}$
+$T$
+$b_\lambda(i,1)$
+$m_{1(3)}=0$
+$x \in A_{K,n}$
+$\log(\mathrm{sSFR}/\mathrm{Gyr}^{-1}) = 1.03$
+$^{+0.68}_{-0.41}$
+$\rZ\rV$
+$$\tilde{\theta}^\gamma(u,s):=\hat{\theta}^\gamma(u,s)- (\log\gamma)e_0.$$
+$\alpha(0)=\beta(0)=0$
+$h-2$
+$q_A(t)=q(t)$
+$1.45$
+$\nu\le10$
+$z$
+$S=4$
+$\{b,c\}$
+$\lambda$
+$R_{N,I}^\omega$
+$F$
+$D$
+$n$
+$\lambda(\beta)<\infty$
+$k_i,l_i,u_i$
+$\chi_{G},\chi_R,\chi_F$
+$d$
+$\mathfrak{g}$
+$Y_\mathrm{E}-J_\mathrm{E}$
+$\leq 3$
+$NK\times NK$
+$^{1}$
+$P_\lambda=P_\lambda(-;q,t)$
+$I_\mathrm{E}-Y_\mathrm{E}<6.0$
+$<136$
+$f=0$
+$(\lambda-\pi^*a_1)^2$
+$\mathbb{Q}_\mathcal{N}|_{N^\mathrm{Dol}} = \mathbb{Q}_{N^\mathrm{Dol}}$
+$C_{uk}$
+$^{+0.10}_{-0.09}$
+$1.409\,{\scriptstyle\pm 0.070}$
+$D$
+$$\mathrm{E}(S^{[k]};u,v) = \sum \operatorname{h}^{p,q}(S^{[k]})u^p v^q$$
+$0.43$
+$k$
+$19-5$
+$\nu$
+$-A_N^\omega$
+$\phi=2\min\{\rU,N\}-N$
+$Y_{it}$
+$j$
+$$x_P=y_Oz_C=y_Kz_G,\qquad x_S=y_Oz_E=y_Lz_G .$$
+$I_\mathrm{E}-Y_\mathrm{E}\approx3$
+$^{+0.06}_{-0.07}$
+$t+1$
+$f$
+$m_{\rm lightest}\le0.1$
+$\hat p_\sigma$
+$J$
+$I_\mathrm{E}$
+$C$
+$|t|\leq\beta/2$
+$I=(A,B)$
+$D$
+$\downarrow$
+$$\frac{\phi_{w,a}}{\phi_{v,a}}=\frac{\pi^{(a_{w}+1)/2}(w)\pi^{a_{v}/2}(v)}{\pi^{a_{w}/2}(w)\pi^{(a_{v}+1)/2}(v)}\frac{\Gamma(a_{w}/2)\Gamma((a_{v}+1)/2)}{\Gamma((a_{w}+1)/2)\Gamma(a_{v}/2)}=\gamma\sqrt{\frac{\pi(w)}{\pi(v)}}, \qquad \text{(30)}$$
+$$\mathbb P(\max_{1\leq n\leq L,x}W_n^\omega(x)>v)\geq v^{-1-\rho/2}.$$
+$h^{\rm int}_{j}$
+$s = 0$
+$C_{\mathrm{AT}}$
+${\cal H}^{\gamma}_{\mathrm{int}}$
+$h$
+$\ge 3 \tau_h$
+$\omega$
+$N_{\mathcal T}[\rho]$
+$x>2$
+$-$
+$0.995$
+$C_1,C_2,C_3$
+$k=1,\dots,K$
+$e$
+$\sigma/\sigma_{\rm model}$
+$o$
+$c$
+$t>0$
+$\mathbf{0.1491}$
+$S$
+$$F_t = \frac{1}{1+\exp\!\big(-\gamma\,(\pi_{t-1}-\bar{\pi})\big)}. \qquad \text{(34)}$$
+$C$
+$J^{a}_{\rm cyl.}(\sigma)$
+$\lambda$
+$K=2$
+$\vartheta$
+$\widetilde{\ast}$
+$0.19436$
+$a$
+$r$
+$2n$
+$38$
+$1.05$
+$R=2$
+$\langle z \rangle \geq 8.7$
+$C_1,C_2,c_1$
+$W|_L^2$
+$u,u'\in[0,T]^K$
+$(1,1)$
+$p \in C$
+$90$
+$5$
+$$P(\mathrm{UCD}\,|\,\mathbf{x}) = \frac{f\,\mathcal{L}_\mathrm{UCD}(\mathbf{x}\,|\,\mathbf{C})}{f\,\mathcal{L}_\mathrm{UCD}(\mathbf{x}\,|\,\mathbf{C}) + (1-f)\,\mathcal{L}_\mathrm{bg}(\mathbf{x}\,|\,\mathbf{C})}, \qquad \text{(1)}$$
+$b$
+$\widehat{\gL}_{\mathrm{SE}}\le\varepsilon^2$
+$I_\mathrm{E}-Y_\mathrm{E}=3$
+$p_\sigma$
+$F$
+$s\in[0,\infty)$
+$\omega_0\sim \operatorname{Beta}(\frac{a}{2},\frac{a}{2})$
+$\widehat{\varnothing}=\varnothing$
+$\mathcal{L}_{\text{Task}}$
+$b$
+$0.0440\,{\scriptstyle\pm0.0002}$
+$C_\mathrm{cut}$
+$27$
+$g$
+$0.3$
+$\gamma \leq \gamma_0$
+$-27.855628$
+$j$
+$U_h\Omega U_h^t=\Omega$
+$XM_0$
+$D'\setminus L'$
+$u_k \le v_k$
+$\mathbf{y}\mapsto\mathbf{A}^{-1}\mathbf{G}^{-1}(\mathbf{y};\mathbf{c})$
+$(h^{\rm back}_{x},h_{x}^{\rm int})=(1.5,0.5)$
+$rk/2$
+$k'$
+$\nu$
+$M_\mathrm{UV}$
+$ab\ne0$
+$u_{ji}\in[n]$
+$27.8 \pm 3.9$
+$X_n^{\omega}$
+$C$
+$D_q$
+$p_u$
+$M_\mathrm{UV}$
+$\mathbf{i} = (1,2,1,2)$
+$B(0)=0$
+$(B+1)q$
+$S_q \simeq \min(\log N_A, D_q \log N)$
+$$w_\nu(d)=9d-73+\nu.$$
+$95\%$
+$a$
+$^{1}$
+$\Pi$
+$= 336.39$
+$z \sim 13.5$
+$Q_N^\omega$
+$\nu=9$
+$-3.5<\texttt{mumax\_minus\_mag}<-2.5$
+$19$
+$$\operatorname{Ext}^1_S(F,F) \wedge \operatorname{Ext}^1_S(F,F) \xrightarrow{\smile} \operatorname{Ext}^2_S(F,F) \xrightarrow{\operatorname{tr}} \operatorname{H} ^{2} ( S,\mathcal{O}_S ) \simeq \operatorname{H} ^{0} ( S, \Omega^2_S ) \simeq \mathbb{C},$$
+$+12.1$
+$M_C(1,\chi)$
+$L_a(T_1)+L_a(T_2)=L_a(S)$
+$e_G = q - 1$
+$\delta$
+$T_{A_{K,n}}$
+$\mathbb E[Y^2]=1+G_\infty(0,0)^{-1}<\infty$
+$\mathbf{A}$
+$\square$
+$\sigma^2=\infty$
+$0.70$
+$g_j$
+$-19.7$
+$\Delta$
+$\lambda$
+$\eta=\nu$
+$J_\mathrm{E}$
+$\widehat{\Psi}$
+$w$
+$h_x$
+$\sigma^2 G_{n_0}(0,0)>1$
+$T_0^+$
+$C(\lambda)\le\kappa_{\sA}C_{\mathrm{AT}}$
+$-$
+$$\text{[diagram]}$$
+$\pi \colon \widetilde S \to S$
+$12$
+$\widetilde{\gamma}$
+$j=2,3$
+$S^{4}$
+$y/Q$
+$L$
+$\widehat{S}^\gamma$
+$g_{|h|}^2$
+$X$
+$c>0$
+$\Omega_{t-1}$
+$k'$
+$B=99$
+$P(\vx,\cdot)$
+$f_j^{t}$
+$(\widehat{U}^\gamma,\widehat{S}^\gamma)$
+$\Delta$
+$h$
+$h_1^2 w$
+$^{+0.03}_{-0.04}$
+$s=\sqrt{\max(1,d_{\mathrm{out}}/d_{\mathrm{in}})}$
+$$\|\mathbf{D}_{a,b}\mathbf{q}_i\|_2^2 =r_{b,i}^{\,2}\,\mathbf{q}_i^\top\boldsymbol{\Pi}_a \mathbf{q}_i.$$
+$Y$
+$\delta_1>0$
+$B=b(\mathcal A)$
+$u(\theta)$
+$O(\log Q)$
+$z \sim 10.5$
+$\mu$
+$\ell(\nu)>b+d$
+$\lambda f=0$
+$\mathrm{SNR}(I_\mathrm{E})>2$
+$c$
+$n$
+$k_z$
+$N > K\log n$
+$D_{\beta}$
+$t\le12$
+$\pm$
+$\mathcal A$
+$z = 9.14$
+$h_{j}$
+$t=t_0=1$
+$p$
+$\operatorname{Var}_\lambda$
+$EG$
+$(A_1,D_4)$
+$$\mathrm{H}^{4}(X,\mathbb{Z}) \qquad \text{(1.6)}$$
+$i\sim j$
+$a$
+$\tau_i=(b_i/\sigma_i)^2$
+$L_\infty$
+$13$
+$V$
+$\rmY'\sim p_{\beta}$
+$r_{\mathcal{M}/S}(T) = r(T \cup S) - r(S)$
+$Y_A$
+$F(8, 2340)$
+$i$
+$$\begin{array}{l} \text{Focuses on TinyML inference;} \\ \text{our work targets MEC task} \\ \text{offloading with stochastic} \\ \text{geometry and learning integration} \end{array}$$
+$r$
+$J_\mathrm{E}$
+$z = 9.14$
+$L = 16, 20, 24$
+$$\operatorname{KL}(p_{\alpha}\|q_{\alpha})\le\frac12\int_{\alpha^2}^{\beta^2}\gL_{\mathrm{SM}}(\sigma)\,\de\sigma^2+\tfrac14A(\beta)\,\gL_{\mathrm{SM}}(\beta) . \qquad \text{(18)}$$
+$G$
+$p$
+$n_r$
+$n_{\text{max}}$
+$$|\Psi_k^\gamma(n,s) - \Psi_k^\gamma(n',s)| \le L \gamma \| n - n' \|_2$$
+$\pi_a=\P(\xi=a)$
+$100$
+$, and \text{(89)} yields$
+$r=5$
+$\mathbb{E}[S_1] \simeq \log N_A - 1/2$
+${\cal H}$
+$E$
+$M_\mathrm{UV} = -20$
+$M^\mathrm{st}_S(v)$
+$\texttt{det\_quality\_flag}<3$
+$S=5$
+$8.91^{+0.20}_{-0.21}$
+$M_\mathrm{UV}$
+$\mathrm{SU(2)}$
+$(A_1,E_r)$
+$\gamma$
+$\nu$
+$v^\ast$
+$J=J(\eta)\ge\frac43$
+$u$
+$Z$
+$s_+(\gamma_i),i\in\Pi_-$
+$^{7}$
+$$0\leq c\mathbb E[R_N^\omega] \leq\lambda'(\beta)-f_N'(\beta)\longrightarrow0$$
+$$(I_N\otimes B^{-1})(W\otimes C_\ell)=W\otimes(B^{-1}C_\ell).$$
+$M$
+$m_0=-1$
+$\gamma \downarrow 0$
+$L$
+$V=0$
+$\mathcal A$
+$B/W^2$
+$\Delta\geq 0$
+$\hat{\Theta}_b$
+$D$
+$t_2,S\ge0$
+$x\!\rightarrow\!z$
+$S^{[g]}$
+$$p(q-j)=1,\qquad r=1+pq,\qquad r=-pj.$$
+$(N,S)$
+$100$
+$\beta$
+$T\cup\{e\}$
+$\beta=\alpha$
+$b=1/2$
+$0.49$
+$\pi_\theta(y) = \bigl(r_\theta(y)-L\bigr)/(U-L)$
+$$\mathbb{P}^N_0({T_0^+\ge n})\le C(\log n)^{3d/2}n^{-1/2}.$$
+$r$
+$D$
+$S_q \simeq D \log N$
+$r/|r|$
+$S$
+$\tau_h$
+$C$
+$\alpha^2=0.1$
+$b$
+$a>0$
+$64/67$
+$G = (U,V,E)$
+$\sigma(u)=(\beta^2-u)^{1/2}$
+$J$
+$G_d$
+$x,y,1,0,\infty$
+$\dim(P/B) = d$
+$F$
+$\prod_e\eta_e$
+$Y$
+$8.99^{+0.36}_{-0.51}$
+$f$
+$G=20$
+$S_\ell$
+$w^{\top} h(x) > \tau_k$
+$A(x,-x^2)$
+$r(T) \geq |I \cup J| = |I| + |J| = r(S\cap T)+r(S\cup T) - r(S)$
+$t=P_{14}$
+$$P^{\omega}_{x_{\max}}(T_0\ge n)\ge (P^{\omega}_{x_{\max}}(T^{+}_{x_{\max}}<T_0))^{n}\ge \left(1-\frac{1}{n}\right)^{n} \qquad \text{(21)}$$
+$E_c$
+$b$
+$m_{H^{\pm\pm}}=1$
+$Q$
+$\operatorname{Ent}_\rmG$
+$\vy$
+$q(|f|\le M)\ge\frac12$
+$J(B)=\rho^2/(1-\rho^2B^2)$
+$o=\mathrm{DEU}$
+$c$
+$L$
+$\mathcal{K}_X$
+$\eta=\eta^\gamma(u,s)$
+$\Delta_{\mathrm{surf}}(\phi)=\Delta_{\max}|\sin\phi|$
+$\mathbb E_{(k,x)}^{\otimes2}$
+$\hat p_\sigma$
+$c$
+$$1-d/a+f/a^2=-9k(k+1)/(8(2k+1)^2)\ne0.$$
+$B$
+$\mathbb{Z}_{2}$
+$\zeta_t=\rho_t$
+$11.04$
+$\operatorname{atan2}(R^*_{21},R^*_{11})$
+$z = 7.50$
+$\hat{\theta}_{1:d}$
+$Y$
+$$I_{k,l}(P_\lambda) =\frac{b_{(p^k)}b_{(p^l)}}{b_\nu}\,f_{(p^k)(p^l)}^\nu(q,t) =f_{(k^p)(l^p)}^{\nu'}(t,q), \qquad \text{(2.9)}$$
+$[-2.70, 0.97]$
+$(A_x-B_y)/A$
+$\alpha$
+$\nu=7$
+$s$
+$5-n$
+$0$
+$S=0$
+$$\nabla_\sigma \widehat{U}_k(t) = \int_0^t \left( \nabla_\sigma \widehat{\Psi}_k(\widehat{U}(v),\widehat{S}(v) \, ; \, \sigma) + \nabla_u \widehat{\Psi}_k(\widehat{U}(v),\widehat{S}(v) \, ; \, \sigma) \cdot \nabla_\sigma \widehat{U}(v) \right) dv, \quad t \ge 0. \qquad \text{(46)}$$
+$\widetilde{\ast}$
+$\Pi^\alpha_X=0$
+$7.96^{+0.21}_{-0.25}$
+$\sum e_i\le2d+c_{13}<2\ell$
+$\lambda \mathbf{W} \mathbf{R}_{b_{\mathrm{wd}}}^2$
+$\frac{v_{t}(0)}{v_{s}(0)}\left|C(0)\right|^{2}+\left|B(0)\right|^{2}=1$
+$q$
+$x\!\rightarrow\!z$
+$k$
+$\mathrm{SNR}(J_\mathrm{E})>3$
+$$\begin{array}{l} \text{Training Data} & \text{IoU } \uparrow & S_{\mathrm{oc}} \text{ } \uparrow & \text{MS } \uparrow \\ \text{w/o GPT Spatial Edit} & \text{0.809} & \text{0.639} & \text{0.675} \\ \text{Full (Ours)} & \textbf{0.826} & \textbf{0.647} & \textbf{0.693} \end{array}$$
+$\ell=1$
+$k$
+$\lambda \in \operatorname{H}^0(T^\vee\! H,\pi^*\omega_C)$
+$0.4(\alpha - 1)$
+$(1,10,50,5)$
+$i$
+$\delta_{\rm CP}$
+$K<\infty$
+$D_if(\vx)=f(\vx^i)-f(\vx)$
+$j = 1,2,\dots$
+$\downarrow$
+$s$
+$4\times$
+$\square$
+$i$
+$0.42$
+$\sim 8\,\mathrm{Gyr}^{-1}$
+$D$
+$C(\nu_t)\le\rho_t^2\,C(\nu)+\frac12$
+$\gamma_i$
+$B=100$
+$\lambda\lambda4959,5007$
+$r = 0.5$
+$\sum\ell=8$
+$c$
+$$\tilde{\theta}^\gamma(u,s)=\eta(\gamma,v^\gamma(u))\longrightarrow\eta(0,u)=\hat{\theta}(u,s).$$
+$|\psi_j|^2 \le 1$
+$EG$
+$|\Delta_0|\leq kw\leq rk$
+$H^{\pm\pm}$
+$\mathbf{C}^{-1}$
+$37.55$
+$1$
+$A_x=\lambda$
+$0.0304$
+$a_\lambda(s)$
+$over the band is twice the difference of the KL divergences at its ends. Here$
+$X_{12}=31-\nu$
+$m\le5$
+$$\widetilde S_j:=\begin{cases}S_j,&j<k, \\ S_{j+1}-e,&j\geq k, \end{cases}\qquad \omega^{k,e}(j,x):=\begin{cases} \omega(j,x),&j<k, \\ \omega(j+1,x+e),&j\geq k. \end{cases}$$
+$\gamma/(d+1)$
+$d$
+$\mathcal{B}_{\rm light}$
+$0.29^{+0.28}_{-0.15}$
+$L$
+$|2H| \to \mathcal{M}_{\mathcal{C}_{|2H|}/|2H|}(1,-4g+4)$
+$R$
+$b_c\gets b_c+1$
+$$\hat{\mathbf p}_t=\mathbf p_{t-1}+\mathbf v_{t-1}\Delta t,\qquad \hat{\boldsymbol\theta}_t=\boldsymbol\theta_{t-1}+\boldsymbol\omega_{t-1}\Delta t.$$
+$\uparrow$
+$10^{-3}$
+$e$
+$t\to\infty$
+$$f^{-1}(C) = M_C(1,\chi) ,$$
+$\mu=1$
+$\tau$
+$D$
+$t_j/t_i$
+$\operatorname{Var}(G)$
+$C_{\mathrm{LS}}=2\sigma^2$
+$x_\alpha \ge 0$
+$p_{ij,t}$
+$(a,b)$
+$[v^n](2eP^3-P P_x)$
+$0.1531\,{\scriptstyle\pm 0.0018}$
+$-1$
+$\nu_{\text{Ber}}^\gamma$
+$P \colonequals \operatorname{Pic}^0({\mathcal{C}_{B}/B})$
+$^{+0.02}_{-0.01}$
+$w$
+$\mathbf{R}_0=\mathbf{I}_{d_{\mathrm{in}}}$
+$35\%$
+$-x$
+$t_3$
+$\mathrm{H_2}$
+$\pm1$
+$R\le R_{\rm cap}$
+$P_{\rm L}=(P^+,-P^2/(2P^+),0)$
+$\mu_T$
+$C>0$
+$8/s$
+$40$
+$B$
+$\theta$
+$y_e=\lfloor Qx_e\rfloor$
+$\lambda^*_k = p_k/\gamma^*$
+$\le\frac54$
+$2.6$
+$M'$
+$+5.3$
+$W_n^{\omega,(i-1)}(y)$
+$f_u(0,v)$
+$G_j$
+$$\begin{aligned} \big|\E_{\mathsf P}[f\gM]\big| & \le\int_{\tau}^T E_2^{1/2}\,(-V')^{1/2}\,\de t \\ & \le\Big(\int_{\tau}^T\bar w\,E_2\,\de t\Big)^{1/2}\Big(\int_{\tau}^T\frac{-V'}{\bar w}\,\de t\Big)^{1/2} \le\frac12\Big(\int_{\tau}^T\bar w\,E_2\,\de t\Big)^{1/2}. \end{aligned}$$
+$40$
+$175\,029$
+$\mu=1-t$
+$10$
+$\mathbb{S} = 3$
+$25$
+$R \widetilde{\gamma}$
+$P'$
+$t \mapsto \lambda_k \widehat{\Psi}_k(\widehat{U}(t),\widehat{S}(t-))$
+$C(\mu)\le C_{\star}$
+$+0.674$
+$$\begin{aligned} C_4=\sum_{P=s,t,u}\frac12\Delta_PC_4 =\sum_{P=s,t,u}\frac{ \mathcal K(z_P)+\mathcal K(\bar z_P)}{8Pk_1k_2k_3k_4}. \end{aligned} \qquad \text{(21)}$$
+$$\mathbb E_{(k,x)}[(\lambda'(\beta)-\omega)\mathbf{P}_N^\omega(k,x)] \geq c_I\mathbb E_{(k,x)}[\mathbf{P}_N^\omega(k,x)^2], \qquad \text{(3.6)}$$
+$u$
+$\operatorname{polar}(\cdot)$
+$\vy$
+$\overline L$
+$\gamma$
+$m_{\mathrm{virt}}$
+$\vartheta,\vartheta'$
+$P$
+$Z_1,\dots,Z_K$
+$124^\circ$
+$b \ge 0$
+$\nu$
+$(\boldsymbol{a},\boldsymbol{b})$
+$|z|$
+$\nu_T$
+$a\ge19-S=W-5$
+$\hat b_\sigma$
+$m_{1(3)}=0.1$
+$c$
+$t-1$
+$5$
+$4.8 {\rm GeV} \lesssim Q \lesssim 8.2$
+$H$
+$x=0$
+$p=\frac{1+\vartheta}2$
+$d$
+$i_u \to \alpha_u$
+$n$
+$L$
+$100$
+$2\sqrt{V}$
+$M_\mathrm{UV}$
+$^{\S}$
+$G=\E[1+2a\vartheta\mid\rmY]=1+2a\rB_b$
+$\lambda(\vy)>0$
+$\mathbb E_{(k,x)}[\omega Y_\beta]=\lambda'(\beta)$
+$(4,5)$
+$0.32$
+$\sigma_0 = 0.4$
+$(A_1,\mathfrak{g})$
+$N_A < N_B$
+$v_B$
+$D(x,y,z)$
+$B,\Sigma,\Delta$
+$r(S)$
+$72.3 \pm 8.9$
+$M(E)$
+$\pm$
+$-2L$
+$\pm$
+$15.5$
+$L_a(S^{(i)}_{1,k'})=k'w-\Delta'$
+$13.9$
+$\delta^{2n}(C\Omega\Lambda)$
+$O(m\log^3 m)$
+$\delta$
+$w(v)z_v\leq 1$
+$C(\mu)=\infty$
+$\operatorname{Var}_\lambda(g)>0$
+$\vv_\vx=(\vv_{\evx_i})_{i\le d}$
+$15$
+$T$
+$\varphi$
+$200$
+$a>0$
+$z_s=z_u=1$
+$q=1$
+$29.0 \pm 11.5$
+$m_0$
+$\Omega$
+$$\theta_0=\log\frac{p^\star}{1-p^\star}-\max_k w^\top z^{(k)},\qquad \theta=(\theta_0,w^\top)^\top,\qquad p_k=(1+e^{-\theta^\top x^{(k)}})^{-1}. \qquad \text{(53)}$$
+$P+E_X$
+$$\operatorname{rank}_{X_i}(F) \colonequals \frac{ \operatorname{length}_{\mathcal{O}_{X,\eta_i}}(F_{\eta_i})}{\operatorname{length}_{\mathcal{O}_{X,\eta_i}}(\mathcal{O}_{X,\eta_i})} ,$$
+$RE \bar{D} \gamma$
+$P+tQ$
+$-2$
+$\mathcal{F} ^{(1)}$
+$100\%$
+$15.55$
+$h=0$
+$j$
+$\text{Gamma}(\alpha_k, \beta_k)$
+$\operatorname{Var}(\bar h_j(\widetilde B_j^\gamma))\le\frac14.$
+$$\mathbb E[\log Y_\beta]\geq-\mathbb E[\log^-Y_\beta] \geq-\bigl(\mathbb E[(\log^-Y_\beta)^2]\bigr)^{1/2}\geq-K_I.$$
+$A \cap Z$
+$\hat s w_{io}b$
+$\nabla_\sigma J_{\text{Ber}}(\sigma)$
+$\varepsilon_n,\varepsilon_m \in \{0,1,\dots,g\}$
+$q = 2$
+$\lambda_k \widehat{\Psi}_k(\widehat{U}(t),\widehat{S}(t-))$
+$4a^2\operatorname{Var}(\rB_b)=4a^2(\frac1{12}-\E\rV_b)$
+$H^{\rm NH}_{\rm QWZ}({\boldsymbol}{k})$
+$D$
+$$A_2(A_2 B_{2,x}-B_2 A_{2,x}).$$
+$P\cdot H=9$
+$\xi_t=(g\lambda)P_t$
+$U(k)\times U(l)$
+$<246$
+$39^{+52}_{-30}$
+$12$
+$\pm$
+$-$
+$\sS$
+$g_J^2=1$
+$0.154\,{\scriptstyle\pm0.00091}$
+$v$
+$\log\gamma$
+$z\!\rightarrow\!x$
+$F+vS$
+$i$
+$c_{im}$
+$\widehat{A}_k(t) = \lambda_k \widehat{U}_k(t)$
+$n'\times n'$
+$-19.80$
+$$\frac12\int_{\alpha^2}^{\beta^2}\gL_{\mathrm{SM}}(\sigma)\,\de\sigma^2=H(\alpha)-H(\beta)\ge\frac{\beta^2-R^2}{\beta^2+s_{\nu}}\,H(\alpha).$$
+$a_0=a_0(d)$
+$\lceil T/\ell \rceil$
+$z_\mathrm{fb} = 16$
+$9$
+$\downarrow$
+$u \ge 0$
+$\delta^{2n}(C\Omega\Lambda)$
+$(1/2,1/8)$
+$0.16$
+$t$
+$C_{\mathrm{P}}(q)$
+$\mathcal{C}_{|2H|}$
+$1.85$
+$-30.377861$
+$k_c=0.32\,a_0^{-1}$
+$1\le\kappa_{\sA}\le\log(2|\sA|)$
+$$\left\|\frac{\partial C^\gamma(u,s)}{\partial u_\ell}\right\| \le M^2e^{MC_\eta}\bigl[1+K(T+b)ML_\eta\bigr]=:L_C.$$
+$\mathbf{0.07582}\,{\scriptstyle\pm 0.00061}$
+$R(D)$
+$n=5$
+$C(\lambda)\le\kappa_{\sA}$
+$$0 \to T^{\oplus n} \to T^{\oplus n} \to A \to 0. \qquad \text{(24)}$$
+$\operatorname{Ent}_\lambda(g)\le C(\lambda)\,\gE_\lambda(\sqrt{g})\le C(\lambda)\,\gF_\lambda(g)$
+$$\widetilde{f}(\sigma) \coloneq f \sigma f^{\dagger}, \quad f\in V_{d,\infty}(\mathbb{C}). \qquad \text{(4.4)}$$
+$k$
+$\mathcal P$
+$i\tau_x h_x$
+$A_2$
+$\gF_{\lambda_t}(g)$
+$T$
+$C(\nu)$
+$\operatorname{Ent}_{p_\sigma}(f^2)\le(C_{\mathrm{LS}}(p_{\bar{\sigma}})+2s)\,\E_{p_\sigma}|\nabla f|^2$
+$m_i$
+$11$
+$\Delta$
+$\beta^2>R^2$
+$Q$
+$C_{\mathrm{P}}(\lambda)\le\frac12$
+$\frac{\beta^2+s_{\nu}}{2(\beta^2-R^2)}$
+$f_i-3$
+$$\tilde z_t = w_z\,u_t + w_x\,\epsilon_\phi(x_{<t},z_{<t},u_t). \qquad \text{(8)}$$
+$t+2$
+$L_4$
+$$\widehat{U}_k(t) = \int_0^t \widehat{\Psi}_k(\widehat{U}(v),\widehat{S}(v) \, ; \, \sigma) dv, \quad t \ge 0. \qquad \text{(45)}$$
+$9.8$
+$\log M_*/M_\odot = 7.82$
+$x\!\rightarrow\!z$
+$(i,j)$
+$p_T>20$
+$100$
+$m\ge3$
+$< 0.001$
+$(\rmX_t)$
+$\sqrt{s}=13$
+$m\le5$
+$E\setminus S$
+$A$
+$d < 2g-2$
+$h(\omega)$
+$\mathcal{R}$
+$$\operatorname{KL}(\mu_t\|\nu_t)=\operatorname{Ent}_{\nu_t}(h)\le B_\nu(t)\,\gF_{\nu_t}(h)=\big(\rho^{*}_t\,C_{\mathrm{MLS}}(\nu)+\tfrac12\big)\,\gL_{\mathrm{SE}}(t) . \qquad \text{(62)}$$
+$(\omega, S)$
+$N_A = N_B$
+$\eta<\frac14$
+$7.7$
+$\E\rV_n\le\E(\vartheta-\bar{\rS})^2$
+$\uparrow$
+$0.62$
+$i$
+$$(q\cdot\boldsymbol\sigma)\varepsilon=\tfrac12(\mathbf P\cdot\boldsymbol\sigma)\varepsilon +x\,\tilde{\lambda}_I\tilde{\lambda}_I^t+\frac1{16x}\,\lambda_I\lambda_I^t,\qquad x=\beta^2 . \qquad \text{(54)}$$
+$\operatorname{TV}$
+$9d-66$
+$C$
+$_2$
+$\Gamma$
+$|\psi_0\rangle$
+$\mathbb{Q}$
+$$\overline V_{N,K}^\omega:=\sum_{n,i}W_n^{\omega,(0)}(x_{n,i})^2 (\xi(n,x_{n,i})^2\mathbf 1_{\{ |\xi(n,x_{n,i})|\leq K\}}-\sigma_K^2).$$
+$m(\ell^\pm\ell'^\pm)_{\rm lead}>300$
+$$d=\mathcal A_{x\to z}[f_z](z_{<t},x_{<t})-\hat z_t^0. \qquad \text{(14)}$$
+$^{\dagger}$
+$M$
+$H^0(\mathcal O(2k+2-(d-1)))=0$
+$a_D<a_{D'}\le9$
+$15$
+$-$
+$\mathrm{R}^{2d}f_*\mathrm{IC}_M$
+$v=0$
+$\tau$
+$s>9$
+$\sigma = 1$
+$j=1,2$
+$\mathbf{0.0084}$
+$\beta$
+$400$
+$N$
+$z = 8$
+$\mathbb{Z}^2$
+$v_B$
+$C_\eta$
+$k$
+$C$
+$50$
+$j$
+$F$
+$9.03$
+$k$
+$R^- \propto A^{1/3}$
+$L_B(N)=L_\infty+A_B N^{-p_B}$
+$\sS$
+$\gamma$
+$F\otimes I = F|_C\otimes I$
+$t=\lceil\log(rk)\rceil$
+$N_f=2$
+$0.29^{+0.22}_{-0.15}$
+$$P\left(\max_{x\ge 1}-V^{\omega}(x)\ge t\right)=(\widetilde{C}+o(1))e^{-\frac{1}{2}t}$$
+$C=2C_2c_1^{-1}$
+$S_\ell=B^{-1}C_\ell$
+$$K_h^T=T^h,\quad K_h^P=P^h,\quad K_h^M=H^h-T^h-P^h .$$
+$H^0A^0$
+$S$
+$g\in G$
+$4.7 {\rm fb}^{-1}$
+$D < 1/2$
+$\phi_{v,a}$
+$\alpha=(123456)$
+$I=(A,B)$
+$q^2/N$
+$\eta_e=+1$
+$F$
+$(n-1)$
+$\lesssim 0.1$
+$x\!\rightarrow\!z$
+$t_{\rm Uni}(z)$
+$$b\ge 2\tau-k-(n+1)w+ \min\bigl(k+(n+1)w,\ \min_{0\le i\le n+1}\operatorname{ord}_0D_i\bigr). \qquad\text{(9)}$$
+$BSU(2)\simeq ESU(2)/SU(2)$
+$\{|j\rangle\}$
+$h_x,h_y$
+$p(\varepsilon)=Q(-\gamma(\varepsilon)/\sigma)$
+$C$
+$e^{\beta\omega-\lambda(\beta)}$
+$F$
+$$\widehat{\Psi}^\gamma_k(u,s) = q_j \cdot \mathbb{P}\left(\theta^{\top} x^{(k)} > \max_{a'\ne a} \, \theta^{\top} x^{(j,a')} \mid \theta \sim {\mathcal{N}}\bigl(\hat{\theta}^\gamma(u,s), (\hat{C}^\gamma(u,s))^{-1}\bigr)\right), \qquad \text{(34)}$$
+$\|u-u^i\|_2<\delta$
+$D$
+$y_i$
+$a=c-\gamma$
+$-$
+$s_i$
+$N=5$
+$M_\mathrm{UV} = -20$
+$(q)_\infty^{2r}$
+$\min(\rho(D),\lfloor(d-1)/2\rfloor)$
+$A$
+$102$
+$1\leq k\leq N$
+$\theta=(A,B)$
+$D_q = 1/2$
+$$z_K=x_Sy_O=x_Ey_R,\qquad z_Q=x_Ey_O,\qquad x_E^2=x_S z_Q/y_R.$$
+$f \colon M \to B$
+$4\ell+1\le2K$
+$$0\leq c\mathbb E[R_N^\omega] \leq\Lambda'(0)-f'_{h,N}(0)\longrightarrow0, \qquad \text{(4.44)}$$
+$q = 4$
+$b\ge5$
+$$\left|\gamma(g,t)(v)\right|^{2} = \cos(\pi t)^{2}\left|v\right|^{2} + \sin(\pi t)^{2}\left|v\right|^{2} = \left|v\right|^{2}, \qquad \text{(4.30)}$$
+$\hat{\mathbf{x}}_k$
+$M_\mathrm{UV}$
+$S$
+$h^{\rm back}_{j}=0.5$
+$(\widehat{U},\widehat{S})$
+$3\%$
+$(N(r), S(r)) = \bigl(N_k(r), S_k(r), \, k=1,\dots,K\bigr)$
+$n$
+$\sigma^2=4s_{\mu}$
+$R_y=\tau_0 {\mathcal K}$
+$\mu\tau$
+$\geq 3$
+$x,y$
+$K$
+$O(N)$
+$-$
+$$P\left(\sum_{x:\|x\|_{\infty}\ge K\log y} \frac{\pi(x)}{\pi(0)}\ge \frac{y}{2}\right)\le y^{-3/4}.$$
+$(\varepsilon, \delta)$
+$^{+0.31}_{-0.25}$
+$V'(t)=-\gE_{\mu_t}(f_t)$
+$0$
+$k$
+$\rY_0$
+$1$
+$e^\pm p$
+$\tilde S$
+$r=1,2,3$
+$h$
+$a$
+$d_r$
+$d_w^a$
+$$\widehat U^i(t) =\widehat U^i(t_j) +\int_{t_j}^t\widehat{\Psi}(\widehat U^i(v),s_j)\,dv, \qquad t\in[t_j,t_{j+1}),\quad i=1,2.$$
+$m$
+$X_{j},Y_{j},Z_{j}$
+$\widehat{U}_k$
+$\mu=0.2$
+$i+j>0$
+$C_2$
+$d_{\mathrm{in}}/\|\mathbf{H}_t\|_F^2$
+$z \lesssim 10$
+$\rmZ_u$
+$^{3}$
+$a\ne b$
+$F(30, 2389)$
+$h=1$
+$2^{n-2}$
+$P_\lambda$
+$$\frac1{2t_r}=\frac1{\log(1+\gamma)}\le1+\frac1\gamma=1+\chi_{\star}^2\,(1+\gamma)=1+\chi_{\star}^2+\frac1{1+\gamma}\le \chi_{\star}^2+2 .$$
+$(\widehat{U}^2,\widehat{S}^2)$
+$\xi_j^n + \xi_k^n$
+$30^\prime$
+$180^\circ$
+$a$
+$I=(a,a)$
+$$\mathbf{A}_{\text{true}} = \begin{pmatrix} 1.0 & -0.5 \\ 0.3 & 1.0 \end{pmatrix},$$
+$C_{\mathrm{P}}(\mu)<\infty$
+$F(30, 2389)$
+$t+3$
+$c$
+$$L_{N,H}^\omega:=2\sum_{n,i}C_{n,i}^\omega\xi_H(n,x_{n,i}). \qquad \text{(A.27)}$$
+$\vv_a,\;\vv_\vx,\;R,\;R_{\min}$
+$CHP$
+$Z^{\omega}$
+$(+,-,\perp)$
+$J_0$
+$\textsc{Fix}$
+$69$
+$$0\leq \frac12\sum_{v\in V_c}w(v) -\sum_{v\in I\cap V_c}w(v)\leq 1 \qquad\text{for every color }c. \qquad \text{(77)}$$
+$i\neq j\neq k$
+$i$
+$$|\Psi_k^\gamma(n,s)-\Psi_k^\gamma(n',s)|\le L\gamma\|n-n'\|_2,$$
+$\boldsymbol{\eta}_t$
+$(1/2,1/8)$
+$Z_u(\gamma)\in{\cal H}$
+$\mathbb Z^d$
+$IF \simeq A\otimes I$
+$M_\mathrm{UV}$
+$$E_P\left[ P^{\omega}_0(T_0^+ \ge n) \cdot \mathds{1}_{E^{\omega}_0\left[T_0^+\right] \ge n} \right] \le C_0 \cdot n^{-1/2},$$
+$k = 1,\dots,K$
+$u$
+$(111)$
+$m_{H^{\pm\pm}}$
+$(n-3)(n-4)/2$
+$j=x,y$
+$1-\varepsilon$
+$S=0$
+$i$
+$$\mathrm{R} n'_*\mathbb{Q}_{N'} \simeq \mathscr{S}_\Delta . \qquad \text{(30)}$$
+$t$
+$$\mathcal{H}^\gamma_{t} = \sigma\left( \mathbb{I}\left( \chi^\gamma(i) = k \right), Y_k^\gamma(j), \, k=1,\dots,K, \, i=1,\dots,\lfloor t/\gamma \rfloor, j=1,\dots,\frac{1}{\gamma} \widehat{U}^\gamma_k(t) \right). \qquad \text{(57)}$$
+$s=3$
+$\lambda_A$
+$^{+1}_{-2}$
+$r_\theta$
+$t_\mathrm{BC} = 10$
+$s_c^{(k)} \gets \sum_{i: y_{k,i}=c} h_{k,i}$
+$g$
+$5.5^{+14.0}_{-3.3}$
+$M(T)$
+$_3$
+$\alpha_x$
+$$F_\eta \simeq \begin{cases} \mathcal{O}_{2C,\eta} = K(C)[\varepsilon]/\varepsilon^2 \quad \text{or} \\ \mathcal{O}_{C,\eta}^{\oplus 2} = K(C)^{\oplus2} , \end{cases}$$
+$$a_{j} = \left(\prod_{k<j} X_{k}\right) Z_{j}, \qquad b_{j} = \left(\prod_{k<j} X_{k}\right) Y_{j}, \qquad \text{(C.1)}$$
+$b>N$
+$H$
+$F|_H^2$
+$s$
+$P(x) = e^{-x}$
+$$\mathbb{P}_0(T_0^{+}\ge n)=E_{P}[P^{\omega}_0(T_0^{+}\ge n)].$$
+$a\gets\lfloor\ell/2\rfloor$
+$\operatorname{arctanh}(x)/x$
+$l_i+k_i\le\sum_{m\ge4}c_{im}$
+$\lambda(\beta')=\infty$
+$\square$
+$\mathcal{B}_{ee}+\mathcal{B}_{e\mu}+\mathcal{B}_{\mu\mu}$
+$$\mathbb{E}[G] = \prod_{e \in \mathrm{sk}(G)} m_e!\, \sigma_g^{2 m_e}\, \mathbb{E}_\alpha\big[N^{-m_e \alpha}\big] . \qquad \text{(40)}$$
+$\sigma_{k,2}(u_k+b\sigma_{k,1})$
+$y\to\pm\infty$
+$h^{\rm int}_j$
+$u_j$
+$\widehat N_{\mathrm{base}}(L_T;B)$
+$g$
+$32^{+39}_{-13}$
+$u \in \partial\mathcal{V}_a^i$
+$v=y_j$
+$i>0$
+$s\le t\le7s$
+$M_\mathrm{UV} = -20$
+$900$
+$\langle M_{\mathrm{UV}} \rangle$
+$T-L$
+$K$
+$f(\alpha) = 0$
+$\delta_2$
+$\Delta m^2_{3\ell}=\Delta m^2_{31}$
+$z > 10$
+$$\tilde{\delta}^{t}_{r,s} = \frac{\exp(b^{t}_{r,s})}{\sum_{s'}\exp(b^{t}_{r,s'})}, \qquad \text{(29)}$$
+$f|_{f^{-1}(|2H|^\circ)}$
+$$0 \to \omega_H^\vee \to \mathcal{O}_{2H} \to \mathcal{O}_H \to 0,$$
+$f_N$
+$5$
+$N_A/N_B$
+$10$
+$q = 3$
+$q!$
+$(1/2,1/8)$
+$$x(S)=\sum_{e\in S}x_e,\, W_c(x)=\sum_{e\in E_c}w_e x_e,\, W_c(S)=\sum_{e\in S\cap E_c}w_e. \qquad \text{(3)}$$
+$$\text{[diagram]}$$
+$\lambda_A+t\delta_A$
+$\textsc{Cut}$
+$P=\hat p_\sigma$
+$L=1/\sigma^2$
+$n$
+$^{*}$
+$\hat{\theta}=[\hat{\theta}_0, \hat{\theta}_{1:d}]^\top$
+$245 \pm 89^{\dagger}$
+$$\begin{aligned} \E_{\hat{\mu}_{\tau}}f-\E_{\mu_{\tau}}f & =\E_{\mathsf P}[f(\gZ-1)] \\ & =\E_{\mathsf P}[f\gM]-\E_{\mathsf P}[f\gB]+\E_{\mathsf P}\big[f(\gZ-1-\log\gZ)\big]. \end{aligned}$$
+$S^{1}$
+$M_*$
+$\square$
+$G_j$
+$z \geq 9.3$
+$\widetilde{U}_k^m(T) \in [0,T]$
+$\pm$
+$$\operatorname{\mathcal{H}}^0 ( \mathrm{IC}_Z ) = j_*\mathbb{Q}_{Z \smallsetminus A} ,$$
+$0<\gamma_0<b/(2\bar S)$
+$U\,dx$
+$I_\mathrm{E}-Y_\mathrm{E}$
+$s+5$
+$\theta$
+$\rmX_t$
+$$\begin{aligned} t_{\mathrm{f}} & \le\tfrac12\log\tfrac{|\sA|+2}2+\tfrac14\log\big(2(1+C(\mu)/\kappa_{\sA})\big) \\ & \le\tfrac12\log(|\sA|+2)+\tfrac14\log(1+C(\mu)). \end{aligned}$$
+$I_\mathrm{E}-Y_\mathrm{E}$
+$\operatorname{KL}(\hat{\mu}_T\|\mu_T)\le-\log\mu_T(1)\le\log|\sA|-2$
+$A,\dots,S$
+$r$
+$(\vv_{\rX_i}+\sigma \rmG_i)_{i\le d}$
+$C f_A(x_k, k_\perp)\, 8\pi^2\alpha_S R^-/(4 N_C\, x_B p_B^-)$
+$\downarrow$
+$-20.30$
+$i$
+$d$
+$\delta R=0$
+$X$
+$$8-S\ge\sum_i\frac{s_i^2}{8-s_i}+\sum_{ij\ \mathrm{double}}(y_i+y_j)^2.$$
+$-0.0000175$
+$\lim_{N\to\infty}\mathbb E[R_N^\omega]=-F'(\beta)/\beta$
+$\mathrm{S/N}$
+$\sigma_{k,2}(n_k+\beta_0\sigma_{k,1})$
+$19$
+$\square$
+$96{\times}96$
+$\mathbb{E}\, I_3 = 23\, N_A^{-2}$
+$\widehat{U}$
+$A \colonequals F/F^{(1)} = F|_C^\mathrm{tf}, B \colonequals F^{(1)}$
+$\widehat{\Psi}$
+$M$
+$0<\gamma\le\bar{\gamma}$
+$C>0$
+$K$
+$R=w\partial_w+v\partial_v$
+$F$
+$\mathcal C$
+$(A_1,E_{6,7})$
+$\varphi(s)=s^p$
+$8.40$
+$n=4$
+${w=1,\dots,W}$
+$I_j=[s]$
+$8.40$
+$\widehat{\Psi}^\gamma$
+$N\to\infty$
+$\mu$
+$$\langle X\rangle_j :=\sum_{i=1}^j\operatorname{Var}(X_i-X_{i-1}\mid\mathcal F_{i-1}) =\sum_{i=1}^j\mathbb E[(X_i-X_{i-1})^2\mid\mathcal F_{i-1}]. \qquad \text{(A.36)}$$
+$95\%$
+$c(\mathbf t)$
+$6.30$
+$k$
+$I_1,\ldots,I_{L_0}$
+$O(\log N)$
+$f$
+$10^{-5}$
+$h_y$
+$13.5 \pm 0.7$
+$j=1$
+$\hat{\mathbf{x}}_k$
+$r_0=a$
+$\boldsymbol{z}_{1:T}$
+$z=2$
+$|\sA|=2$
+$f'(\beta)$
+$+$
+$-\log \mathbb{E}\, I_q/(q-1)$
+$0.8\leq\lambda^*\leq1.25$
+$$\boxed{2\nu'+S'\le(5-q)(d'-q)},\qquad \boxed{2\nu\le(5-q)(d'+q)},$$
+$\mu$
+$D < 1/s$
+$\overline{m}=(m_{\ell^+\ell'^+}+m_{\ell^-\ell'^-})/2>300$
+$i$
+$[0,1]$
+$$\underbrace{v_1\,v_2}_{\text{left}}\quad \underset{\text{cut}}{v_3}\quad \underbrace{v_4\,v_5\,v_6\,v_7}_{\text{middle}}\quad \underset{\text{cut}}{v_8}\quad \underbrace{v_9\,v_{10}\,v_{11}}_{\text{right}} . \qquad \text{(57)}$$
+$\lambda',\mu',\nu'$
+$-0.08$
+$0\le e\le\min(t_2,\lfloor7a/2\rfloor)$
+$R_{p\text{+Au}}$
+$2.0 \pm 0.2$
+$M = 64$
+$\overline{\Gamma}$
+$$J_{\text{Poi}}(\sigma) = \int \sum_{k=1}^K \lambda_k \mathbb{E}_{\lambda,\sigma}\left[ \widehat{U}_k(T) \right] \nu_{\text{Poi}}(d\lambda), \qquad \text{(42)}$$
+$\mathrm{M_\odot\,yr^{-1}}$
+$$\arccos\left(1 + \frac{2}{L} \ln \kappa \right) \le\tilde{\varphi}, \qquad \text{(18)}$$
+$\widehat S^1$
+$\gamma+k'+1\leq j\leq k$
+$u(\vx)=\E F(\vx,\rmG)$
+$\beta$
+$\theta_*$
+$0.73$
+$p<0.001$
+$0.85$
+$X(\eta) \sim P_{\eta}$
+$s$
+$T$
+$EU(d)$
+$\rho_i^\gamma$
+$M$
+$$H^{\rm text.}(g,t=1) = \sum_{j\neq 0} \widetilde{\ast}(\sigma_{j})\;\widetilde{\ast}(\sigma_{j+1}) + \widetilde{\ast}(\sigma_{0})\;\widetilde{\ast}^g(\sigma_{1}) + \Delta \sum_{j}( 1 - P_{j}^{\widetilde{\ast}}), \qquad \text{(4.23)}$$
+$\mu,\nu$
+$p_{\mathrm{bl}}=0.3$
+$\square$
+$C$
+$1<I_\mathrm{E}-Y_\mathrm{E}<4$
+$i_1,i_2$
+$h_z$
+$-1$
+$\xi\geq-1$
+$\gamma$
+$M_*$
+$18\,111\,853$
+$$(Q_{s})_{j,j+1} = -\frac{1-s}{2}, \;\; (Q_{s})_{j,j-1} = -\frac{1+s}{2}, \;\; (Q_{s})_{j,j} = 1, \;\; (Q_{s})_{j,k} = 0 \;\; (|j-k|>1). \qquad \text{(C.3)}$$
+$a<9$
+$1.670\,{\scriptstyle\pm 0.018}$
+$A\otimes I \hookrightarrow B$
+$f_b$
+$\tau\ge5$
+$$\varepsilon = [0 \to B \to F \to A \to 0] \in \operatorname{Ext}^1_{2C}(A,B) ,$$
+$\sigma_{\pi,H} = 1.4$
+$[0,\infty)^m$
+$0.07612\,{\scriptstyle\pm 0.00214}$
+$B(-D) \subset B$
+$a$
+$G$
+$512\times1024$
+$$\begin{aligned} \widehat{U}(t) & = \int_0^t \widehat{\Psi}(\widehat{U}(v),\widehat{S}(v-)) dv, \quad t \ge 0, & \text{(5)} \\ \widehat{S}(t) & = Z(\widehat{U}(t)), \quad t \ge 0, & \text{(6)} \end{aligned}$$
+$\pm$
+$BG\times S^{1}$
+$\omega$
+$0.24$
+$p^\gamma = (p_1^\gamma, \dots, p_K^\gamma)$
+$V\ge1$
+$L_0(N)=2.59587+0.82728N^{-0.32873}$
+$g$
+$\omega-\omega'\geq(b-a)/2$
+$q_\perp$
+$\log Z_{0,n}^{\beta+t,\omega}(0,\mathbf 1)-nf_n(\beta+t)=\sum_{j=1}^n D_j$
+$\Delta$
+$BG$
+$E_q$
+$\mathbf{H}_{a,t}$
+$a_0=a_0(d)$
+$\bm{n}\in\mathbb{N}^{|\Delta^+_{\mathfrak{g}}|}$
+$h^{\rm back}_{j}=1.5$
+$C_{\star}<b_{K+1}\le b_0\,(1+\gamma+\gamma^2)^{K+1}$
+$N_A \times N_B$
+$v_b=c-by$
+$\omega^2>0.10$
+$$\mathcal K\le2+2\,(\chi_{\star}^2+2)\,\big(C(\lambda)+\kappa_{\sA}\big)$$
+$\lambda(\beta)<\infty$
+$-$
+$<0.7$
+$(x, k)$
+$G(\gamma,v^\gamma(u),\eta)=0$
+$P\times_B M \to M$
+$+1$
+$\lambda_k$
+$d$
+$f$
+$m\le5$
+$\mathbf{A}$
+$^{2}$
+$q=3$
+$b$
+$$\widehat{\Psi}_k(u,s \, ; \, \sigma) = \mathbb{E}[h_k(u,s,X(\sigma))] \qquad \text{(128)}$$
+$\E_0$
+$\sigma(pp\to H^{++}H^{--})$
+$\operatorname{Var}_q(f)\le c\,\E_q|\nabla f|^2$
+$^{1}$
+$$\mathcal I_\alpha^-(C_-)=\mathcal I_\alpha^+(C_-U_h),\qquad \Gamma_{\alpha,\mathcal T,-,\boldsymbol\eta}(\Lambda)= \Gamma_{\alpha,\mathcal T,+,\boldsymbol\eta}(U_h\Lambda)U_h . \qquad \text{(83)}$$
+$$\operatorname{rk}(F) = \frac{\sum \operatorname{rank}_{X_i}(F)\deg(X_i^\mathrm{red})}{\sum \deg(X_i^\mathrm{red})} . \qquad \text{(17)}$$
+$\widehat{\Psi}(u,s \, ; \, \sigma_*)$
+$z = 8.40$
+$(S,H)$
+$0.01$
+$480\times960$
+$t$
+$v = (0,2H,\chi) \in \operatorname{H} ^{\bullet} ( S, \mathbb{Z} )$
+$\overline L$
+$0$
+$25$
+$^{17}$
+$j=x$
+$i$
+$\pm$
+$5\nmid19$
+$\mathbf{P}_N^\omega(k,S_k)$
+$J_\mathrm{E}<23.3$
+$u$
+$q$
+$h_z$
+$+0.0000018$
+$$(\mu-1)\kappa=(\mu+1)a .$$
+$k$
+$\Omega=\left(\begin{smallmatrix}0&I_n \\ I_n&0\end{smallmatrix}\right)$
+$465\,652$
+$G$
+$h(\mathfrak{g})$
+$31.1$
+$\mathbb{Z}_{2}$
+$$b = -\tfrac{1}{2} (\mu_0 + \mu_1)^{\top} w + \log \tfrac{n_1}{n_0},$$
+$95\%$
+$p_z=\eta(1+z)$
+$d$
+$-Q(t)$
+$19+\binom{19}2+19\binom{18}2<19^3$
+$$b\ge 2\tau-17+\min(\tau,8).$$
+$\chi$
+$F = \mathcal{O}_C$
+$$\begin{aligned} \alpha & =\gamma\left(w-\frac{\Delta}{k'}\right)+\epsilon_\alpha, \qquad |\epsilon_\alpha|\leq\gamma, \\ \beta & =(d-\gamma)\left(w+\frac{d}{k'}\frac{\Delta}{k'}\right) +\epsilon_\beta, \qquad |\epsilon_\beta|\leq(d-\gamma)\left(2-\frac{d}{k'}\right). \end{aligned}$$
+$17$
+$M_{i,t-1},Y_{i,t-1}$
+$t\in[\tau,T]$
+$\square$
+$Y_k(r) = 0$
+$$\mathbf{y}_t = \mathbf{c}_H + \mathbf{B}_H\, \mathbf{y}_{t-1} + \mathbf{D}_H\, \mathbf{A}\, \boldsymbol{\eta}_t, \qquad \mathbf{B}_H = \begin{pmatrix} 0.3 & -0.05 \\ 0.2 & 0.9 \end{pmatrix}, \qquad \mathbf{D}_H = \begin{pmatrix} 1.5 & 0 \\ 0 & 1.4 \end{pmatrix},$$
+$1.35$
+$\eta\ge\nu\ge1$
+$\mathbb{E}\, I_q \simeq q!\, N^{-D(q-1)}$
+$$\begin{array}{l} d & \text{before the algebraic test} & \text{classes remaining} \\ \text{17} & \text{4 148 705} & \text{11} \\ \text{18} & \text{13 721} & \text{22} \\ \text{19} & \text{9 213} & \text{0} \end{array}$$
+$f$
+$-$
+$S=0$
+$L$
+$A_i$
+$15$
+$D$
+$\mathsf Q$
+$(u,k)$
+$\operatorname{Ent}_q(f^2)\le c\,\E_q|\nabla f|^2$
+$L_i(I)$
+$\sS$
+$\lambda5007$
+$D \to 0$
+$T_\mathrm{eff}$
+$u,v$
+$B=102$
+$46.1\%$
+$Q$
+$26.9 \pm 13.0$
+$U(n)$
+$[-22.86, -9.43]$
+$\lambda_k > 0$
+$\ell_G = 1$
+$\lambda=(a^b)$
+$S'=0$
+$d = 1536$
+$\rY_i$
+$Q$
+$\mathbf{m}_t \gets \beta_1 \mathbf{m}_{t-1}+(1-\beta_1)\mathbf{G}_t$
+$0\log0=0$
+$\lambda f=1$
+$F_k^\gamma$
+$M_*$
+$\|\Delta \mathbf{W} \mathbf{q}_i\|_2^2$
+$1-t$
+$-$
+$\mathcal J=1/(2t_1t_2t_3)$
+$1-a=1+a$
+$a=0.4$
+$(I_\mathrm{E})$
+$w_{ji}$
+$1-c+cY$
+$P_F(t),P_{\mathcal{O}_X}(t)$
+$(m_0, h_x)$
+$s$
+$\tau_i$
+$$E_P\left[\sqrt{\frac{\pi(w)}{\pi(v)}}\right]=\frac{\Gamma((a_{w}+1)/2)\Gamma(a_{v}/2)}{\Gamma(a_{w}/2)\Gamma((a_{v}+1)/2)}$$
+$x$
+$10$
+$_3$
+$[\vartheta_{\mathrm{ss}},\vartheta_{\mathrm{ss}}+\pi)$
+$99\%$
+$c_{\tau,j}$
+$t>0$
+$C(\nu)$
+$a+n=m$
+$S$
+$k=m-a$
+$n'^{(2)}$
+$_2$
+$N$
+$0<\gamma_0\le b/4$
+$\langle z \rangle = 7.9$
+$(-1,-1)$
+$b'>0$
+$z\!\rightarrow\!x$
+$$\left|L_a(F_i)-\frac{1}{k}L_a(S)\right| \leq\sum_{z=1}^{\ell-1}\frac{1}{2^z}+\frac{1}{2^\ell}. \qquad \text{(20)}$$
+$g_{R}\mapsto -g_{R}$
+$\delta_1$
+$$\mathrm{H}^{2}(S^{2},\mathbb{Z})\cong \mathbb{Z} \qquad \text{(1.2)}$$
+$J_\mathrm{E}$
+$p$
+$\uparrow$
+$q$
+$IJK,LM,NQ,OP,RS$
+$^{+0.05}_{-0.04}$
+$\tau$
+$(\gamma_m,\sigma_m) \to (0,\sigma_*)$
+$M_\mathrm{UV}$
+$u^{-1-\rho}$
+$\uparrow$
+$\bar R$
+$\sim 10^{10}$
+$1-\beta$
+$-20.9$
+$T_{\mathrm{bl}}$
+$a$
