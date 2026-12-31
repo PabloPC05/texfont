@@ -2185,7 +2185,10 @@ assert all(abs(x) < 1 << 19 for x, _ in MOVE.values())  # so the highest bit of 
 alone = {v: high[v, FITS - (v >> 3)] for v in HEX}  # the highest digit of one piece
 # CoreText puts these glyphs in place of deleted letters if there are enough, and Safari makes a
 # blank that takes the place of a space as wide as a space. One glyph more makes that rare.
-e.simple({g: [hung[g], *(total[j, x >> 4*j & 15, 0] for j in range(4)), alone[x >> 16 & 15], pad] for g, (x, _) in MOVE.items()}, "hang")
+# Windows gives up on a line that gets much longer than its text, so blanks that only move up or down
+# go without. After the last piece with a width they come after what it pays, where nothing is drawn.
+upright = {hung[g]: g for g, (x, _) in MOVE.items() if not x and not outline.get(g)}
+e.simple({g: [hung[g], *(total[j, x >> 4*j & 15, 0] for j in range(4)), alone[x >> 16 & 15], pad] if hung[g] not in upright else hung[g] for g, (x, _) in MOVE.items()}, "hang")
 e.liga({(g, pad): g for g in alone.values()}, "hang")
 # A piece adds the widths before it to its own. The first one has nothing to add.
 for j in range(4):
@@ -2216,7 +2219,9 @@ wide = {v: total[0, v, 0] for v in HEX if v}  # the highest digit takes many gly
 e.simple({**{digit[j, v]: pay(v << 4*j) for j, v in digit}, **{high[v, FITS]: [wide.get(v, pad), pad] for v in HEX}, **dict.fromkeys(total.values(), pad)}, "pay")
 e.simple({g: pay(v << 16) for v, g in wide.items()}, "pay")
 e.liga({(pad,) * 4 + (OVER,): OVER, (pad,) * 4 + (EARLY,): pad, (pad,) * 6: pad}, "tidy")
-e.liga({(hung[g], OVER): g for g in PIECES}, "too wide")
+e.reverse([(upright, [{OVER, *upright.values()}])], base=True, tag="too wide")
+e.ctx([([{OVER, *upright.values()}], upright, []), *[([], upright, [set(upright)] * n + [OVER]) for n in range(4)]], base=True, tag="too wide")
+e.liga({(hung[g], OVER): g for g in PIECES if hung[g] not in upright}, "too wide")
 
 
 # =============================================================================
