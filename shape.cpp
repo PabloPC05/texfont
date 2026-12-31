@@ -1,4 +1,4 @@
-// shape FONT.otf LINES.txt OUT.txt dw|usp : shapes every line with DirectWrite or Uniscribe and writes the glyphs and positions
+// shape FONT.otf LINES.txt OUT.txt dw|usp|room|least|outlines : shapes every line with DirectWrite or Uniscribe and writes the glyphs and positions
 #define NOMINMAX
 #include <windows.h>
 #include <d2d1.h>
@@ -49,6 +49,24 @@ struct Sink : IDWriteTextRenderer {
   HRESULT __stdcall DrawInlineObject(void*, FLOAT, FLOAT, IDWriteInlineObject*, BOOL, BOOL, IUnknown*) override { return S_OK; }
 };
 
+// One line of text for the analyzer, and the script runs it finds
+struct Text : IDWriteTextAnalysisSource, IDWriteTextAnalysisSink {
+  const std::wstring& w; struct Run { UINT32 at, n; DWRITE_SCRIPT_ANALYSIS a; }; std::vector<Run> runs;
+  Text(const std::wstring& t) : w(t) {}
+  HRESULT __stdcall QueryInterface(REFIID, void** p) override { *p = nullptr; return E_NOINTERFACE; }
+  ULONG __stdcall AddRef() override { return 1; }
+  ULONG __stdcall Release() override { return 1; }
+  HRESULT __stdcall GetTextAtPosition(UINT32 p, WCHAR const** t, UINT32* n) override { *t = p < w.size() ? w.data() + p : nullptr; *n = p < w.size() ? (UINT32)w.size() - p : 0; return S_OK; }
+  HRESULT __stdcall GetTextBeforePosition(UINT32 p, WCHAR const** t, UINT32* n) override { *t = p ? w.data() : nullptr; *n = p; return S_OK; }
+  DWRITE_READING_DIRECTION __stdcall GetParagraphReadingDirection() override { return DWRITE_READING_DIRECTION_LEFT_TO_RIGHT; }
+  HRESULT __stdcall GetLocaleName(UINT32 p, UINT32* n, WCHAR const** l) override { *l = L"en-us"; *n = (UINT32)w.size() - p; return S_OK; }
+  HRESULT __stdcall GetNumberSubstitution(UINT32 p, UINT32* n, IDWriteNumberSubstitution** s) override { *s = nullptr; *n = (UINT32)w.size() - p; return S_OK; }
+  HRESULT __stdcall SetScriptAnalysis(UINT32 p, UINT32 n, DWRITE_SCRIPT_ANALYSIS const* a) override { runs.push_back({p, n, *a}); return S_OK; }
+  HRESULT __stdcall SetLineBreakpoints(UINT32, UINT32, DWRITE_LINE_BREAKPOINT const*) override { return S_OK; }
+  HRESULT __stdcall SetBidiLevel(UINT32, UINT32, UINT8, UINT8) override { return S_OK; }
+  HRESULT __stdcall SetNumberSubstitution(UINT32, UINT32, IDWriteNumberSubstitution*) override { return S_OK; }
+};
+
 // The outline of a glyph as DirectWrite draws it
 struct Outline : IDWriteGeometrySink {
   unsigned long long h = 14695981039346656037ull; int n = 0;
@@ -94,6 +112,36 @@ int wmain(int, wchar_t** a) {
     for (int i = 0; i < face->GetGlyphCount(); i++) {
       UINT16 id = (UINT16)i; Outline o; DWRITE_GLYPH_METRICS m; CK(face->GetDesignGlyphMetrics(&id, 1, &m)); CK(face->GetGlyphRunOutline(1000, &id, nullptr, nullptr, 1, FALSE, FALSE, &o));
       out << m.advanceWidth << " " << m.leftSideBearing << " " << m.rightSideBearing << " " << o.n << " " << o.h << "\n";
+    }
+    return 0;
+  }
+  if (!wcscmp(a[4], L"room") || !wcscmp(a[4], L"least")) {  // the analyzer, with plenty of room for glyphs, or the least room that works
+    bool least = a[4][0] == L'l';
+    ComPtr<IDWriteFontFile> file; ComPtr<IDWriteFontFace> face; ComPtr<IDWriteFactory> g; ComPtr<IDWriteTextAnalyzer> an; wchar_t full[MAX_PATH]; GetFullPathNameW(a[1], MAX_PATH, full, nullptr);
+    CK(DWriteCreateFactory(DWRITE_FACTORY_TYPE_ISOLATED, __uuidof(IDWriteFactory), (IUnknown**)g.GetAddressOf())); CK(g->CreateTextAnalyzer(&an));
+    CK(g->CreateFontFileReference(full, nullptr, &file)); IDWriteFontFile* fs[] = {file.Get()}; CK(g->CreateFontFace(DWRITE_FONT_FACE_TYPE_CFF, 1, fs, 0, DWRITE_FONT_SIMULATIONS_NONE, &face));
+    while (std::getline(in, line)) {
+      std::wstring w = wide(line); std::string s; char b[160]; Text t(w); UINT32 n = (UINT32)w.size();
+      if (n) CK(an->AnalyzeScript(&t, 0, n, &t));
+      double x = 0;
+      for (auto& r : t.runs) {
+        std::vector<UINT16> cl(r.n), id; std::vector<DWRITE_SHAPING_TEXT_PROPERTIES> tp(r.n); std::vector<DWRITE_SHAPING_GLYPH_PROPERTIES> gp; UINT32 got = 0;
+        auto go = [&](UINT32 cap) { id.assign(cap, 0); gp.assign(cap, {}); return an->GetGlyphs(w.data() + r.at, r.n, face.Get(), FALSE, FALSE, &r.a, L"en-us", nullptr, nullptr, nullptr, 0, cap, cl.data(), tp.data(), id.data(), gp.data(), &got); };
+        if (least) {
+          UINT32 lo = 0, hi = std::min(65000u, r.n * 60 + 3000);
+          HRESULT h = go(hi); if (FAILED(h)) { snprintf(b, sizeof b, " E%08lx", h); s += b; continue; }
+          UINT32 out_ = got; while (hi - lo > 1) { UINT32 m = (lo + hi) / 2; if (SUCCEEDED(go(m))) hi = m; else lo = m; }
+          snprintf(b, sizeof b, " %u,%u,%u", r.n, out_, hi); s += b; continue;
+        }
+        HRESULT h = go(std::min(65000u, r.n * 60 + 3000));
+        if (FAILED(h)) { snprintf(b, sizeof b, " E%08lx", h); s += b; continue; }
+        std::vector<FLOAT> adv(got); std::vector<DWRITE_GLYPH_OFFSET> off(got);
+        CK(an->GetGlyphPlacements(w.data() + r.at, cl.data(), tp.data(), r.n, id.data(), gp.data(), got, face.Get(), 100, FALSE, FALSE, &r.a, L"en-us", nullptr, nullptr, 0, adv.data(), off.data()));
+        snprintf(b, sizeof b, " R1,%u,%.2f,0", r.at, x); s += b;
+        for (UINT32 i = 0; i < got; i++) { snprintf(b, sizeof b, " %u:%.2f:%.2f:%.2f", id[i], adv[i], off[i].advanceOffset, off[i].ascenderOffset); s += b; x += adv[i]; }
+        s += " C";
+      }
+      out << s << "\n" << std::flush;
     }
     return 0;
   }

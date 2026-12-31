@@ -12,7 +12,6 @@ jobs:
       fail-fast: false
       matrix:
         font: [old, derivatives, cancel, arrows, ce, units]
-        part: [0, 1, 2]
     steps:
       - uses: actions/checkout@v4
       - shell: cmd
@@ -21,44 +20,14 @@ jobs:
           cl /nologo /EHsc /O2 /std:c++17 shape.cpp /link dwrite.lib usp10.lib gdi32.lib
       - shell: bash
         run: |
-          python -c "import sys; d=open('lines.txt','rb').read().split(b'\n')[:-1][${{ matrix.part }}::3]; open('part.txt','wb').write(b''.join(x+b'\n' for x in d))"
-          f=${{ matrix.font }}; mkdir out
-          ./shape.exe $f.otf part.txt out/lines.$f.${{ matrix.part }} dw
-          if [ ${{ matrix.part }} = 0 ]; then
-            ./shape.exe $f.otf part.txt out/outlines.$f outlines
-            if [ $f != old ]; then ./shape.exe $f.otf cmd.$f.txt out/cmd.$f dw; fi
-          fi
+          f=${{ matrix.font }}; mkdir out; [ $f = old ] && cp plain.txt cmd.old.txt
+          ./shape.exe $f.otf cmd.$f.txt out/room.$f room
+          python -c "d=open('lines.txt','rb').read().split(b'\n')[:-1][::3]; open('part.txt','wb').write(b''.join(x+b'\n' for x in d))"
+          ./shape.exe $f.otf part.txt out/rlines.$f room
+          if [ $f = old ]; then ./shape.exe $f.otf cmd.old.txt out/dw.old dw; ./shape.exe $f.otf cmd.old.txt out/least.old least; fi
           ls -l out
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.font }}-${{ matrix.part }}
+          name: room-${{ matrix.font }}
           path: out
           retention-days: 7
-  time:
-    runs-on: windows-latest
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        part: [0, 1]
-    steps:
-      - uses: actions/checkout@v4
-      - shell: cmd
-        run: |
-          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath`) do call "%%i\VC\Auxiliary\Build\vcvars64.bat"
-          cl /nologo /EHsc /O2 /std:c++17 shape.cpp /link dwrite.lib usp10.lib gdi32.lib
-      - name: Shape
-        shell: bash
-        run: |
-          python lines.py dw ${{ matrix.part }}
-          for r in 1 2 3; do for f in *.otf; do for k in a b d e; do
-            echo "TIME $f $k $(./shape.exe $f dw.$k.part $f.$k.txt dw)"
-          done; done; done | tee times.txt
-          python - <<'P'
-          import collections, re
-          d = collections.defaultdict(list)
-          for l in open("times.txt"):
-              m = re.match(r"TIME (\S+) (\w) .* (\d+) ms", l)
-              if m: d[m[1], m[2]].append(int(m[3]))
-          for f in sorted({k[0] for k in d}): print("SUM %-16s" % f, *("%s %5d" % (k, min(d[f, k])) for k in "abde"), " / old", *("%.2f" % (min(d[f, k]) / max(1, min(d["old.otf", k]))) for k in "abde"))
-          P

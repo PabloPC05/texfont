@@ -1,0 +1,387 @@
+$x^2$
+$\frac{a}{b}$
+$\frac12$
+$\sqrt{x}$
+$\alpha+\beta$
+$E=mc^2$
+$x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$
+$\sum_{i=1}^n i=\frac{n(n+1)}{2}$
+$\int_0^1 x^2\,dx$
+$\begin{pmatrix}1&2\\3&4\end{pmatrix}$
+$\lim_{x\to0}\frac{\sin x}{x}=1$
+$e^{i\pi}+1=0$
+$a_{n+1}=a_n+d$
+$\vec{F}=m\vec{a}$
+$\left(\frac{a}{b}\right)^2$
+Hello world.
+The roots of $ax^2+bx+c=0$ are $x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$ when $a\ne0$, as we saw in the last lecture.
+$\frac{a}{b}$
+x$\frac{a}{b}$
+xx$\frac{a}{b}$
+xxx$\frac{a}{b}$
+xxxx$\frac{a}{b}$
+xxxxx$\frac{a}{b}$
+xxxxxx$\frac{a}{b}$
+xxxxxxx$\frac{a}{b}$
+xxxxxxxx$\frac{a}{b}$
+xxxxxxxxx$\frac{a}{b}$
+xxxxxxxxxx$\frac{a}{b}$
+xxxxxxxxxxx$\frac{a}{b}$
+xxxxxxxxxxxx$\frac{a}{b}$
+xxxxxxxxxxxxx$\frac{a}{b}$
+xxxxxxxxxxxxxx$\frac{a}{b}$
+xxxxxxxxxxxxxxx$\frac{a}{b}$
+xxxxxxxxxxxxxxxx$\frac{a}{b}$
+xxxxxxxxxxxxxxxxx$\frac{a}{b}$
+xxxxxxxxxxxxxxxxxx$\frac{a}{b}$
+xxxxxxxxxxxxxxxxxxx$\frac{a}{b}$
+xxxxxxxxxxxxxxxxxxxx$\frac{a}{b}$
+xxxxxxxxxxxxxxxxxxxxx$\frac{a}{b}$
+xxxxxxxxxxxxxxxxxxxxxx$\frac{a}{b}$
+xxxxxxxxxxxxxxxxxxxxxxx$\frac{a}{b}$
+xxxxxxxxxxxxxxxxxxxxxxxx$\frac{a}{b}$
+xxxxxxxxxxxxxxxxxxxxxxxxx$\frac{a}{b}$
+xxxxxxxxxxxxxxxxxxxxxxxxxx$\frac{a}{b}$
+xxxxxxxxxxxxxxxxxxxxxxxxxxx$\frac{a}{b}$
+xxxxxxxxxxxxxxxxxxxxxxxxxxxx$\frac{a}{b}$
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxx$\frac{a}{b}$
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx$\frac{a}{b}$
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx$\frac{a}{b}$
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx$\frac{a}{b}$
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx$\frac{a}{b}$
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx$\frac{a}{b}$
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx$\frac{a}{b}$
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx$\frac{a}{b}$
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx$\frac{a}{b}$
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx$\frac{a}{b}$
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx$\frac{a}{b}$
+$\begin{matrix} a \\ b+c \end{matrix}$
+Text $\sum^{= , \bm\alpha \int }_{y \sin , } \! \! ) $ and $$\text{if } $$.
+Text $x $ and $$\bigl( $$.
+Text $\bigl( $ and $$\le x \frac{, \lim_{a \bmod } 42 }{1 } $$.
+Text $\frac{\! \alpha f \mathbb{R} }{\sin + x } \| $ and $$\| - $$.
+Text $' $ and $$\bigl( $$.
+Text $x \bmod $ and $$\bm\alpha \Gamma \, $$.
+Text $, $ and $$\alpha \Big| ' $$.
+Text $y - $ and $$\cdots \bmod ( \Gamma $$.
+Text $\sqrt{\alpha } $ and $$= ( $$.
+Text $- y \bm\alpha $ and $$\frac{\int a - }{( \frac{\sin \sin }{\bmod \alpha } } $$.
+Text $\lim_{42 } $ and $$\left[ \bmod \right| $$.
+Text $\cdots \! 42 = $ and $$\bmod $$.
+Text $\int \int $ and $$= \alpha x f $$.
+Text $\norm{\mathsf{A} } 42 $ and $$x z_{+ } $$.
+Text $\| \sin $ and $$\bigl( x 42 1 $$.
+Text $\xrightarrow{1 ( } ) {\rm d} $ and $$) \not\in $$.
+Text $\left. \mathsf{A} ) \alpha \le \right) $ and $$f = \cdots \overline{V } $$.
+Text $\sqrt{\frac{a ) {\rm d} \bm\alpha }{y V } \left| a \bigl( + \right| } $ and $$' $$.
+Text $- 1 $ and $$\Gamma {\rm d} $$.
+Text $\le $ and $$\cdots $$.
+Text $\sqrt{\le x \| } $ and $$\bmod $$.
+Text $\alpha \Gamma \le \binom{\sin }{\bm\alpha } $ and $$\mathsf{A} y , $$.
+Text $f $ and $$\sin f $$.
+Text $\mathbb{R} \alpha $ and $$1 $$.
+Text $\mathbb{R} $ and $${\rm d} x ( ( $$.
+Text $( a $ and $$y a $$.
+\newcommand{\R}{\mathbb{R}}Let $x \in \R^n$ and $f:\R\to\R$.
+\DeclareMathOperator*{\argmin}{arg\,min}$$\argmin_{x} f(x)$$
+$$\sum_{\substack{x_{ij}\in\mathbb{R}\\\sqrt{y_{a_{b}}}\le\frac{1}{2}}}\frac{c}{d}$$
+$$\boxed{E=mc^2}+\boxed{\frac1x}$$
+$\begin{cases}1&x>0\\0\end{cases}$ $\left(\begin{array}{cc}1&2\\3&4\end{array}\right)$
+$$\sum_{a }^{- \mathsf{A} } z^{\le } \Big| \lim_{\bigl( } $$ $' \cdots \sin $
+$$) $$ $a $
+$$\norm{{\rm d} \bm\alpha } $$ $\overline{\Big| \int \left| \Gamma \right| } $
+Text $
+Text $\le
+Text $\le \b
+Text $\le \bmod
+Text $\le \bmod = 
+Text $\le \bmod = \ma
+Text $\le \bmod = \mathb
+Text $\le \bmod = \mathbb{R
+Text $\le \bmod = \mathbb{R} $
+Text $\le \bmod = \mathbb{R} $ an
+Text $\le \bmod = \mathbb{R} $ and $
+Text $\le \bmod = \mathbb{R} $ and $$a 
+Text $\le \bmod = \mathbb{R} $ and $$a \fr
+Text $\le \bmod = \mathbb{R} $ and $$a \frac{
+Text $\le \bmod = \mathbb{R} $ and $$a \frac{z^{
+Text $\le \bmod = \mathbb{R} $ and $$a \frac{z^{\li
+Text $\le \bmod = \mathbb{R} $ and $$a \frac{z^{\lim_{
+Text $\le \bmod = \mathbb{R} $ and $$a \frac{z^{\lim_{\le
+Text $\le \bmod = \mathbb{R} $ and $$a \frac{z^{\lim_{\le } 
+Text $\le \bmod = \mathbb{R} $ and $$a \frac{z^{\lim_{\le } } \
+Text $\le \bmod = \mathbb{R} $ and $$a \frac{z^{\lim_{\le } } \le 
+Text $\le \bmod = \mathbb{R} $ and $$a \frac{z^{\lim_{\le } } \le \su
+Text $\le \bmod = \mathbb{R} $ and $$a \frac{z^{\lim_{\le } } \le \sum^{
+Text $\le \bmod = \mathbb{R} $ and $$a \frac{z^{\lim_{\le } } \le \sum^{' \
+Text $\le \bmod = \mathbb{R} $ and $$a \frac{z^{\lim_{\le } } \le \sum^{' \bm\
+Text $\le \bmod = \mathbb{R} $ and $$a \frac{z^{\lim_{\le } } \le \sum^{' \bm\alp
+Text $\le \bmod = \mathbb{R} $ and $$a \frac{z^{\lim_{\le } } \le \sum^{' \bm\alpha 
+Text $\le \bmod = \mathbb{R} $ and $$a \frac{z^{\lim_{\le } } \le \sum^{' \bm\alpha \su
+Text $\le \bmod = \mathbb{R} $ and $$a \frac{z^{\lim_{\le } } \le \sum^{' \bm\alpha \sum_{
+Text $\
+Text $\sum
+Text $\sum^{=
+Text $\sum^{= , 
+Text $\sum^{= , \bm
+Text $\sum^{= , \bm\al
+Text $\sum^{= , \bm\alpha
+Text $\sum^{= , \bm\alpha \i
+Text $\sum^{= , \bm\alpha \int 
+Text $\sum^{= , \bm\alpha \int }_{
+Text $\sum^{= , \bm\alpha \int }_{y \
+Text $\sum^{= , \bm\alpha \int }_{y \sin
+Text $\sum^{= , \bm\alpha \int }_{y \sin , 
+Text $\sum^{= , \bm\alpha \int }_{y \sin , } \
+Text $\sum^{= , \bm\alpha \int }_{y \sin , } \! \
+Text $\sum^{= , \bm\alpha \int }_{y \sin , } \! \! )
+Text $\sum^{= , \bm\alpha \int }_{y \sin , } \! \! ) $ 
+Text $\sum^{= , \bm\alpha \int }_{y \sin , } \! \! ) $ and
+Text $\sum^{= , \bm\alpha \int }_{y \sin , } \! \! ) $ and $$
+Text $\sum^{= , \bm\alpha \int }_{y \sin , } \! \! ) $ and $$\te
+Text $\sum^{= , \bm\alpha \int }_{y \sin , } \! \! ) $ and $$\text{
+Text $\sum^{= , \bm\alpha \int }_{y \sin , } \! \! ) $ and $$\text{if 
+Text $\sum^{= , \bm\alpha \int }_{y \sin , } \! \! ) $ and $$\text{if } $
+Text $z^
+Text $z^{\n
+Text $z^{\not\
+Text $z^{\not\in 
+Text $z^{\not\in ( \
+Text $z^{\not\in ( \sum
+Text $z^{\not\in ( \sum^{\
+Text $z^{\not\in ( \sum^{\big
+Text $z^{\not\in ( \sum^{\bigl( 
+Text $z^{\not\in ( \sum^{\bigl( \be
+Text $z^{\not\in ( \sum^{\bigl( \begin
+Text $z^{\not\in ( \sum^{\bigl( \begin{pm
+Text $z^{\not\in ( \sum^{\bigl( \begin{pmatr
+Text $z^{\not\in ( \sum^{\bigl( \begin{pmatrix}
+Text $z^{\not\in ( \sum^{\bigl( \begin{pmatrix} \G
+Text $z^{\not\in ( \sum^{\bigl( \begin{pmatrix} \Gamm
+Text $z^{\not\in ( \sum^{\bigl( \begin{pmatrix} \Gamma \
+Text $z^{\not\in ( \sum^{\bigl( \begin{pmatrix} \Gamma \alp
+Text $z^{\not\in ( \sum^{\bigl( \begin{pmatrix} \Gamma \alpha 
+Text $z^{\not\in ( \sum^{\bigl( \begin{pmatrix} \Gamma \alpha \\ 
+Text $z^{\not\in ( \sum^{\bigl( \begin{pmatrix} \Gamma \alpha \\ \fr
+Text $z^{\not\in ( \sum^{\bigl( \begin{pmatrix} \Gamma \alpha \\ \frac{
+Text $z^{\not\in ( \sum^{\bigl( \begin{pmatrix} \Gamma \alpha \\ \frac{\| 
+Text $z^{\not\in ( \sum^{\bigl( \begin{pmatrix} \Gamma \alpha \\ \frac{\| f }
+Text $z^{\not\in ( \sum^{\bigl( \begin{pmatrix} \Gamma \alpha \\ \frac{\| f }{' 
+Text $z^{\not\in ( \sum^{\bigl( \begin{pmatrix} \Gamma \alpha \\ \frac{\| f }{' \no
+Text $z^{\not\in ( \sum^{\bigl( \begin{pmatrix} \Gamma \alpha \\ \frac{\| f }{' \not\i
+Text $z^{\not\in ( \sum^{\bigl( \begin{pmatrix} \Gamma \alpha \\ \frac{\| f }{' \not\in 4
+Text ${\
+Text ${\rm 
+Text ${\rm d} 
+Text ${\rm d} + \
+Text ${\rm d} + \bmo
+Text ${\rm d} + \bmod \
+Text ${\rm d} + \bmod \fra
+Text ${\rm d} + \bmod \frac{\
+Text ${\rm d} + \bmod \frac{\big
+Text ${\rm d} + \bmod \frac{\bigl( 
+Text ${\rm d} + \bmod \frac{\bigl( \si
+Text ${\rm d} + \bmod \frac{\bigl( \sin \
+Text ${\rm d} + \bmod \frac{\bigl( \sin \sqr
+Text ${\rm d} + \bmod \frac{\bigl( \sin \sqrt[3
+Text ${\rm d} + \bmod \frac{\bigl( \sin \sqrt[3]{x
+Text ${\rm d} + \bmod \frac{\bigl( \sin \sqrt[3]{x} \
+Text ${\rm d} + \bmod \frac{\bigl( \sin \sqrt[3]{x} \le 
+Text ${\rm d} + \bmod \frac{\bigl( \sin \sqrt[3]{x} \le }{\
+Text ${\rm d} + \bmod \frac{\bigl( \sin \sqrt[3]{x} \le }{\le 
+Text ${\rm d} + \bmod \frac{\bigl( \sin \sqrt[3]{x} \le }{\le \le
+Text ${\rm d} + \bmod \frac{\bigl( \sin \sqrt[3]{x} \le }{\le \le 1 
+Text ${\rm d} + \bmod \frac{\bigl( \sin \sqrt[3]{x} \le }{\le \le 1 y }
+Text ${\rm d} + \bmod \frac{\bigl( \sin \sqrt[3]{x} \le }{\le \le 1 y } $ 
+Text ${\rm d} + \bmod \frac{\bigl( \sin \sqrt[3]{x} \le }{\le \le 1 y } $ and
+Text ${\rm d} + \bmod \frac{\bigl( \sin \sqrt[3]{x} \le }{\le \le 1 y } $ and $$
+Text ${\rm d} + \bmod \frac{\bigl( \sin \sqrt[3]{x} \le }{\le \le 1 y } $ and $$\in
+Text ${\rm d} + \bmod \frac{\bigl( \sin \sqrt[3]{x} \le }{\le \le 1 y } $ and $$\int \
+Text ${\rm d} + \bmod \frac{\bigl( \sin \sqrt[3]{x} \le }{\le \le 1 y } $ and $$\int \sqr
+Text $\
+Text $\fra
+Text $\frac{\
+Text $\frac{\! \
+Text $\frac{\! \alp
+Text $\frac{\! \alpha 
+Text $\frac{\! \alpha f \
+Text $\frac{\! \alpha f \mat
+Text $\frac{\! \alpha f \mathbb
+Text $\frac{\! \alpha f \mathbb{R}
+Text $\frac{\! \alpha f \mathbb{R} }{
+Text $\frac{\! \alpha f \mathbb{R} }{\si
+Text $\frac{\! \alpha f \mathbb{R} }{\sin +
+Text $\frac{\! \alpha f \mathbb{R} }{\sin + x 
+Text $\frac{\! \alpha f \mathbb{R} }{\sin + x } \
+Text $\frac{\! \alpha f \mathbb{R} }{\sin + x } \| $
+Text $\frac{\! \alpha f \mathbb{R} }{\sin + x } \| $ an
+Text $\frac{\! \alpha f \mathbb{R} }{\sin + x } \| $ and $
+Text $\frac{\! \alpha f \mathbb{R} }{\sin + x } \| $ and $$\|
+Text $\frac{\! \alpha f \mathbb{R} }{\sin + x } \| $ and $$\| - 
+Text $\
+Text $\fra
+Text $\frac{\
+Text $\frac{\Gam
+Text $\frac{\Gamma 
+Text $\frac{\Gamma ( {
+Text $\frac{\Gamma ( {\rm
+Text $\frac{\Gamma ( {\rm d}
+Text $\frac{\Gamma ( {\rm d} \s
+Text $\frac{\Gamma ( {\rm d} \sum^
+Text $\frac{\Gamma ( {\rm d} \sum^{\f
+Text $\frac{\Gamma ( {\rm d} \sum^{\frac
+Text $\frac{\Gamma ( {\rm d} \sum^{\frac{V 
+Text $\frac{\Gamma ( {\rm d} \sum^{\frac{V V \
+Text $\frac{\Gamma ( {\rm d} \sum^{\frac{V V \bm\
+Text $\frac{\Gamma ( {\rm d} \sum^{\frac{V V \bm\alp
+Text $\frac{\Gamma ( {\rm d} \sum^{\frac{V V \bm\alpha 
+Text $\frac{\Gamma ( {\rm d} \sum^{\frac{V V \bm\alpha \! 
+Text $\frac{\Gamma ( {\rm d} \sum^{\frac{V V \bm\alpha \! }{V
+Text $\frac{\Gamma ( {\rm d} \sum^{\frac{V V \bm\alpha \! }{V \!
+Text $\frac{\Gamma ( {\rm d} \sum^{\frac{V V \bm\alpha \! }{V \! } 
+Text $\frac{\Gamma ( {\rm d} \sum^{\frac{V V \bm\alpha \! }{V \! } \cd
+Text $\frac{\Gamma ( {\rm d} \sum^{\frac{V V \bm\alpha \! }{V \! } \cdots
+Text $\frac{\Gamma ( {\rm d} \sum^{\frac{V V \bm\alpha \! }{V \! } \cdots }_
+Text $\frac{\Gamma ( {\rm d} \sum^{\frac{V V \bm\alpha \! }{V \! } \cdots }_{\l
+Text $\frac{\Gamma ( {\rm d} \sum^{\frac{V V \bm\alpha \! }{V \! } \cdots }_{\lim_
+Text $\frac{\Gamma ( {\rm d} \sum^{\frac{V V \bm\alpha \! }{V \! } \cdots }_{\lim_{= 
+Text $\frac{\Gamma ( {\rm d} \sum^{\frac{V V \bm\alpha \! }{V \! } \cdots }_{\lim_{= = f
+\DeclareRobustCommand{\Q}{op}$\Q$
+\providecommand{\Q}{op}$\Q$
+\newcommand*{\Q}{op}$\Q$
+\$ \% \& \( \) \: \> \[ \] \_
+$\dag \deg \det \dim \div \dot \ell \erf \eta \eth \exp \gcd \geq \ggg \hom$
+$\top \url \vee \AA \AE \Id \Im \OE \Pi \Pr \Re \Tr \Xi \aa \ae$
+$y^{x^{\url \vec \vee \AA \AE \Id \Im \OE \Pi \Pr \Re \Tr \Xi \aa \ae \bf \bm \ge}}$
+$y^{x^{\gg \id \in \it \le \lg \ll \ln \mp \mu \ne \ni \nu \oe \pi \pm \rm \sf}}$
+$x^{\ss \to \tr \tt \wp \wr \xi \L \O \P \S \i \l \o}$
+$\emph{ !"&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]`a}$
+$\textsf{ !"&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]`a}$
+\def\Z[4]{#2#3#4#1} $\Z{a}b{c}d$
+\def {\Z} {pq} $\Z$
+\newcommand*{\Z}#1{#1#1} $\Z\Z{x}$
+\renewcommand{\Z}#1{#1#1} $\Z\Z{x}$
+\renewcommand*{\Z}#1{#1#1} $\Z\Z{x}$
+\providecommand{\Z}#1{#1#1} $\Z\Z{x}$
+\providecommand*{\Z}#1{#1#1} $\Z\Z{x}$
+\DeclareRobustCommand{\Z}#1{#1#1} $\Z\Z{x}$
+\DeclareRobustCommand*{\Z}#1{#1#1} $\Z\Z{x}$
+\DeclareMathOperator\Z[4]{#2#3#4#1} $\Z{a}b{c}d$
+\DeclareMathOperator*{\Z}#1{#1#1} $\Z\Z{x}$
+$\vec{\left(\frac ab\right)}$
+$\bar{\overline{T}}$
+$\grave{\sqrt{a}}$
+$\widehat{x_i^{x^2}}$
+$\operatorname{\left(\frac ab\right)}$
+$\mathbin{\left(\frac ab\right)}$
+$\mathclose{\int_a^b}$
+$\boxed{a}$
+$\xrightarrow{\alpha}$
+$\overbrace{\prod_i^k}$
+$$\frac{\sqrt{a}}{\int_a^b}$$
+$$\cfrac{\alpha}{\frac{1}{2}}$$
+$$\stackrel{a}{\int_a^b}$$
+$\sqrt{a}_{x_i^{x^2}}^{\sum\limits_{i=1}^{n}}$
+$$\scriptstyle a^{\int_a^b}_{\sqrt{a}}$$
+$\displaystyle \mathbb{C}_{\left(\frac ab\right)}^{\prod_i^k}$
+$$a_{\sqrt{a}}$$
+$$x_i^{x^2}_{.}$$
+$$\scriptstyle \left(\frac ab\right)_{\sqrt{a}}^{\int_a^b}$$
+$\scriptscriptstyle \left(\frac ab\right)^{\left(\frac ab\right)}_{1}$
+$$\widehat{WW}_{\widehat{WW}}$$
+$$\textstyle \sum\limits_{i=1}^{n}_{\prod_i^k}$$
+$\scriptstyle 1_{\prod_i^k}$
+${\tilde{g}}$
+${\ddot{1}}$
+${\breve{\alpha}}$
+${\mathring{-}}$
+${\widetilde{\sqrt{a}}}$
+${\mathop{x_i^{x^2}}}$
+${\mathopen{\int_a^b}}$
+${\mathinner{1}}$
+${\smash{x_i^{x^2}}}$
+${\bra{x_i^{x^2}}}$
+${\abs{\overline{T}}}$
+${\tag{\prod_i^k}}$
+${\xleftarrow{-}}$
+${\underline{\left(\frac ab\right)}}$
+$${\frac{\sqrt{a}}{\overline{T}}}$$
+$${\cfrac{\overline{T}}{1}}$$
+$${\stackrel{\int_a^b}{\widehat{WW}}}$$
+${\scriptstyle a_{\frac{1}{2}}}$
+$${\scriptscriptstyle \widehat{WW}_{.}^{\prod_i^k}}$$
+${\scriptscriptstyle \frac{1}{2}_{\mathbb{C}}}$
+$${\scriptstyle 1_{\int_a^b}}$$
+${\sqrt{a}_{\prod_i^k}}$
+$${\textstyle \int_a^b^{g}_{\frac{1}{2}}}$$
+${\scriptscriptstyle \widehat{WW}_{g}^{\left(\frac ab\right)}}$
+$${\displaystyle \overline{T}^{\widehat{WW}}}$$
+${\scriptstyle \int_a^b_{1}^{\left(\frac ab\right)}}$
+$${\displaystyle \left(\frac ab\right)_{\alpha}}$$
+${\displaystyle \sqrt{a}^{\overline{T}}}$
+$${\scriptstyle \sqrt{a}_{\left(\frac ab\right)}}$$
+${{\tilde{\sum\limits_{i=1}^{n}}}}$
+${{\ddot{\mathbb{C}}}}$
+${{\breve{a}}}$
+${{\mathring{\sqrt{a}}}}$
+${{\widetilde{g}}}$
+${{\mathbin{a}}}$
+${{\mathclose{\frac{1}{2}}}}$
+${{\ensuremath{\sum\limits_{i=1}^{n}}}}$
+${{\mathstrut{\alpha}}}$
+${{\braket{\left(\frac ab\right)}}}$
+${{\pod{\left(\frac ab\right)}}}$
+${{\xleftarrow{\mathbb{C}}}}$
+${{\sqrt[7]{\widehat{WW}}}}$
+$${{\tbinom{x_i^{x^2}}{-}}}$$
+$${{\underset{\alpha}{\left(\frac ab\right)}}}$$
+$${{\textstyle .^{a}}}$$
+$${{\textstyle \frac{1}{2}_{a}^{\left(\frac ab\right)}}}$$
+${{\scriptstyle \widehat{WW}^{\alpha}_{x_i^{x^2}}}}$
+$${{\scriptstyle \widehat{WW}_{\overline{T}}}}$$
+${{\textstyle -_{-}^{\sqrt{a}}}}$
+${{-^{\alpha}_{\left(\frac ab\right)}}}$
+$${{\scriptstyle \mathbb{C}^{-}_{\int_a^b}}}$$
+${{\scriptscriptstyle \mathbb{C}^{\left(\frac ab\right)}_{g}}}$
+${{{\hat{\int_a^b}}}}$
+${{{\dot{1}}}}$
+${{{\check{\alpha}}}}$
+${{{\grave{x_i^{x^2}}}}}$
+${{{\widehat{1}}}}$
+${{{\operatorname{\left(\frac ab\right)}}}}$
+${{{\mathord{.}}}}$
+${{{\mathpunct{\sum\limits_{i=1}^{n}}}}}$
+${{{\boxed{\alpha}}}}$
+${{{\ket{a}}}}$
+${{{\expval{\mathbb{C}}}}}$
+${{{\tag{.}}}}$
+${{{\xleftarrow{x_i^{x^2}}}}}$
+${{{\sqrt[7]{\int_a^b}}}}$
+$${{{\tfrac{\widehat{WW}}{\sqrt{a}}}}}$$
+$${{{\stackrel{1}{g}}}}$$
+${{{\scriptscriptstyle \frac{1}{2}^{\sqrt{a}}_{\sqrt{a}}}}}$
+$${{{\scriptstyle \sqrt{a}^{g}_{\sqrt{a}}}}}$$
+${{{\textstyle \left(\frac ab\right)^{\int_a^b}}}}$
+${{{\displaystyle \widehat{WW}^{1}}}}$
+$${{{\textstyle \frac{1}{2}_{\widehat{WW}}}}}$$
+$${{{\textstyle x_i^{x^2}^{\mathbb{C}}_{g}}}}$$
+$${{{\scriptstyle \prod_i^k_{x_i^{x^2}}}}}$$
+${{{\scriptstyle 1^{\int_a^b}_{\widehat{WW}}}}}$
+$${{{\textstyle .^{g}_{\alpha}}}}$$
+${{{{\tilde{a}}}}}$
+${{{{\ddot{\frac{1}{2}}}}}}$
+${{{{\breve{\left(\frac ab\right)}}}}}$
+${{{{\mathring{x_i^{x^2}}}}}}$
+${{{{\overline{1}}}}}$
+${{{{\mathrel{\alpha}}}}}$
+${{{{\mathopen{a}}}}}$
+${{{{\mathinner{x_i^{x^2}}}}}}$
+${{{{\smash{\prod_i^k}}}}}$
+${{{{\bra{x_i^{x^2}}}}}}$
+${{{{\abs{1}}}}}$
+${{{{\tag{\sqrt{a}}}}}}$
+${{{{\xleftarrow{a}}}}}$
+${{{{\sqrt{\sum\limits_{i=1}^{n}}}}}}$
+$${{{{\dfrac{1}{\prod_i^k}}}}}$$
+$${{{{\binom{\widehat{WW}}{\widehat{WW}}}}}}$$
+$${{{{\stackrel{a}{1}}}}}$$
