@@ -1,0 +1,1916 @@
+$0\to K\xhookrightarrow{\iota}G\to Q\to0$
+$0\to A\to B\xtwoheadrightarrow{\pi}C\to0$
+$H_n(X,A)\xrightarrow[\partial_n]{\delta}H_{n-1}(A)$
+$C_{n+1}\xrightarrow[n\ge0]{d_{n+1}}C_n$
+$Z_n\xhookrightarrow{i_n}C_n$
+$F_{i-1}\xhookleftarrow{d_i}F_i$
+$G\xtwoheadrightarrow{q}G/N$
+$M/N\xtwoheadleftarrow{p}M$
+$0\to I\xhookrightarrow{\mathrm{incl}}R\to R/I\to0$
+$K_1(R)\xrightarrow[\partial]{K_1(f)}K_1(S)$
+$X\xleftrightarrow[g]{f}Y$
+$A\xrightarrow[g\circ f]{h}C$
+$u\xLeftrightarrow[\text{naturally}]{\sim}v$
+$\mathcal{C}\xleftrightarrow[G]{F}\mathcal{D}$
+$P\xRightarrow[\text{naturality}]{\eta_X}Q$
+$F(GX)\xrightarrow[X\in C]{\epsilon_X}X$
+$A\times B\xrightarrow[f\times g]{\cong}C\times D$
+$x\xlongequal[\text{by definition}]{f(g(x))}y$
+$Y\xleftarrow[s]{p}X$
+$P\xLeftarrow[g]{f}Q$
+$A+B\xrightleftharpoons[k_{-1}]{k_1}C$
+$E+S\xleftrightharpoons[k_2]{k_1}ES$
+$2H_2+O_2\xrightarrow[\Delta]{\mathrm{Pt}}2H_2O$
+$N_2+3H_2\xrightleftharpoons[\text{high pressure}]{\mathrm{Fe}}2NH_3$
+$A\xrightarrow[t=2\,\mathrm{h}]{80^\circ\mathrm{C}}B$
+$S\xrightarrow[\text{in water}]{\mathrm{NaOH}}P$
+$C\xrightarrow[T>0]{h\nu}D$
+$A\xleftrightarrow[\text{cooling}]{\text{heating}}B$
+$R\xrightarrow[\text{room temperature}]{\text{catalyst}}P$
+$A\xrightleftharpoons[\beta c]{\alpha c}B$
+$X_n\xrightarrow[n\to\infty]{\mathrm{a.s.}}X$
+$f_n\xrightarrow[n\to\infty]{L^2}f$
+$\mu_n\xRightarrow[n\to\infty]{w}\mu$
+$a_k\xrightarrow[k\to\infty]{{}}0$
+$f(x)\xrightarrow[x\to0^+]{\text{uniformly}}L$
+$T_t\xrightarrow[t\downarrow0]{\text{strongly}}I$
+$X_n\xrightarrow[n\to\infty]{\mathbb{P}}X$
+$u_\epsilon\xrightarrow[\epsilon\to0]{\text{weakly in }H^1}u$
+$x_n\xrightarrow[n\to\infty]{\frac{1}{n}}0$
+$g_n\xrightarrow[n\to\infty]{\text{pointwise almost everywhere}}g$
+$x\xmapsto{f}x^2$
+$v\xmapsto[v\in V]{T}Av$
+$x\xmapsto[x>0]{\log}\log x$
+$z\xmapsto[z\ne0]{\phi}1/z$
+$(a,b)\xmapsto{\pi_1}a$
+$x\xmapsto[x\in U]{g\circ f}g(f(x))$
+$t\xmapsto[t\ge0]{\exp}e^t$
+$f\xmapsto[x\in X]{\mathrm{ev}_x}f(x)$
+$u\xmapsto[u\ne0]{\frac{1}{\Vert u\Vert}}u/\Vert u\Vert$
+$v\xmapsto{\begin{pmatrix}0&1\\1&0\end{pmatrix}}w$
+$A\xRightarrow{\text{by induction on the dimension}}B$
+$x\xlongequal{\text{by the fundamental theorem of calculus}}y$
+$H\xhookrightarrow{\text{canonical inclusion of the kernel}}G$
+$X\xrightarrow[\text{after passing to a subsequence}]{\text{weak convergence}}Y$
+$f\xRightarrow{\text{by the dominated convergence theorem}}g$
+$X\xleftrightarrow[\text{inverse correspondence}]{\text{natural bijection}}Y$
+$P\xLeftrightarrow{\text{by the universal property of the product}}Q$
+$A\xrightarrow[\text{under the stated hypotheses}]{\text{extension of scalars}}B$
+$P\xLeftarrow{\text{by contraposition and the preceding lemma}}Q$
+$f\xrightarrow[\text{as the mesh size tends to zero}]{\text{uniformly on every compact subset of the domain}}g$
+$A\xmapsto{f}B$
+$A\xmapsto{a+b+c+d}B$
+$A\xmapsto{}B$
+$A\xmapsto{\frac12}B$
+$A\xmapsto[g]{f}B$
+$A\xmapsto[g]{a+b+c+d}B$
+$A\xmapsto[g]{}B$
+$A\xmapsto[g]{\frac12}B$
+$A\xmapsto [a+b] {f}B$
+$A\xmapsto [a+b] {a+b+c+d}B$
+$A\xmapsto [a+b] {}B$
+$A\xmapsto [a+b] {\frac12}B$
+$A\xmapsto[]{f}B$
+$A\xmapsto[]{a+b+c+d}B$
+$A\xmapsto[]{}B$
+$A\xmapsto[]{\frac12}B$
+$A\xhookrightarrow{f}B$
+$A\xhookrightarrow{a+b+c+d}B$
+$A\xhookrightarrow{}B$
+$A\xhookrightarrow{\frac12}B$
+$A\xhookrightarrow[g]{f}B$
+$A\xhookrightarrow[g]{a+b+c+d}B$
+$A\xhookrightarrow[g]{}B$
+$A\xhookrightarrow[g]{\frac12}B$
+$A\xhookrightarrow [a+b] {f}B$
+$A\xhookrightarrow [a+b] {a+b+c+d}B$
+$A\xhookrightarrow [a+b] {}B$
+$A\xhookrightarrow [a+b] {\frac12}B$
+$A\xhookrightarrow[]{f}B$
+$A\xhookrightarrow[]{a+b+c+d}B$
+$A\xhookrightarrow[]{}B$
+$A\xhookrightarrow[]{\frac12}B$
+$A\xhookleftarrow{f}B$
+$A\xhookleftarrow{a+b+c+d}B$
+$A\xhookleftarrow{}B$
+$A\xhookleftarrow{\frac12}B$
+$A\xhookleftarrow[g]{f}B$
+$A\xhookleftarrow[g]{a+b+c+d}B$
+$A\xhookleftarrow[g]{}B$
+$A\xhookleftarrow[g]{\frac12}B$
+$A\xhookleftarrow [a+b] {f}B$
+$A\xhookleftarrow [a+b] {a+b+c+d}B$
+$A\xhookleftarrow [a+b] {}B$
+$A\xhookleftarrow [a+b] {\frac12}B$
+$A\xhookleftarrow[]{f}B$
+$A\xhookleftarrow[]{a+b+c+d}B$
+$A\xhookleftarrow[]{}B$
+$A\xhookleftarrow[]{\frac12}B$
+$A\xleftrightarrow{f}B$
+$A\xleftrightarrow{a+b+c+d}B$
+$A\xleftrightarrow{}B$
+$A\xleftrightarrow{\frac12}B$
+$A\xleftrightarrow[g]{f}B$
+$A\xleftrightarrow[g]{a+b+c+d}B$
+$A\xleftrightarrow[g]{}B$
+$A\xleftrightarrow[g]{\frac12}B$
+$A\xleftrightarrow [a+b] {f}B$
+$A\xleftrightarrow [a+b] {a+b+c+d}B$
+$A\xleftrightarrow [a+b] {}B$
+$A\xleftrightarrow [a+b] {\frac12}B$
+$A\xleftrightarrow[]{f}B$
+$A\xleftrightarrow[]{a+b+c+d}B$
+$A\xleftrightarrow[]{}B$
+$A\xleftrightarrow[]{\frac12}B$
+$A\xRightarrow{f}B$
+$A\xRightarrow{a+b+c+d}B$
+$A\xRightarrow{}B$
+$A\xRightarrow{\frac12}B$
+$A\xRightarrow[g]{f}B$
+$A\xRightarrow[g]{a+b+c+d}B$
+$A\xRightarrow[g]{}B$
+$A\xRightarrow[g]{\frac12}B$
+$A\xRightarrow [a+b] {f}B$
+$A\xRightarrow [a+b] {a+b+c+d}B$
+$A\xRightarrow [a+b] {}B$
+$A\xRightarrow [a+b] {\frac12}B$
+$A\xRightarrow[]{f}B$
+$A\xRightarrow[]{a+b+c+d}B$
+$A\xRightarrow[]{}B$
+$A\xRightarrow[]{\frac12}B$
+$A\xLeftarrow{f}B$
+$A\xLeftarrow{a+b+c+d}B$
+$A\xLeftarrow{}B$
+$A\xLeftarrow{\frac12}B$
+$A\xLeftarrow[g]{f}B$
+$A\xLeftarrow[g]{a+b+c+d}B$
+$A\xLeftarrow[g]{}B$
+$A\xLeftarrow[g]{\frac12}B$
+$A\xLeftarrow [a+b] {f}B$
+$A\xLeftarrow [a+b] {a+b+c+d}B$
+$A\xLeftarrow [a+b] {}B$
+$A\xLeftarrow [a+b] {\frac12}B$
+$A\xLeftarrow[]{f}B$
+$A\xLeftarrow[]{a+b+c+d}B$
+$A\xLeftarrow[]{}B$
+$A\xLeftarrow[]{\frac12}B$
+$A\xrightleftharpoons{f}B$
+$A\xrightleftharpoons{a+b+c+d}B$
+$A\xrightleftharpoons{}B$
+$A\xrightleftharpoons{\frac12}B$
+$A\xrightleftharpoons[g]{f}B$
+$A\xrightleftharpoons[g]{a+b+c+d}B$
+$A\xrightleftharpoons[g]{}B$
+$A\xrightleftharpoons[g]{\frac12}B$
+$A\xrightleftharpoons [a+b] {f}B$
+$A\xrightleftharpoons [a+b] {a+b+c+d}B$
+$A\xrightleftharpoons [a+b] {}B$
+$A\xrightleftharpoons [a+b] {\frac12}B$
+$A\xrightleftharpoons[]{f}B$
+$A\xrightleftharpoons[]{a+b+c+d}B$
+$A\xrightleftharpoons[]{}B$
+$A\xrightleftharpoons[]{\frac12}B$
+$A\xtwoheadrightarrow{f}B$
+$A\xtwoheadrightarrow{a+b+c+d}B$
+$A\xtwoheadrightarrow{}B$
+$A\xtwoheadrightarrow{\frac12}B$
+$A\xtwoheadrightarrow[g]{f}B$
+$A\xtwoheadrightarrow[g]{a+b+c+d}B$
+$A\xtwoheadrightarrow[g]{}B$
+$A\xtwoheadrightarrow[g]{\frac12}B$
+$A\xtwoheadrightarrow [a+b] {f}B$
+$A\xtwoheadrightarrow [a+b] {a+b+c+d}B$
+$A\xtwoheadrightarrow [a+b] {}B$
+$A\xtwoheadrightarrow [a+b] {\frac12}B$
+$A\xtwoheadrightarrow[]{f}B$
+$A\xtwoheadrightarrow[]{a+b+c+d}B$
+$A\xtwoheadrightarrow[]{}B$
+$A\xtwoheadrightarrow[]{\frac12}B$
+$A\xlongequal{f}B$
+$A\xlongequal{a+b+c+d}B$
+$A\xlongequal{}B$
+$A\xlongequal{\frac12}B$
+$A\xlongequal[g]{f}B$
+$A\xlongequal[g]{a+b+c+d}B$
+$A\xlongequal[g]{}B$
+$A\xlongequal[g]{\frac12}B$
+$A\xlongequal [a+b] {f}B$
+$A\xlongequal [a+b] {a+b+c+d}B$
+$A\xlongequal [a+b] {}B$
+$A\xlongequal [a+b] {\frac12}B$
+$A\xlongequal[]{f}B$
+$A\xlongequal[]{a+b+c+d}B$
+$A\xlongequal[]{}B$
+$A\xlongequal[]{\frac12}B$
+$A\xrightarrow{f}B$
+$A\xrightarrow{a+b+c+d}B$
+$A\xrightarrow{}B$
+$A\xrightarrow{\frac12}B$
+$A\xrightarrow[g]{f}B$
+$A\xrightarrow[g]{a+b+c+d}B$
+$A\xrightarrow[g]{}B$
+$A\xrightarrow[g]{\frac12}B$
+$A\xrightarrow [a+b] {f}B$
+$A\xrightarrow [a+b] {a+b+c+d}B$
+$A\xrightarrow [a+b] {}B$
+$A\xrightarrow [a+b] {\frac12}B$
+$A\xrightarrow[]{f}B$
+$A\xrightarrow[]{a+b+c+d}B$
+$A\xrightarrow[]{}B$
+$A\xrightarrow[]{\frac12}B$
+$A\xleftarrow{f}B$
+$A\xleftarrow{a+b+c+d}B$
+$A\xleftarrow{}B$
+$A\xleftarrow{\frac12}B$
+$A\xleftarrow[g]{f}B$
+$A\xleftarrow[g]{a+b+c+d}B$
+$A\xleftarrow[g]{}B$
+$A\xleftarrow[g]{\frac12}B$
+$A\xleftarrow [a+b] {f}B$
+$A\xleftarrow [a+b] {a+b+c+d}B$
+$A\xleftarrow [a+b] {}B$
+$A\xleftarrow [a+b] {\frac12}B$
+$A\xleftarrow[]{f}B$
+$A\xleftarrow[]{a+b+c+d}B$
+$A\xleftarrow[]{}B$
+$A\xleftarrow[]{\frac12}B$
+$\xmapsto$
+$\xmapsto{$
+$\xmapsto[\big]]{X}$
+$\xmapstox{f}$
+Let $A\xmapsto{f}B$ and $x^2$.
+Let $A\xmapsto{a+b+c+d}B$ and $x^2$.
+Let $A\xmapsto{}B$ and $x^2$.
+Let $A\xmapsto{\frac12}B$ and $x^2$.
+Let $A\xmapsto[g]{f}B$ and $x^2$.
+Let $A\xmapsto[g]{a+b+c+d}B$ and $x^2$.
+Let $A\xmapsto[g]{}B$ and $x^2$.
+Let $A\xmapsto[g]{\frac12}B$ and $x^2$.
+Let $A\xmapsto [a+b] {f}B$ and $x^2$.
+Let $A\xmapsto [a+b] {a+b+c+d}B$ and $x^2$.
+Let $A\xmapsto [a+b] {}B$ and $x^2$.
+Let $A\xmapsto [a+b] {\frac12}B$ and $x^2$.
+Let $A\xmapsto[]{f}B$ and $x^2$.
+Let $A\xmapsto[]{a+b+c+d}B$ and $x^2$.
+Let $A\xmapsto[]{}B$ and $x^2$.
+Let $A\xmapsto[]{\frac12}B$ and $x^2$.
+Let $A\xhookrightarrow{f}B$ and $x^2$.
+Let $A\xhookrightarrow{a+b+c+d}B$ and $x^2$.
+Let $A\xhookrightarrow{}B$ and $x^2$.
+Let $A\xhookrightarrow{\frac12}B$ and $x^2$.
+Let $A\xhookrightarrow[g]{f}B$ and $x^2$.
+Let $A\xhookrightarrow[g]{a+b+c+d}B$ and $x^2$.
+Let $A\xhookrightarrow[g]{}B$ and $x^2$.
+Let $A\xhookrightarrow[g]{\frac12}B$ and $x^2$.
+Let $A\xhookrightarrow [a+b] {f}B$ and $x^2$.
+Let $A\xhookrightarrow [a+b] {a+b+c+d}B$ and $x^2$.
+Let $A\xhookrightarrow [a+b] {}B$ and $x^2$.
+Let $A\xhookrightarrow [a+b] {\frac12}B$ and $x^2$.
+Let $A\xhookrightarrow[]{f}B$ and $x^2$.
+Let $A\xhookrightarrow[]{a+b+c+d}B$ and $x^2$.
+Let $A\xhookrightarrow[]{}B$ and $x^2$.
+Let $A\xhookrightarrow[]{\frac12}B$ and $x^2$.
+Let $A\xhookleftarrow{f}B$ and $x^2$.
+Let $A\xhookleftarrow{a+b+c+d}B$ and $x^2$.
+Let $A\xhookleftarrow{}B$ and $x^2$.
+Let $A\xhookleftarrow{\frac12}B$ and $x^2$.
+Let $A\xhookleftarrow[g]{f}B$ and $x^2$.
+Let $A\xhookleftarrow[g]{a+b+c+d}B$ and $x^2$.
+Let $A\xhookleftarrow[g]{}B$ and $x^2$.
+Let $A\xhookleftarrow[g]{\frac12}B$ and $x^2$.
+Let $A\xhookleftarrow [a+b] {f}B$ and $x^2$.
+Let $A\xhookleftarrow [a+b] {a+b+c+d}B$ and $x^2$.
+Let $A\xhookleftarrow [a+b] {}B$ and $x^2$.
+Let $A\xhookleftarrow [a+b] {\frac12}B$ and $x^2$.
+Let $A\xhookleftarrow[]{f}B$ and $x^2$.
+Let $A\xhookleftarrow[]{a+b+c+d}B$ and $x^2$.
+Let $A\xhookleftarrow[]{}B$ and $x^2$.
+Let $A\xhookleftarrow[]{\frac12}B$ and $x^2$.
+Let $A\xleftrightarrow{f}B$ and $x^2$.
+Let $A\xleftrightarrow{a+b+c+d}B$ and $x^2$.
+Let $A\xleftrightarrow{}B$ and $x^2$.
+Let $A\xleftrightarrow{\frac12}B$ and $x^2$.
+Let $A\xleftrightarrow[g]{f}B$ and $x^2$.
+Let $A\xleftrightarrow[g]{a+b+c+d}B$ and $x^2$.
+Let $A\xleftrightarrow[g]{}B$ and $x^2$.
+Let $A\xleftrightarrow[g]{\frac12}B$ and $x^2$.
+Let $A\xleftrightarrow [a+b] {f}B$ and $x^2$.
+Let $A\xleftrightarrow [a+b] {a+b+c+d}B$ and $x^2$.
+Let $A\xleftrightarrow [a+b] {}B$ and $x^2$.
+Let $A\xleftrightarrow [a+b] {\frac12}B$ and $x^2$.
+Let $A\xleftrightarrow[]{f}B$ and $x^2$.
+Let $A\xleftrightarrow[]{a+b+c+d}B$ and $x^2$.
+Let $A\xleftrightarrow[]{}B$ and $x^2$.
+Let $A\xleftrightarrow[]{\frac12}B$ and $x^2$.
+Let $A\xRightarrow{f}B$ and $x^2$.
+Let $A\xRightarrow{a+b+c+d}B$ and $x^2$.
+Let $A\xRightarrow{}B$ and $x^2$.
+Let $A\xRightarrow{\frac12}B$ and $x^2$.
+Let $A\xRightarrow[g]{f}B$ and $x^2$.
+Let $A\xRightarrow[g]{a+b+c+d}B$ and $x^2$.
+Let $A\xRightarrow[g]{}B$ and $x^2$.
+Let $A\xRightarrow[g]{\frac12}B$ and $x^2$.
+Let $A\xRightarrow [a+b] {f}B$ and $x^2$.
+Let $A\xRightarrow [a+b] {a+b+c+d}B$ and $x^2$.
+Let $A\xRightarrow [a+b] {}B$ and $x^2$.
+Let $A\xRightarrow [a+b] {\frac12}B$ and $x^2$.
+Let $A\xRightarrow[]{f}B$ and $x^2$.
+Let $A\xRightarrow[]{a+b+c+d}B$ and $x^2$.
+Let $A\xRightarrow[]{}B$ and $x^2$.
+Let $A\xRightarrow[]{\frac12}B$ and $x^2$.
+Let $A\xLeftarrow{f}B$ and $x^2$.
+Let $A\xLeftarrow{a+b+c+d}B$ and $x^2$.
+Let $A\xLeftarrow{}B$ and $x^2$.
+Let $A\xLeftarrow{\frac12}B$ and $x^2$.
+Let $A\xLeftarrow[g]{f}B$ and $x^2$.
+Let $A\xLeftarrow[g]{a+b+c+d}B$ and $x^2$.
+Let $A\xLeftarrow[g]{}B$ and $x^2$.
+Let $A\xLeftarrow[g]{\frac12}B$ and $x^2$.
+Let $A\xLeftarrow [a+b] {f}B$ and $x^2$.
+Let $A\xLeftarrow [a+b] {a+b+c+d}B$ and $x^2$.
+Let $A\xLeftarrow [a+b] {}B$ and $x^2$.
+Let $A\xLeftarrow [a+b] {\frac12}B$ and $x^2$.
+Let $A\xLeftarrow[]{f}B$ and $x^2$.
+Let $A\xLeftarrow[]{a+b+c+d}B$ and $x^2$.
+Let $A\xLeftarrow[]{}B$ and $x^2$.
+Let $A\xLeftarrow[]{\frac12}B$ and $x^2$.
+Let $A\xrightleftharpoons{f}B$ and $x^2$.
+Let $A\xrightleftharpoons{a+b+c+d}B$ and $x^2$.
+Let $A\xrightleftharpoons{}B$ and $x^2$.
+Let $A\xrightleftharpoons{\frac12}B$ and $x^2$.
+Let $A\xrightleftharpoons[g]{f}B$ and $x^2$.
+Let $A\xrightleftharpoons[g]{a+b+c+d}B$ and $x^2$.
+Let $A\xrightleftharpoons[g]{}B$ and $x^2$.
+Let $A\xrightleftharpoons[g]{\frac12}B$ and $x^2$.
+Let $A\xrightleftharpoons [a+b] {f}B$ and $x^2$.
+Let $A\xrightleftharpoons [a+b] {a+b+c+d}B$ and $x^2$.
+Let $A\xrightleftharpoons [a+b] {}B$ and $x^2$.
+Let $A\xrightleftharpoons [a+b] {\frac12}B$ and $x^2$.
+Let $A\xrightleftharpoons[]{f}B$ and $x^2$.
+Let $A\xrightleftharpoons[]{a+b+c+d}B$ and $x^2$.
+Let $A\xrightleftharpoons[]{}B$ and $x^2$.
+Let $A\xrightleftharpoons[]{\frac12}B$ and $x^2$.
+Let $A\xtwoheadrightarrow{f}B$ and $x^2$.
+Let $A\xtwoheadrightarrow{a+b+c+d}B$ and $x^2$.
+Let $A\xtwoheadrightarrow{}B$ and $x^2$.
+Let $A\xtwoheadrightarrow{\frac12}B$ and $x^2$.
+Let $A\xtwoheadrightarrow[g]{f}B$ and $x^2$.
+Let $A\xtwoheadrightarrow[g]{a+b+c+d}B$ and $x^2$.
+Let $A\xtwoheadrightarrow[g]{}B$ and $x^2$.
+Let $A\xtwoheadrightarrow[g]{\frac12}B$ and $x^2$.
+Let $A\xtwoheadrightarrow [a+b] {f}B$ and $x^2$.
+Let $A\xtwoheadrightarrow [a+b] {a+b+c+d}B$ and $x^2$.
+Let $A\xtwoheadrightarrow [a+b] {}B$ and $x^2$.
+Let $A\xtwoheadrightarrow [a+b] {\frac12}B$ and $x^2$.
+Let $A\xtwoheadrightarrow[]{f}B$ and $x^2$.
+Let $A\xtwoheadrightarrow[]{a+b+c+d}B$ and $x^2$.
+Let $A\xtwoheadrightarrow[]{}B$ and $x^2$.
+Let $A\xtwoheadrightarrow[]{\frac12}B$ and $x^2$.
+Let $A\xlongequal{f}B$ and $x^2$.
+Let $A\xlongequal{a+b+c+d}B$ and $x^2$.
+Let $A\xlongequal{}B$ and $x^2$.
+Let $A\xlongequal{\frac12}B$ and $x^2$.
+Let $A\xlongequal[g]{f}B$ and $x^2$.
+Let $A\xlongequal[g]{a+b+c+d}B$ and $x^2$.
+Let $A\xlongequal[g]{}B$ and $x^2$.
+Let $A\xlongequal[g]{\frac12}B$ and $x^2$.
+Let $A\xlongequal [a+b] {f}B$ and $x^2$.
+Let $A\xlongequal [a+b] {a+b+c+d}B$ and $x^2$.
+Let $A\xlongequal [a+b] {}B$ and $x^2$.
+Let $A\xlongequal [a+b] {\frac12}B$ and $x^2$.
+Let $A\xlongequal[]{f}B$ and $x^2$.
+Let $A\xlongequal[]{a+b+c+d}B$ and $x^2$.
+Let $A\xlongequal[]{}B$ and $x^2$.
+Let $A\xlongequal[]{\frac12}B$ and $x^2$.
+Let $A\xrightarrow{f}B$ and $x^2$.
+Let $A\xrightarrow{a+b+c+d}B$ and $x^2$.
+Let $A\xrightarrow{}B$ and $x^2$.
+Let $A\xrightarrow{\frac12}B$ and $x^2$.
+Let $A\xrightarrow[g]{f}B$ and $x^2$.
+Let $A\xrightarrow[g]{a+b+c+d}B$ and $x^2$.
+Let $A\xrightarrow[g]{}B$ and $x^2$.
+Let $A\xrightarrow[g]{\frac12}B$ and $x^2$.
+Let $A\xrightarrow [a+b] {f}B$ and $x^2$.
+Let $A\xrightarrow [a+b] {a+b+c+d}B$ and $x^2$.
+Let $A\xrightarrow [a+b] {}B$ and $x^2$.
+Let $A\xrightarrow [a+b] {\frac12}B$ and $x^2$.
+Let $A\xrightarrow[]{f}B$ and $x^2$.
+Let $A\xrightarrow[]{a+b+c+d}B$ and $x^2$.
+Let $A\xrightarrow[]{}B$ and $x^2$.
+Let $A\xrightarrow[]{\frac12}B$ and $x^2$.
+Let $A\xleftarrow{f}B$ and $x^2$.
+Let $A\xleftarrow{a+b+c+d}B$ and $x^2$.
+Let $A\xleftarrow{}B$ and $x^2$.
+Let $A\xleftarrow{\frac12}B$ and $x^2$.
+Let $A\xleftarrow[g]{f}B$ and $x^2$.
+Let $A\xleftarrow[g]{a+b+c+d}B$ and $x^2$.
+Let $A\xleftarrow[g]{}B$ and $x^2$.
+Let $A\xleftarrow[g]{\frac12}B$ and $x^2$.
+Let $A\xleftarrow [a+b] {f}B$ and $x^2$.
+Let $A\xleftarrow [a+b] {a+b+c+d}B$ and $x^2$.
+Let $A\xleftarrow [a+b] {}B$ and $x^2$.
+Let $A\xleftarrow [a+b] {\frac12}B$ and $x^2$.
+Let $A\xleftarrow[]{f}B$ and $x^2$.
+Let $A\xleftarrow[]{a+b+c+d}B$ and $x^2$.
+Let $A\xleftarrow[]{}B$ and $x^2$.
+Let $A\xleftarrow[]{\frac12}B$ and $x^2$.
+Let $\xmapsto$ and $x^2$.
+Let $\xmapsto{$ and $x^2$.
+Let $\xmapsto[\big]]{X}$ and $x^2$.
+Let $\xmapstox{f}$ and $x^2$.
+$x$
+$\frac{a}{b}$
+$\sqrt{x+1}$
+$x_i^2+\left(\frac12\right)$
+$\begin{pmatrix}1&2\\3&4\end{pmatrix}$
+Plain text costs $5.
+$\foo{x}$
+$\xleftarrow[wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww]{f}$
+$\frac{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}{a}$ $\xmapsto{}$
+$\mathrm{\xleftrightarrow ffl}$
+$\xhookleftarrow[{\xRightarrow[b]{W}}]{{\xRightarrow[b]{W}}}$
+$A\xmapsto[g]{f}B\quad A\overset12B\quad A\sqrt{x}B\quad A\xrightarrow{f}B\quad A\frac{a}{b}B$
+$A\sqrt{\overset{x}{\xrightleftharpoons[g]{f}}}B$
+$A\frac{a}{b}B\quad A\overset12B\quad A\xmapsto[g]{f}B\quad A\sqrt{x}B\quad A\xrightarrow{f}B$
+$A\xmapsto[g]{f}B$ $A\frac{\xLeftarrow{x}}{\xmapsto{y}}B$
+$\mathrm{\xtwoheadrightarrow{f}l}$
+$$\xmapsto{{\overline{WWWWWWWWWWWWWWWWWWWWW}}}$$
+$\mathrm{\xleftrightarrow \dots+X}$
+$\mathrm{\xRightarrow[g] \dots+X}$
+$\mathrm{\xLeftrightarrow[g]{f}fi}$
+$\mathrm{\xleftarrow[g] x{\scriptstyle X}}$
+$$\xhookrightarrow[i]{{\begin{matrix}WWWWWWWWWWWWWWWWWWW\end{matrix}}}$$
+$\xtwoheadrightarrow[i]{{\overset{a}{W}}}$
+$A\frac{\overset{x}{\binom12}}{b}B\quad Aa^{\frac{\xleftrightarrow[g]{f}}{b}}B$
+$\mathrm{\xtwoheadleftarrow[g] ffl}$
+$\mathrm{\xrightarrow{f}f}$
+$\mathrm{\xhookleftarrow[g]{f}fl}$
+$A\xrightarrow{f}B$ $A\xmapsto[g]{f}B$
+${\scriptstyle \xLeftrightarrow[i]{{\stackrel{W}{a}}}}$
+${\scriptstyle \xmapsto{{\underline{WWWWWWWWWWWWWWWWWWW}}}}$
+$\xmapsto[{\xRightarrow[b]{c}}]{a}$
+$\mathrm{\xlongequal[g] ff}$
+$A\overset12B\quad A\xrightarrow[g]{f}B$
+${\scriptstyle Pg'''_nQ\quad \xmapsto[g'''_n]{g'''_n}\quad Pg'''_nQ}$
+${\scriptstyle P\frac{a}{b}Q\quad \xmapsto[\frac{a}{b}]{\frac{a}{b}}\quad P\frac{a}{b}Q}$
+$\mathrm{\xhookleftarrow \alpha^2}$
+$\xhookrightarrow[bayzzbbbwbwczxzzabzw]{azwcyxywcxwwcxb}$
+$A\frac{a}{b}B\quad A\sqrt{x}B\quad A\overset12B\quad A\xmapsto[g]{f}B\quad A\xrightarrow{f}B$
+$\overset12$ $\xleftarrow[g]{f}$
+${\scriptscriptstyle \xmapsto{{\operatorname{WWWWWWWWWWWWWWWWWWW}}}}$
+$A\xmapsto[g]{f}B\quad A\xrightarrow{f}B\quad A\sqrt{x}B\quad A\overset12B\quad A\frac{a}{b}B$
+$\xlongequal[wzxaz]{zxcwz}$
+$\binom12$ $\xLeftrightarrow[g]{f}$
+${\scriptstyle P{\left(x\right)}Q\quad \xmapsto[{\left(x\right)}]{{\left(x\right)}}\quad P{\left(x\right)}Q}$
+$$P\sum_{k=1}^nQ\quad \xmapsto[\sum_{k=1}^n]{\sum_{k=1}^n}\quad P\sum_{k=1}^nQ$$
+$A\sqrt{x}B$ $A\overset12B$ $A\frac{a}{b}B$ $A\xmapsto[g]{f}B$ $A\xrightarrow{f}B$
+\def\Q#1#2#3#4{#1\xleftrightharpoons[#3]{#4}#2}$\Q{a}{b}{i_1}{g}$
+$A\xLeftrightarrow[g]{f}B$ $A\frac{\sqrt{\overset{x}{\underline{x}}}}{b}B$ $A\frac{\overbrace{x}^{g}}{b}B$
+$A\frac{a}{b}B\quad A\overset12B\quad A\xmapsto[g]{f}B\quad A\xrightarrow{f}B\quad A\sqrt{x}B$
+$\mathrm{\xleftrightharpoons ff}$
+${\scriptscriptstyle \xhookrightarrow[i]{{\mathrm{WWWWWWWWWWWWWWWWWWWWW}}}}$
+$\mathrm{\xhookleftarrow[g] \alpha^2}$
+$A\frac{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}{a}B\quad A\xmapsto[g]{f}B$
+$\mathrm{\xleftrightarrow[g]{\cdots},}$
+$\xmapsto{{\begin{gathered}WWWWWWWWWWWWW\end{gathered}}}$
+${\scriptstyle \xmapsto{{\widetilde{WWWWWWWWWWWWWWWWWWW}}}}$
+${\scriptscriptstyle \xmapsto[{a_b^{WWWWWWWWWWWWWWWWWWWWW}}]{i}}$
+$\mathrm{\xtwoheadleftarrow ffi}$
+$\mathrm{\xmapsto[g] ffl}$
+$a\xleftarrow[i_1]{g}b$
+$\xmapsto{{\widehat{WWWWWWWWWWWWWWWWWWW}}}$
+${\scriptstyle \xhookrightarrow[{\begin{vmatrix}W\end{vmatrix}}]{{\begin{vmatrix}W\end{vmatrix}}}}$
+$A\xmapsto[g]{f}B$ $A\left(x\right)B$
+$\mathrm{\xleftrightharpoons{f}fi}$
+${\scriptstyle \xtwoheadleftarrow[i]{{\sum_{WWWWWWWWWWWWWWWWWWWW}^a}}}$
+${\scriptstyle \xRightarrow[{\begin{vmatrix}WWWWWWWWWWWWWWWWWWW\end{vmatrix}}]{i}}$
+$\mathrm{\xLeftarrow[g] \cdots,}$
+$\mathrm{\xLeftrightarrow[g]{f}f}$
+$A\xleftarrow[g]{f}B\quad Aa^{\sqrt{\underline{x}}}B$
+${\scriptscriptstyle P\textbf{ffi}Q\quad \xmapsto[\textbf{ffi}]{\textbf{ffi}}\quad P\textbf{ffi}Q}$
+$\mathrm{\xtwoheadleftarrow[g] \cdots,}$
+$$\underset{{\xleftarrow{W}}}{}$$
+$$\xmapsto{{\xleftarrow{WWWWWWWWWWWWW}}}$$
+$\mathrm{\xtwoheadrightarrow[g]{\alpha}^2}$
+$A\left(x\right)B$ $A\xmapsto[g]{f}B$
+$\mathrm{\xrightarrow[g] fi}$
+$A\underset12B\quad A\xhookrightarrow[g]{f}B$
+$\overset{{\xRightarrow[b]{WWWWWWWWWWWWWWWWWWWW}}}{}$
+$\mathrm{\xlongequal[g]{f}fi}$
+$\xLeftarrow{f}$
+$A\xrightarrow{f}B$ $A\sqrt{x}B$ $A\frac{a}{b}B$ $A\overset12B$ $A\xmapsto[g]{f}B$
+${\scriptscriptstyle \xleftrightharpoons[i]{{\begin{cases}WWWWWWWWWWWWWWWWWW&q\end{cases}}}}$
+$\xmapsto[xaycyzaxwacxzbbzwb]{czx}$
+$\mathrm{\xleftarrow[g]{f}i}$
+$A\sqrt{\xmapsto[g]{f}}B\quad A\sqrt{{\sqrt{\binom12}}}B\quad A\xleftarrow[]{f}B\quad A\sqrt{a^{\overset{x}{\xrightleftharpoons[g]{f}}}}B$
+$\mathrm{\xlongequal{f}i}$
+$\mathrm{\xRightarrow \sum_i}$
+$\mathrm{\xhookrightarrow{\sum}_i}$
+$A\sqrt[3]{\xmapsto[g]{f}}B$
+$f''_i\xmapsto[g'''_n]{h''_k}g''''_i$
+$\xtwoheadleftarrow[g]{wwwwwwwwwwwwwwwwwwwwwwwww}$
+$A\begin{matrix}a&b\\c&d\end{matrix}B$ $A\xmapsto[g]{f}B$
+$$\overset{{\xleftarrow{WWWWWWWWWWWWWWWWWWWWW}}}{}$$
+$\mathrm{\xhookleftarrow{f}f}$
+$A\xmapsto[g]{f}B\quad A\xmapsto{\xRightarrow{f}}B$
+$A\overset12B$ $A\xmapsto[g]{f}B$ $A\sqrt{x}B$ $A\frac{a}{b}B$ $A\xrightarrow{f}B$
+$A{\xhookrightarrow[g]{f}}B$
+$\mathrm{\xrightarrow[g] x{\scriptstyle X}}$
+$\binom12$ $\xleftrightarrow[g]{f}$
+$$\xrightarrow[i]{{\begin{smallmatrix}WWWWWWWWWWWWWWWWWWW\end{smallmatrix}}}$$
+$A\boxed{\xmapsto[g]{f}}B$
+$A\overset{x}{\sqrt{{\xrightleftharpoons[g]{f}}}}B\quad A\sqrt{\underline{x}}B\quad Aa^{{\frac{\boxed{x}}{b}}}B\quad A\sqrt{\frac{\underbrace{x}_{g}}{b}}B\quad A\overset{x}{\sqrt{\sqrt{x}}}B$
+$$\xhookrightarrow[{\begin{smallmatrix}WWWWWWWWWWWWWWWWWWW\end{smallmatrix}}]{{\begin{smallmatrix}WWWWWWWWWWWWWWWWWWW\end{smallmatrix}}}$$
+$$\xmapsto{{\tfrac{WWWWWWWWWWWWWWWWWWW}{q}}}$$
+$\mathrm{\xtwoheadrightarrow{x}{\scriptstyle X}}$
+$A\sqrt{x}B\quad A\frac{a}{b}B\quad A\xrightarrow{f}B\quad A\xmapsto[g]{f}B\quad A\overset12B$
+$\xLeftarrow[bxxbabwzwwyxyyzcbxyza]{bcxyzxz}$
+$\xmapsto[]{wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww}$
+${\scriptstyle \xmapsto{{\frac{WWWWWWWWWWWWWWWWWWWW}{1}}}}$
+\def\xleftrightarrow#1{#1}$\xleftrightarrow{a}$
+$\xRightarrow[wywbx]{xbczbzaczxbzxazacaxx}$
+$\xtwoheadleftarrow[czwya]{wza}$
+$\mathrm{\xmapsto[g]{f}f}$
+$\frac{\xmapsto[{\begin{matrix}A\end{matrix}}]{\begin{matrix}A\end{matrix}}}{q}$
+$\mathrm{\xlongequal ffi}$
+$\mathrm{\xtwoheadleftarrow[g] ff}$
+$\xhookrightarrow{a}$
+$$P\textnormal{ffi}Q\quad \xmapsto[\textnormal{ffi}]{\textnormal{ffi}}\quad P\textnormal{ffi}Q$$
+${\scriptscriptstyle P\text{ffi}Q\quad \xmapsto[\text{ffi}]{\text{ffi}}\quad P\text{ffi}Q}$
+$\mathrm{\xleftrightarrow[g] fl}$
+\newcommand{\xleftrightharpoons}[1]{#1}$\xleftrightharpoons{a}$
+$\xLeftrightarrow[]{yxczybzbazbcbxazcxwyw}$
+$$\xtwoheadrightarrow[i]{{\begin{smallmatrix}W\end{smallmatrix}}}$$
+$A{\sqrt{\xlongequal[g]{f}}}B\quad A\overset{x}{\frac{\sqrt{\frac{\xLeftarrow{x}}{\xmapsto{y}}}}{b}}B$
+${\scriptscriptstyle \xmapsto[{\begin{matrix}A\\A\end{matrix}}]{\begin{matrix}A\\A\end{matrix}}}$
+$A\xmapsto[g]{f}B$ $A\overset12B$ $A\xrightarrow{f}B$ $A\frac{a}{b}B$ $A\sqrt{x}B$
+$A\underbrace{\xmapsto[g]{f}}_qB$
+$Aa^{a^{\xmapsto[g]{f}}}B$
+$A\boxed{x}B$ $A\xmapsto[g]{f}B$
+$A\begin{cases}\xmapsto[g]{f}&q\end{cases}B\quad A\xhookleftarrow[g]{y}B$
+$\xlongequal[wyxz]{zayzbxyawzyycxw}$
+${\scriptstyle \xmapsto{{\underline{WWWWWWWWWWWWW}}}}$
+$Aa^{\xrightarrow[]{f}}B$
+${\scriptscriptstyle \xrightleftharpoons[{\operatorname{WWWWWWWWWWWWWWWWWWWWW}}]{{\operatorname{WWWWWWWWWWWWWWWWWWWWW}}}}$
+$\xleftrightharpoons{f}$
+$\mathrm{\xLeftarrow{\cdots},}$
+$A\xmapsto[g]{f}B\quad A\frac{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}{a}B$
+$\mathrm{\xRightarrow{f}fl}$
+$\mathrm{\xrightarrow x{\scriptstyle X}}$
+$A\frac{a}{b}B$ $A\xrightarrow{f}B$ $A\overset12B$ $A\xmapsto[g]{f}B$ $A\sqrt{x}B$
+$A\frac{a^{\sqrt{\xleftrightharpoons[g]{f}}}}{b}B$ $A\overset{x}{\frac{{\underset12}}{b}}B$
+$A\stackrel12B$ $A\xmapsto[g]{f}B$
+$\mathrm{\xLeftarrow[g] x{\scriptstyle X}}$
+$A\xmapsto[g]{f}B$ $A\overset12B$ $A\sqrt{x}B$ $A\frac{a}{b}B$ $A\xrightarrow{f}B$
+$\xmapsto{{{\displaystyle WWWWWWWWWWWWWWWWWWWWW}}}$
+$A\xhookleftarrow[g]{y}B$ $A\lim_{\xmapsto[g]{f}}B$
+$$\xLeftrightarrow[{\overbrace{W}}]{i}$$
+$A\frac{a^{\sqrt{\xleftrightharpoons[g]{f}}}}{b}B$
+$A\sqrt{\underbrace{x}_{g}}B$ $A\underline{x}B$ $A\sqrt{\xrightarrow[]{f}}B$ $A\xhookrightarrow[g]{f}B$
+${\scriptstyle \xleftrightharpoons[{{\scriptstyle WWWWWWWWWWWWWWWWWWWWW}}]{{{\scriptstyle WWWWWWWWWWWWWWWWWWWWW}}}}$
+$$\xRightarrow[i]{{{\textstyle WWWWWWWWWWWWWWWWWWWWW}}}$$
+${\scriptstyle \xtwoheadleftarrow[i]{{\mathbf{WWWWWWWWWWWWWWWWWWWWW}}}}$
+$\xleftrightarrow[i]{{{\displaystyle W}}}$
+$$P\textup{ffi}Q\quad \xmapsto[\textup{ffi}]{\textup{ffi}}\quad P\textup{ffi}Q$$
+$A\xmapsto[g]{f}B\quad A\sqrt{x}B\quad A\xrightarrow{f}B\quad A\overset12B\quad A\frac{a}{b}B$
+$$\xleftrightharpoons[{\begin{smallmatrix}WWWWWWWWWWWWWWWWWWW\end{smallmatrix}}]{i}$$
+$\mathrm{\xhookrightarrow[g] \dots+X}$
+$\mathrm{\xleftarrow[g] fl}$
+$\mathrm{\xlongequal{f}fi}$
+${\scriptstyle \xLeftrightarrow[{\begin{gathered}x\end{gathered}}]{{\begin{cases}a&k\end{cases}}}}$
+$A\xmapsto{}B\quad A\frac{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}{a}B$
+$\mathrm{\xlongequal \alpha^2}$
+$A\underset{\xmapsto[g]{f}}{b}B$ $A\xhookleftarrow[g]{y}B$
+$\mathrm{\xhookrightarrow[g]{f}f}$
+$\xRightarrow[bzwbxxzbxzwx]{xzzyc}$
+$A\frac{a}{b}B$ $A\xmapsto[g]{f}B$ $A\overset12B$ $A\xrightarrow{f}B$ $A\sqrt{x}B$
+$A\overset{x}{\xtwoheadleftarrow[g]{f}}B$
+$$P\dots Q\quad \xmapsto[\dots ]{\dots }\quad P\dots Q$$
+$A\xtwoheadrightarrow[g]{f}B$ $A\overset{x}{\xrightarrow[]{f}}B$
+${\scriptstyle P\Bigl( f \Bigr)Q\quad \xmapsto[\Bigl( f \Bigr)]{\Bigl( f \Bigr)}\quad P\Bigl( f \Bigr)Q}$
+$A\frac{a}{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}B\quad A\xmapsto[g]{f}B$
+$\xmapsto{{\overset{a}{W}}}$
+$A\xRightarrow[g_1]{f}B$
+$\xhookrightarrow[bwyabzacbaxwczxzzcaa]{zwyxzxawbcxbzcwzyw}$
+$1^{\underline{{\xRightarrow[b]{WWWWWWWWWWWWWWWWWWWW}}}}$
+$\xtwoheadleftarrow[{{\displaystyle WWWWWWWWWWWWWWWWWWWWW}}]{i}$
+$\mathrm{\xhookleftarrow[g] \cdots,}$
+$\mathrm{\xRightarrow{f}f}$
+${\scriptstyle \overline{\xmapsto[{\begin{matrix}A\\A\end{matrix}}]{\begin{matrix}A\\A\end{matrix}}}}$
+$Aa^{\overset{x}{\xleftrightharpoons[g]{f}}}B$
+$\mathrm{\xtwoheadleftarrow \cdots,}$
+$\frac{\xmapsto[wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww]{wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww}}{a}$
+$\mathrm{\xrightleftharpoons[g] ffi}$
+$\mathrm{\xleftarrow[g] \sum_i}$
+$A\stackrel12B\quad A\xrightleftharpoons[g]{f}B$
+$\xrightleftharpoons[i]{{\widehat{W}}}$
+$\mathrm{\xleftrightharpoons[g] \sum_i}$
+${\scriptscriptstyle \xmapsto{{\operatorname{W}}}}$
+${\scriptstyle P\emph{ffi}Q\quad \xmapsto[\emph{ffi}]{\emph{ffi}}\quad P\emph{ffi}Q}$
+$$\xLeftrightarrow[{\underbrace{WWWWWWWWWWWWWWWWWWWWW}}]{{\underbrace{WWWWWWWWWWWWWWWWWWWWW}}}$$
+$A\xhookleftarrow[g]{y}B\quad Ax_{\xmapsto[g]{f}}B$
+$\xmapsto[wwwwwwwwwwwwwwwwwwwwwwwww]{f}$
+$A\xmapsto[g]{f}B\quad A\frac{a}{b}B$
+$\mathrm{\xrightarrow{f}fi}$
+$$\xRightarrow[{\begin{cases}a&k\end{cases}}]{{\substack{x\\y}}}$$
+$$\xrightarrow[{\begin{smallmatrix}W\end{smallmatrix}}]{i}$$
+${\scriptstyle P\sum_{k=1}^nQ\quad \xmapsto[\sum_{k=1}^n]{\sum_{k=1}^n}\quad P\sum_{k=1}^nQ}$
+$\overset12$ $\xhookrightarrow[g]{f}$
+$P\sum_{k=1}^nQ\quad \xmapsto[\sum_{k=1}^n]{\sum_{k=1}^n}\quad P\sum_{k=1}^nQ$
+$A\frac{\sqrt{\xhookrightarrow[g]{f}}}{b}B$
+$\mathrm{\xmapsto[g] fl}$
+$\mathrm{\xhookrightarrow{\dots}+X}$
+$A\xhookleftarrow[g]{y}B\quad A\lim_{\xmapsto[g]{f}}B$
+$\xrightleftharpoons[azyzxcwcbccywzay]{xaxzcxcyywaxawzbbccaabc}$
+$A\stackrel{a}{\xmapsto[g]{f}}B$
+${\scriptstyle \xhookrightarrow[{\underline{W}}]{{\underline{W}}}}$
+$A\xhookleftarrow[g]{y}B$
+$$\overline{\xmapsto[{\begin{matrix}A\\A\end{matrix}}]{\begin{matrix}A\\A\end{matrix}}}$$
+$\xLeftarrow[axabxxczybzyzy]{yzyzyzwxxyxbbycbxcb}$
+$A\sqrt{{\sqrt{\xhookrightarrow[g]{f}}}}B$
+$A\binom{q}{\xmapsto[g]{f}}B$ $A\xhookleftarrow[g]{y}B$
+$\xtwoheadrightarrow[yawwy]{wzyzyca}$
+$A\xrightarrow{f}B$ $A\overset12B$ $A\xmapsto[g]{f}B$ $A\frac{a}{b}B$ $A\sqrt{x}B$
+$A\xrightarrow{f}B$ $A\frac{a}{b}B$ $A\overset12B$ $A\sqrt{x}B$ $A\xmapsto[g]{f}B$
+$\mathrm{\xrightarrow \sum_i}$
+$A\overset12B$ $A\xmapsto[g]{f}B$
+${\scriptscriptstyle Pg'''_nQ\quad \xmapsto[g'''_n]{g'''_n}\quad Pg'''_nQ}$
+$A\sqrt{x}B\quad A\xmapsto[g]{f}B\quad A\xrightarrow{f}B\quad A\frac{a}{b}B\quad A\overset12B$
+$$P\text{office}Q\quad \xmapsto[\text{office}]{\text{office}}\quad P\text{office}Q$$
+$\xmapsto{{\sqrt[3]{WWWWWWWWWWWWWWWWWWWW}}}$
+$A\xmapsto[g]{f}B$ $A\sqrt{x}B$ $A\xrightarrow{f}B$ $A\overset12B$ $A\frac{a}{b}B$
+$\xrightleftharpoons{f}$
+${\scriptscriptstyle \xrightleftharpoons[{\operatorname{WWWWWWWWWWWWWWWWWWWWW}}]{i}}$
+$\xmapsto{{\boxed{WWWWWWWWWWWWWWWWWWWWW}}}$
+$A\frac{a}{b}B$ $A\sqrt{x}B$ $A\overset12B$ $A\xmapsto[g]{f}B$ $A\xrightarrow{f}B$
+${\scriptscriptstyle \xLeftrightarrow[{\binom{1}{W}}]{{\binom{1}{W}}}}$
+\def\Q#1#2#3#4{#1\xrightleftharpoons[#3]{#4}#2}$\Q{a}{b}{i_1}{g}$
+$\xmapsto{{\dfrac{WWWWWWWWWWWWWWWWWWWW}{q}}}$
+$\xrightarrow[{\begin{gathered}WWWWWWWWWWWWWWWWWWW\end{gathered}}]{i}$
+$A{\overset{x}{\sqrt{\frac{a}{b}}}}B\quad A\frac{a^{a^{\xleftarrow[g]{f}}}}{b}B\quad A\underbrace{x}_{g}B\quad Ax_i^2B\quad A\begin{matrix}a&b\\c&d\end{matrix}B$
+$A\frac{a}{b}B\quad A\xrightarrow{f}B\quad A\overset12B\quad A\sqrt{x}B\quad A\xmapsto[g]{f}B$
+$A\frac{\sqrt{\xleftrightharpoons[g]{f}}}{b}B\quad Aa^{\overset{x}{\underline{x}}}B\quad A\frac{\frac{\boxed{x}}{b}}{b}B$
+$A\xmapsto[g]{f}B$ $A\frac{a}{b}B$ $A\overset12B$ $A\xrightarrow{f}B$ $A\sqrt{x}B$
+${\scriptscriptstyle P\url{ffi}Q\quad \xmapsto[\url{ffi}]{\url{ffi}}\quad P\url{ffi}Q}$
+$$1^{\underline{{\xleftarrow{WWWWWWWWWWWWWWWWWWWWW}}}}$$
+$\mathrm{\xhookrightarrow[g] \sum_i}$
+$\xleftrightarrow[xwbacbcbazwbwxcabaabzy]{zcc}$
+$A\xmapsto[g]{f}B$ $A\frac{a}{b}B$ $A\xrightarrow{f}B$ $A\sqrt{x}B$ $A\overset12B$
+$A\xmapsto[{\xmapsto[g]{f}}]{g}B$ $A\xhookleftarrow[g]{y}B$
+${\scriptstyle \xlongequal[i]{{\widetilde{W}}}}$
+$\xmapsto{{WWWWWWWWWWWWWWWWWWWWWW}}$
+${\scriptstyle Py''''^aQ\quad \xmapsto[y''''^a]{y''''^a}\quad Py''''^aQ}$
+$\mathrm{\xmapsto fl}$
+$A\xmapsto[g]{f}B\quad A\sqrt{x}B\quad A\frac{a}{b}B\quad A\overset12B\quad A\xrightarrow{f}B$
+$P\frac{a}{b}Q\quad \xmapsto[\frac{a}{b}]{\frac{a}{b}}\quad P\frac{a}{b}Q$
+${\scriptscriptstyle \overline{\xmapsto[{\begin{matrix}A\\A\end{matrix}}]{\begin{matrix}A\\A\end{matrix}}}}$
+$A\sqrt{x}B\quad A\frac{a}{b}B\quad A\xmapsto[g]{f}B\quad A\overset12B\quad A\xrightarrow{f}B$
+${\scriptstyle P\text{ffi}Q\quad \xmapsto[\text{ffi}]{\text{ffi}}\quad P\text{ffi}Q}$
+$A\underset12B\quad A\xleftrightharpoons[g]{f}B$
+$A\xhookrightarrow[g_1]{f}B$
+$A\xmapsto[g]{f}B$ $A\overset12B$ $A\xrightarrow{f}B$ $A\sqrt{x}B$ $A\frac{a}{b}B$
+$$\xhookleftarrow[{\overline{W}}]{{\overline{W}}}$$
+$A\xmapsto[g]{f}B\quad A\xrightarrow{f}B\quad A\overset12B\quad A\sqrt{x}B\quad A\frac{a}{b}B$
+$A\xrightarrow{f}B\quad A\xmapsto[g]{f}B\quad A\overset12B\quad A\frac{a}{b}B\quad A\sqrt{x}B$
+$\xmapsto[{\begin{gathered}x\end{gathered}}]{{\begin{cases}a\end{cases}}}$
+$A\xmapsto[g]{f}B\quad A\overset12B\quad A\frac{a}{b}B\quad A\xrightarrow{f}B\quad A\sqrt{x}B$
+$A\frac{\begin{matrix}a&b\\c&d\end{matrix}}{b}B$ $A\frac{\xtwoheadrightarrow[g]{f}}{b}B$ $A\frac{\xLeftarrow{x}}{\xmapsto{y}}B$
+$A\xtwoheadleftarrow[g]{f}B\quad Aa^{\sqrt{\frac{\boxed{x}}{b}}}B\quad A\frac{{\overset{x}{\left(x\right)}}}{b}B\quad Aa^{\sqrt{a^{\overline{x}}}}B\quad A{\overset{x}{a^{\stackrel12}}}B$
+$A{\xleftrightarrow[g]{f}}B$
+$\mathrm{\xtwoheadleftarrow \alpha^2}$
+$\mathrm{\xrightleftharpoons \cdots,}$
+$a\xRightarrow[i_1]{g}b$
+${\scriptscriptstyle \underline{\xmapsto[{\begin{matrix}A\end{matrix}}]{\begin{matrix}A\end{matrix}}}}$
+$\mathrm{\xLeftarrow[g]{f}l}$
+$A\sqrt{x}B\quad A\frac{a}{b}B\quad A\overset12B\quad A\xrightarrow{f}B\quad A\xmapsto[g]{f}B$
+$A\overbrace{x}^{g}B\quad A\xmapsto[g]{f}B$
+$A\frac{a}{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}B$ $A\xmapsto[g]{f}B$
+$\xRightarrow[g]{f}$
+$A\overset{x}{\xleftrightharpoons[g]{f}}B$
+$\mathrm{\xmapsto[g] \cdots,}$
+${\scriptstyle \xleftrightharpoons[{\substack{x\\y}}]{{\begin{cases}a&k\end{cases}}}}$
+$\xmapsto{{\xRightarrow[b]{W}}}$
+$a\xhookleftarrow[i_1]{g}b$
+$\mathrm{\xLeftrightarrow x{\scriptstyle X}}$
+$\mathrm{\xhookrightarrow[g]{x}{\scriptstyle X}}$
+$A\underset12B\quad A\xtwoheadleftarrow[g]{f}B$
+$A\xhookleftarrow[g]{y}B\quad A\overbrace{\xmapsto[g]{f}}^{q}B$
+${\scriptstyle P\textit{ffi}Q\quad \xmapsto[\textit{ffi}]{\textit{ffi}}\quad P\textit{ffi}Q}$
+${\scriptscriptstyle \xmapsto{{a_b^{WWWWWWWWWWWWWWWWWWW}}}}$
+${\scriptstyle \xhookrightarrow[{\begin{vmatrix}WWWWWWWWWWWWWWWWWWW\end{vmatrix}}]{{\begin{vmatrix}WWWWWWWWWWWWWWWWWWW\end{vmatrix}}}}$
+$A\stackrel12B\quad A\xtwoheadleftarrow[g]{f}B$
+$\xhookleftarrow[a]{zxxczzxbxxzbbwwz}$
+$A\xrightarrow{f}B$ $A\sqrt{x}B$ $A\xmapsto[g]{f}B$ $A\frac{a}{b}B$ $A\overset12B$
+$A\frac{a}{b}B$ $A\sqrt{x}B$ $A\xrightarrow{f}B$ $A\xmapsto[g]{f}B$ $A\overset12B$
+$\xmapsto[wa]{zwcwcybccbxcxwaxcwazwcx}$
+$\mathrm{\xhookrightarrow[g]{\sum}_i}$
+${\scriptscriptstyle P\lim_{x\to 0}Q\quad \xmapsto[\lim_{x\to 0}]{\lim_{x\to 0}}\quad P\lim_{x\to 0}Q}$
+$A\stackrel12B\quad A\xLeftarrow[g]{f}B$
+$Aa^{\frac{\xLeftarrow{x}}{\xmapsto{y}}}B$
+$A\frac{\frac{\overset{x}{\xRightarrow[g]{f}}}{b}}{b}B$
+$A\frac{\frac{\frac{\frac{\xLeftarrow{x}}{\xmapsto{y}}}{b}}{b}}{b}B$ $A\frac{\xrightleftharpoons[g]{f}}{b}B$ $A\overset12B$ $A{\overset{x}{\left(x\right)}}B$ $A\overset{x}{\sqrt{\underbrace{x}_{g}}}B$
+$\mathrm{\xRightarrow[g]{f}l}$
+${\scriptscriptstyle \xLeftrightarrow[{\mathrm{WWWWWWWWWWWWWWWWWWWWW}}]{{\mathrm{WWWWWWWWWWWWWWWWWWWWW}}}}$
+$A\underset12B$ $A\xmapsto[g]{f}B$
+$$\xleftrightarrow[{\overline{WWWWWWWWWWWWWWWWWWWWW}}]{{\overline{WWWWWWWWWWWWWWWWWWWWW}}}$$
+$A\overset12B$ $A\sqrt{x}B$ $A\frac{a}{b}B$ $A\xrightarrow{f}B$ $A\xmapsto[g]{f}B$
+$$\xlongequal[{\begin{matrix}WWWWWWWWWWWWWWWWWWW\end{matrix}}]{i}$$
+$$\xleftarrow[i]{{\left(WWWWWWWWWWWWWWWWWWW\right)}}$$
+\def\xhookrightarrow#1{#1}$\xhookrightarrow{a}$
+${\scriptscriptstyle \xtwoheadleftarrow[i]{{a_b^{WWWWWWWWWWWWWWWWWWWWW}}}}$
+$\mathrm{\xleftarrow{\sum}_i}$
+$\mathrm{\xlongequal[g]{f}l}$
+$\mathrm{\xLeftrightarrow[g]{f}fl}$
+$\stackrel12$ $\xleftrightharpoons[g]{f}$
+$A\sqrt{x}B\quad A\xmapsto[g]{f}B\quad A\frac{a}{b}B\quad A\xrightarrow{f}B\quad A\overset12B$
+$A\frac{a}{b}B$ $A\overset12B$ $A\xmapsto[g]{f}B$ $A\xrightarrow{f}B$ $A\sqrt{x}B$
+$\mathrm{\xtwoheadleftarrow \dots+X}$
+$A\overset12B\quad A\xrightarrow{f}B\quad A\sqrt{x}B\quad A\xmapsto[g]{f}B\quad A\frac{a}{b}B$
+$\mathrm{\xhookleftarrow{f}i}$
+$a\xmapsto[i_1]{g}b$
+${\scriptscriptstyle \xmapsto{{{\scriptscriptstyle WWWWWWWWWWWWW}}}}$
+$A\xmapsto[g]{f}B$ $A{\stackrel12}B$
+$\xtwoheadleftarrow[waxyzaywxcxx]{yzxwbzxyzbwxxxaxawcc}$
+${\scriptscriptstyle \xmapsto{{\sqrt{WWWWWWWWWWWWWWWWWWWWW}}}}$
+${\scriptstyle \frac{q}{\xmapsto[{\begin{matrix}A\end{matrix}}]{\begin{matrix}A\end{matrix}}}}$
+$A\frac{a}{b}B$ $A\xrightarrow{f}B$ $A\xmapsto[g]{f}B$ $A\sqrt{x}B$ $A\overset12B$
+$\xmapsto[x]{zzyzwbaxawybxwbbyxayzww}$
+$\underset12$ $\xrightleftharpoons[g]{f}$
+$Pg'''_nQ\quad \xmapsto[g'''_n]{g'''_n}\quad Pg'''_nQ$
+$A\binom12B\quad A\xtwoheadrightarrow[g]{f}B$
+$\mathrm{\xhookrightarrow[g] \cdots,}$
+$\mathrm{\xrightleftharpoons[g] \dots+X}$
+${\scriptscriptstyle \xhookrightarrow[{\operatorname{W}}]{{\operatorname{W}}}}$
+$A\xmapsto[g]{f}B$ $A\overset12B$ $A\frac{a}{b}B$ $A\sqrt{x}B$ $A\xrightarrow{f}B$
+$\mathrm{\xLeftrightarrow \dots+X}$
+$A\begin{aligned}\xmapsto[g]{f}&=b\end{aligned}B\quad A\xhookleftarrow[g]{y}B$
+$\xmapsto[{\boxed{WWWWWWWWWWWWWWWWWWWWW}}]{i}$
+${\scriptstyle \xRightarrow[i]{{\sum_{W}^a}}}$
+$A\overset12B\quad A\xtwoheadleftarrow[g]{f}B$
+$A\frac{{\xtwoheadleftarrow[g]{f}}}{b}B$
+$A\xleftarrow{\xmapsto[g]{f}}B$ $A\xhookleftarrow[g]{y}B$
+${\scriptscriptstyle \xmapsto{{\sqrt{WWWWWWWWWWWWWWWWWWW}}}}$
+$A\xmapsto[g]{f}B\quad A\xrightleftharpoons[g]{f}B\quad A\sqrt{x}B$
+$\mathrm{\xleftrightharpoons[g]{\alpha}^2}$
+$\mathrm{\xRightarrow \cdots,}$
+$$\xleftrightharpoons[{{\textstyle W}}]{{{\textstyle W}}}$$
+$\mathrm{\xmapsto[g] \alpha^2}$
+${\scriptstyle \xmapsto{{\mathbf{WWWWWWWWWWWWWWWWWWWWW}}}}$
+$A\overset12B\quad A\sqrt{x}B\quad A\xmapsto[g]{f}B\quad A\frac{a}{b}B\quad A\xrightarrow{f}B$
+$\mathrm{\xrightarrow[g] ffi}$
+$A\underset12B\quad A\xrightarrow[g]{f}B$
+$$\xmapsto{{\mathbb{WWWWWWWWWWWWWWWWWWWW}}}$$
+$A\xmapsto[g]{f}B\quad A\underset12B$
+$A\xhookleftarrow[g]{y}B\quad Ax^{\xmapsto[g]{f}}B$
+$\xhookrightarrow[{\begin{cases}a&k\end{cases}}]{{\substack{x\\y}}}$
+$\mathrm{\xleftrightharpoons[g]{x}{\scriptstyle X}}$
+${\scriptstyle \xmapsto{{{\scriptstyle WWWWWWWWWWWWWWWWWWWWW}}}}$
+$\xrightleftharpoons[wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww]{wwwwwwwwwwwwwwwwwwwwwwwwwwwwww}$
+$\xlongequal[zycwxcc]{acczzbbawywzzcccbywwzb}$
+$$\xleftrightharpoons[{\overbrace{W}}]{{\overbrace{W}}}$$
+$\xleftarrow[g]{wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww}$
+${\scriptstyle \xmapsto{{\stackrel{WWWWWWWWWWWWW}{a}}}}$
+$A\xleftrightharpoons[g]{f}B$
+$A\stackrel{a}{\xmapsto[g]{f}}B$ $A\xhookleftarrow[g]{y}B$
+$A\frac{{\sqrt{\xtwoheadrightarrow[g]{f}}}}{b}B$
+$\mathrm{\xrightleftharpoons[g] fl}$
+$A\xmapsto[g]{f}B\quad A\sqrt{x}B$
+${\scriptstyle \xrightleftharpoons[{\overbrace{W}^{q}}]{i}}$
+$A\frac{a}{b}B\quad A\xmapsto[g]{f}B$
+$A\binom12B\quad A\xrightleftharpoons[g]{f}B$
+$\xleftrightharpoons[ybbcbbawbwyxwyzacwbwa]{czzwbyxcwxb}$
+$A\xmapsto[g]{f}B$ $A\sqrt{x}B$
+$PV\,WQ\quad \xmapsto[V\,W]{V\,W}\quad PV\,WQ$
+$A\overset{x}{\overset{x}{\sqrt{\underline{x}}}}B$ $A\frac{\frac{\xhookleftarrow[g]{f}}{b}}{b}B$ $A\sqrt{\overset12}B$ $Aa^{\stackrel12}B$
+$A{\xrightarrow[]{f}}B$
+$A\xLeftrightarrow[g]{\xmapsto[g]{f}}B\quad A\xhookleftarrow[g]{y}B$
+$$\xmapsto{{\begin{smallmatrix}WWWWWWWWWWWWWWWWWWW\end{smallmatrix}}}$$
+$$P\hbox{ffi}Q\quad \xmapsto[\hbox{ffi}]{\hbox{ffi}}\quad P\hbox{ffi}Q$$
+$A\sqrt{x}B\quad A\xrightleftharpoons[g]{f}B$
+$A\sqrt{x}B$ $A\xmapsto[g]{f}B$ $A\overset12B$ $A\xrightarrow{f}B$ $A\frac{a}{b}B$
+$\xlongequal[]{f}$
+$A\overset12B\quad A\sqrt{x}B\quad A\xmapsto[g]{f}B\quad A\xrightarrow{f}B\quad A\frac{a}{b}B$
+$\xLeftrightarrow[a]{zwxy}$
+$\mathrm{\xRightarrow ffl}$
+$\mathrm{\xhookleftarrow[g] \dots+X}$
+$\mathrm{\xLeftrightarrow ff}$
+$$P\path{ffi}Q\quad \xmapsto[\path{ffi}]{\path{ffi}}\quad P\path{ffi}Q$$
+$A\xmapsto[g]{f}B\quad A\frac{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}{a}B$
+$\frac{\xmapsto[{\begin{matrix}A\\A\end{matrix}}]{\begin{matrix}A\\A\end{matrix}}}{q}$
+$A\xhookleftarrow[g]{y}B$ $A\hat{\xmapsto[g]{f}}B$
+${\scriptscriptstyle \xhookrightarrow[i]{{\lim_{WWWWWWWWWWWWWWWWWWWWW}}}}$
+${\scriptstyle \xmapsto{{\overbrace{WWWWWWWWWWWWWWWWWWWW}^{q}}}}$
+$\mathrm{\xleftarrow ff}$
+$\xLeftarrow[i]{{\sqrt[3]{WWWWWWWWWWWWWWWWWWWWW}}}$
+${\scriptscriptstyle \xleftarrow[i]{{\sqrt{W}}}}$
+$\mathrm{\xrightarrow[g] ffl}$
+$$\xRightarrow[{{\begin{matrix}p\end{matrix}}}]{{\substack{x\\y}}}$$
+$A\frac{a}{b}B$ $A\overset12B$ $A\xrightarrow{f}B$ $A\xmapsto[g]{f}B$ $A\sqrt{x}B$
+$$\xRightarrow[{\begin{matrix}W\end{matrix}}]{{\begin{matrix}W\end{matrix}}}$$
+${\scriptscriptstyle \frac{q}{\xmapsto[{\begin{matrix}A\end{matrix}}]{\begin{matrix}A\end{matrix}}}}$
+$A\overset12B$ $A\frac{a}{b}B$ $A\xmapsto[g]{f}B$ $A\xrightarrow{f}B$ $A\sqrt{x}B$
+$\xhookleftarrow[i]{{{\displaystyle WWWWWWWWWWWWWWWWWWWWW}}}$
+$$\xmapsto{{\overline{WWWWWWWWWWWWWWWWWWW}}}$$
+$A\binom12B\quad A\xLeftarrow[g]{f}B$
+$\xlongequal{f}$
+$\mathrm{\xleftarrow[g] ffl}$
+$A\frac{\xhookrightarrow[g]{f}}{b}B$
+$A\xrightarrow{f}B$ $A\xmapsto[g]{f}B$ $A\overset12B$ $A\frac{a}{b}B$ $A\sqrt{x}B$
+${\scriptscriptstyle P\textrm{ffi}Q\quad \xmapsto[\textrm{ffi}]{\textrm{ffi}}\quad P\textrm{ffi}Q}$
+${\scriptscriptstyle \xmapsto{{\hat{WWWWWWWWWWWWWWWWWWWWW}}}}$
+$A\sqrt{{\xRightarrow[g]{f}}}B$
+${\scriptstyle P\paragraph{ffi}Q\quad \xmapsto[\paragraph{ffi}]{\paragraph{ffi}}\quad P\paragraph{ffi}Q}$
+$\mathrm{\xLeftrightarrow[g]{f}l}$
+$\xtwoheadrightarrow[wzb]{cybaaxaa}$
+$\xleftrightarrow[awbzwbazxxawbwzxyyy]{wbyawyzxcwzwyawzwzzy}$
+$\xtwoheadrightarrow[ybwcayxaywwazzwwbyazx]{bzazxcwyzzzbyyxcczc}$
+$Aa^{\xleftrightarrow[g]{f}}B$
+$\mathrm{\xhookleftarrow[g] ffi}$
+$$P\subparagraph{ffi}Q\quad \xmapsto[\subparagraph{ffi}]{\subparagraph{ffi}}\quad P\subparagraph{ffi}Q$$
+$A\xhookleftarrow[g]{y}B$ $A\overline{\xmapsto[g]{f}}B$
+$A\sqrt{x}B\quad A\overset12B\quad A\xrightarrow{f}B\quad A\xmapsto[g]{f}B\quad A\frac{a}{b}B$
+$Aa^{\frac{\xmapsto[g]{f}}{b}}B$
+$\overset12$ $\xleftrightarrow[g]{f}$
+$\frac{\xmapsto[wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww]{}}{a}$
+$\xrightleftharpoons[{{\displaystyle W}}]{i}$
+$A\widehat{ab}B$ $A\frac{a^{{\xhookrightarrow[g]{f}}}}{b}B$
+$\xleftrightarrow[{\begin{gathered}x\end{gathered}}]{{{\begin{matrix}p\end{matrix}}}}$
+$\mathrm{\xleftrightharpoons[g]{\sum}_i}$
+$\mathrm{\xhookleftarrow \dots+X}$
+$\xrightleftharpoons[i]{{\dfrac{WWWWWWWWWWWWWWWWWWWW}{q}}}$
+${\scriptstyle \xrightleftharpoons[{{\scriptstyle W}}]{i}}$
+$A\stackrel{a}{\xmapsto[g]{f}}B\quad A\xhookleftarrow[g]{y}B$
+$\xrightarrow[g]{wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww}$
+$Aa^{\overset{x}{\left(x\right)}}B$ $A{\xmapsto[g]{f}}B$ $A\overset{x}{\frac{{\xRightarrow[g]{f}}}{b}}B$ $A\sqrt{a^{\frac{\widehat{ab}}{b}}}B$ $Ax_i^2B$
+$A\xrightarrow{f}B\quad A\frac{a}{b}B\quad A\overset12B\quad A\sqrt{x}B\quad A\xmapsto[g]{f}B$
+$A{\sqrt{x}}B\quad A\sqrt{{\sqrt{\xhookrightarrow[g]{f}}}}B\quad A{x_i^2}B\quad Aa^{\frac{\frac{\left(x\right)}{b}}{b}}B$
+$\sqrt{x}$ $\xLeftrightarrow[g]{f}$
+$\xtwoheadleftarrow[g]{wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww}$
+$\binom12$ $\xleftrightharpoons[g]{f}$
+$$\xleftarrow[{\begin{gathered}x\end{gathered}}]{{{\begin{matrix}p\end{matrix}}}}$$
+$\mathrm{\xLeftrightarrow{\alpha}^2}$
+$$\xLeftarrow[{{\begin{matrix}p\end{matrix}}}]{{\begin{gathered}x\end{gathered}}}$$
+$A\xhookleftarrow[g]{y}B$ $A\underbrace{\xmapsto[g]{f}}_qB$
+$\mathrm{\xleftrightharpoons{\dots}+X}$
+$P\sqrt{x}Q\quad \xmapsto[\sqrt{x}]{\sqrt{x}}\quad P\sqrt{x}Q$
+${\scriptstyle P\subsection{ffi}Q\quad \xmapsto[\subsection{ffi}]{\subsection{ffi}}\quad P\subsection{ffi}Q}$
+$\xleftarrow[cbwy]{xyxycwwbaczazbawxycwwb}$
+$\xmapsto[]{f}$
+$\xleftrightharpoons[wwxzwxyxxccbaw]{acybcayw}$
+$\xmapsto{{\widehat{WWWWWWWWWWWWWWWWWWWWW}}}$
+$A\frac{\frac{\xmapsto[g]{f}}{b}}{b}B$
+$A\frac{\xLeftarrow{x}}{\xmapsto{y}}B$
+$$\xmapsto{{\tfrac{WWWWWWWWWWWWW}{q}}}$$
+$\xmapsto{{\boxed{WWWWWWWWWWWWW}}}$
+$\mathrm{\xhookleftarrow fl}$
+$A\overset12B\quad A\sqrt{x}B\quad A\xrightarrow{f}B\quad A\frac{a}{b}B\quad A\xmapsto[g]{f}B$
+$\mathrm{\xleftarrow[g]{\sum}_i}$
+$\mathrm{\xLeftrightarrow[g] \cdots,}$
+\def\Q#1#2#3#4{#1\xhookrightarrow[#3]{#4}#2}$\Q{a}{b}{i_1}{g}$
+${\scriptscriptstyle \xmapsto{{\mathrm{WWWWWWWWWWWWWWWWWWW}}}}$
+$\mathrm{\xrightleftharpoons[g]{f}fl}$
+$a\xhookrightarrow[i_1]{g}b$
+$$\xhookleftarrow[{\mathbb{W}}]{{\mathbb{W}}}$$
+$A\xleftarrow[g]{f}B$ $Aa^{\sqrt{\underline{x}}}B$
+$\mathrm{\xLeftarrow{\alpha}^2}$
+$$P\textrm{ffi}Q\quad \xmapsto[\textrm{ffi}]{\textrm{ffi}}\quad P\textrm{ffi}Q$$
+$\mathrm{\xLeftrightarrow[g]{\dots}+X}$
+$A\frac{a}{b}B\quad A\sqrt{x}B\quad A\xmapsto[g]{f}B\quad A\xrightarrow{f}B\quad A\overset12B$
+$A\xrightarrow{f}B\quad A\xmapsto[g]{f}B\quad A\sqrt{x}B\quad A\overset12B\quad A\frac{a}{b}B$
+$\xtwoheadleftarrow[]{f}$
+${\scriptscriptstyle P\textsc{ffi}Q\quad \xmapsto[\textsc{ffi}]{\textsc{ffi}}\quad P\textsc{ffi}Q}$
+$A\frac{\sqrt{\sqrt{\xhookrightarrow[g]{f}}}}{b}B$
+$\xLeftrightarrow[{\widehat{W}}]{i}$
+$A\sqrt{x}B\quad A\xhookleftarrow[g]{f}B$
+$A{a^{\xtwoheadrightarrow[g]{f}}}B$
+$$\xmapsto{{\overline{W}}}$$
+$\mathrm{\xlongequal[g]{f}i}$
+$A\xmapsto[g]{f}B\quad A\frac{a}{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}B$
+$\mathrm{\xmapsto[g]{f}fi}$
+$A\overset{x}{\xleftrightharpoons[g]{f}}B\quad A\begin{matrix}a&b\\c&d\end{matrix}B\quad A\frac{\overset{x}{\sqrt{\binom12}}}{b}B$
+${\scriptstyle \xmapsto{{{\scriptstyle WWWWWWWWWWWWW}}}}$
+$A\frac{a}{b}B$ $A\xrightarrow{f}B$ $A\xmapsto[g]{f}B$ $A\overset12B$ $A\sqrt{x}B$
+$A\overset{\xmapsto[g]{f}}{a}B$
+$A\left(\xmapsto[g]{f}\right)B$ $A\xhookleftarrow[g]{y}B$
+$$P\subsubsection{ffi}Q\quad \xmapsto[\subsubsection{ffi}]{\subsubsection{ffi}}\quad P\subsubsection{ffi}Q$$
+$Aa^{\xLeftrightarrow[g]{f}}B$
+$\mathrm{\xLeftarrow[g]{f}fi}$
+${\scriptscriptstyle \xleftrightarrow[{\begin{gathered}x\end{gathered}}]{{\begin{cases}a&k\end{cases}}}}$
+$Ax_{\xmapsto[g]{f}}B\quad A\xhookleftarrow[g]{y}B$
+$\xmapsto{{\overset{a}{WWWWWWWWWWWWWWWWWWW}}}$
+$A\overset12B$ $A\xrightarrow{f}B$ $A\xmapsto[g]{f}B$ $A\sqrt{x}B$ $A\frac{a}{b}B$
+$A{\overset{x}{a^{\xrightleftharpoons[g]{f}}}}B\quad A\frac{\stackrel12}{b}B\quad A\frac{\frac{a^{\boxed{x}}}{b}}{b}B\quad A\binom12B\quad A\overset{x}{\frac{a}{b}}B$
+$\xrightarrow[i]{{\boxed{W}}}$
+$\mathrm{\xleftrightarrow \alpha^2}$
+$\xtwoheadrightarrow[g]{wwwwwwwwwwwwwwwwwwwwwwwww}$
+${\scriptstyle \xmapsto{{\widetilde{WWWWWWWWWWWWWWWWWWWW}}}}$
+$A{\xrightarrow[]{f}}B$ $A\underline{x}B$ $A\xmapsto[g]{f}B$
+$\stackrel12$ $\xtwoheadleftarrow[g]{f}$
+${\scriptscriptstyle \xrightarrow[{\sqrt{WWWWWWWWWWWWWWWWWWWWW}}]{{\sqrt{WWWWWWWWWWWWWWWWWWWWW}}}}$
+$P\dots Q\quad \xmapsto[\dots ]{\dots }\quad P\dots Q$
+$A{\xRightarrow[g]{f}}B$
+${\scriptstyle \xmapsto[{\begin{matrix}A\end{matrix}}]{\begin{matrix}A\end{matrix}}}$
+${\scriptstyle \xleftarrow[{\begin{aligned}WWWWWWWWWWWWWWWWWWW\end{aligned}}]{{\begin{aligned}WWWWWWWWWWWWWWWWWWW\end{aligned}}}}$
+$A\frac{\xlongequal[g]{f}}{b}B$ $Aa^{a^{{\xmapsto{\xRightarrow[]{f}}}}}B$ $A\frac{\sqrt{x}}{b}B$ $A\frac{\begin{matrix}a&b\\c&d\end{matrix}}{b}B$
+$\mathrm{\xLeftrightarrow[g] \dots+X}$
+$\mathrm{\xleftrightharpoons[g] ffl}$
+$\binom12$ $\xRightarrow[g]{a}$
+$A\xmapsto{\xRightarrow[]{f}}B$ $A\overset{x}{\sqrt{\frac{\frac{a}{b}}{b}}}B$ $A{\xhookrightarrow[g]{f}}B$
+$\xrightarrow[{{\begin{matrix}p\end{matrix}}}]{{\begin{gathered}x\end{gathered}}}$
+$\mathrm{\xlongequal[g]{f}f}$
+$Ax_i^2B$ $A\xmapsto[g]{f}B$
+$\mathrm{\xLeftarrow \cdots,}$
+$\xtwoheadleftarrow[zxabzxxbawawcczbc]{wcyzzaby}$
+$$\xmapsto{{\tfrac{W}{q}}}$$
+$\mathrm{\xhookleftarrow[g]{f}fi}$
+${\scriptstyle Pa=bQ\quad \xmapsto[a=b]{a=b}\quad Pa=bQ}$
+$\mathrm{\xleftarrow \alpha^2}$
+$A{\frac{\overbrace{x}^{g}}{b}}B\quad A{\sqrt{\xleftarrow[]{f}}}B\quad Aa^{{\xleftarrow[g]{f}}}B$
+$P\paragraph{ffi}Q\quad \xmapsto[\paragraph{ffi}]{\paragraph{ffi}}\quad P\paragraph{ffi}Q$
+$A\frac{\overset{x}{\frac{\xLeftarrow[g]{f}}{b}}}{b}B$
+$\xleftrightarrow[]{f}$
+$A\overset12B\quad A\xtwoheadrightarrow[g]{f}B$
+$\mathrm{\xmapsto ff}$
+$$\xLeftarrow[{{\textstyle WWWWWWWWWWWWWWWWWWWWW}}]{i}$$
+$A\xleftarrow[g_1]{f\circ h}B$
+$$\xleftrightarrow[{\left(W\right)}]{i}$$
+$A\hat{\xmapsto[g]{f}}B$
+$Aa^{\begin{matrix}a&b\\c&d\end{matrix}}B\quad A\sqrt{\sqrt{\overset{x}{\xLeftrightarrow[g]{f}}}}B$
+$\mathrm{\xtwoheadleftarrow{f}l}$
+${\scriptstyle \xmapsto{{\widetilde{WWWWWWWWWWWWW}}}}$
+$A\xmapsto[g]{f}B$ $A\sqrt{x}B$ $A\overset12B$ $A\xrightarrow{f}B$ $A\frac{a}{b}B$
+\newcommand{\xRightarrow}[1]{#1}$\xRightarrow{a}$
+$\underset12$ $\xleftrightharpoons[g]{f}$
+$A\xhookleftarrow[g]{y}B$ $A\frac{q}{\xmapsto[g]{f}}B$
+$A\binom12B\quad A\xrightarrow[g]{f}B$
+${\scriptscriptstyle \xRightarrow[i]{{\begin{pmatrix}a&b\\c&W\end{pmatrix}}}}$
+$$\boxed{\xmapsto[{\begin{matrix}A\\A\end{matrix}}]{\begin{matrix}A\\A\end{matrix}}}$$
+$A\xmapsto[g]{f}B$ $A\frac{a}{b}B$ $A\xrightarrow{f}B$ $A\overset12B$ $A\sqrt{x}B$
+${\scriptscriptstyle \xmapsto{{\mathrm{WWWWWWWWWWWWWWWWWWWW}}}}$
+$\xmapsto{{\xRightarrow[b]{WWWWWWWWWWWWWWWWWWW}}}$
+$\xrightleftharpoons[cbaxzyyycabcybyb]{caybwx}$
+$A\sqrt{x}B\quad A\xtwoheadrightarrow[g]{f}B$
+$A\sqrt{x}B\quad A\xRightarrow[g]{f}B$
+$\mathrm{\xLeftrightarrow{f}i}$
+$\binom12$ $\xmapsto[g]{f}$
+$\mathrm{\xRightarrow \alpha^2}$
+$P{\begin{matrix}p&q\\a&b\end{matrix}}Q\quad \xmapsto[{\begin{matrix}p&q\\a&b\end{matrix}}]{{\begin{matrix}p&q\\a&b\end{matrix}}}\quad P{\begin{matrix}p&q\\a&b\end{matrix}}Q$
+$\stackrel12$ $\xRightarrow[g]{f}$
+$A\sqrt{x}B$ $A\xrightarrow{f}B$ $A\frac{a}{b}B$ $A\overset12B$ $A\xmapsto[g]{f}B$
+${\scriptstyle \xrightleftharpoons[{{\begin{matrix}p\end{matrix}}}]{{\begin{gathered}x\end{gathered}}}}$
+$\mathrm{\xLeftarrow ff}$
+$A\frac{\xleftrightarrow[g]{f}}{b}B$
+$A\sqrt{a^{\frac{\xLeftarrow{x}}{\xmapsto{y}}}}B$
+$A\boxed{x}B\quad A\xmapsto[g]{f}B$
+$\quad A\xmapsto[g]{f}B$
+$\mathrm{\xLeftrightarrow ffl}$
+$\stackrel12$ $\xhookrightarrow[g]{f}$
+${\scriptscriptstyle \xhookleftarrow[{\begin{cases}W&q\end{cases}}]{i}}$
+$$\xleftrightharpoons[{\underset{WWWWWWWWWWWWWWWWWWWW}{b}}]{i}$$
+$P\texttt{ffi}Q\quad \xmapsto[\texttt{ffi}]{\texttt{ffi}}\quad P\texttt{ffi}Q$
+${\scriptstyle \xleftrightarrow[{\widetilde{WWWWWWWWWWWWWWWWWWWWW}}]{i}}$
+$\overset12\xmapsto{f}$
+${\scriptscriptstyle P{\left(x\right)}Q\quad \xmapsto[{\left(x\right)}]{{\left(x\right)}}\quad P{\left(x\right)}Q}$
+$A\frac{a}{b}B\quad A\xmapsto[g]{f}B\quad A\overset12B\quad A\xrightarrow{f}B\quad A\sqrt{x}B$
+$\xleftarrow[wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww]{wwwwwwwwwwwwwwwwwwwwwwwwwwwwww}$
+$A\frac{q}{\xmapsto[g]{f}}B$ $A\xhookleftarrow[g]{y}B$
+$A\frac{a^{\xleftarrow[]{f}}}{b}B$ $A\overset{x}{{\sqrt{\underbrace{x}_{g}}}}B$ $A\frac{{\overset{x}{\overset12}}}{b}B$ $A\frac{\frac{\xLeftarrow[g]{f}}{b}}{b}B$
+$\mathrm{\xhookrightarrow ffl}$
+${\scriptscriptstyle \xRightarrow[i]{{{\scriptscriptstyle WWWWWWWWWWWWWWWWWWWWW}}}}$
+${\scriptstyle \xmapsto{{\stackrel{W}{a}}}}$
+${\scriptscriptstyle P\title{ffi}Q\quad \xmapsto[\title{ffi}]{\title{ffi}}\quad P\title{ffi}Q}$
+$$\xLeftarrow[i]{{\overbrace{WWWWWWWWWWWWWWWWWWWWW}}}$$
+$A\sqrt{a^{a^{\left(x\right)}}}B$ $A\sqrt{a^{\overline{x}}}B$ $A\overset{x}{\frac{\sqrt{\xmapsto{\xRightarrow[]{f}}}}{b}}B$ $A\sqrt{\frac{\xmapsto[g]{f}}{b}}B$
+\newcommand{\xleftrightarrow}[1]{#1}$\xleftrightarrow{a}$
+$\mathrm{\xtwoheadrightarrow{\cdots},}$
+$A\underset12B\quad A\xleftrightarrow[g]{f}B$
+$A\xrightarrow{f}B$ $A\overset12B$ $A\sqrt{x}B$ $A\xmapsto[g]{f}B$ $A\frac{a}{b}B$
+$$\xmapsto{{{\textstyle WWWWWWWWWWWWW}}}$$
+$\xhookrightarrow[xaaawbxywbwa]{caz}$
+$\mathrm{\xhookrightarrow[g]{\cdots},}$
+$$\xmapsto{{\begin{matrix}WWWWWWWWWWWWWWWWWWW\end{matrix}}}$$
+$\xLeftarrow[{\sqrt[3]{W}}]{i}$
+$A\sqrt{\sqrt{\xmapsto[g]{f}}}B$
+$A\xrightarrow{f}B\quad A\overset12B\quad A\frac{a}{b}B\quad A\xmapsto[g]{f}B\quad A\sqrt{x}B$
+$A\overset{x}{{\xmapsto[g]{f}}}B$
+$$Pf''_iQ\quad \xmapsto[f''_i]{f''_i}\quad Pf''_iQ$$
+\newcommand{\xtwoheadleftarrow}[1]{#1}$\xtwoheadleftarrow{a}$
+$\xleftrightharpoons{a}$
+$$\xmapsto{{\xleftarrow{WWWWWWWWWWWWWWWWWWW}}}$$
+$A\frac{\frac{\overset{x}{\xRightarrow[g]{f}}}{b}}{b}B\quad A\frac{\sqrt{\frac{\sqrt{x}}{b}}}{b}B\quad Aa^{\sqrt{\widehat{ab}}}B\quad A\overset{x}{\overbrace{x}^{g}}B$
+$P\textbf{ffi}Q\quad \xmapsto[\textbf{ffi}]{\textbf{ffi}}\quad P\textbf{ffi}Q$
+$\xmapsto[wcbxbcywa]{cwwacywbaxwyywzyacwx}$
+$P\mbox{ffi}Q\quad \xmapsto[\mbox{ffi}]{\mbox{ffi}}\quad P\mbox{ffi}Q$
+$\underset12$ $\xmapsto[g]{f}$
+$\xLeftrightarrow[cw]{zbxbycx}$
+$A\xrightarrow{f}B$ $A\sqrt{x}B$ $A\frac{a}{b}B$ $A\xmapsto[g]{f}B$ $A\overset12B$
+$\underline{\xmapsto[{\begin{matrix}A\end{matrix}}]{\begin{matrix}A\end{matrix}}}$
+$A\begin{cases}\xmapsto[g]{f}&q\end{cases}B$
+$\mathrm{\xrightarrow ffi}$
+$P\Bigl( f \Bigr)Q\quad \xmapsto[\Bigl( f \Bigr)]{\Bigl( f \Bigr)}\quad P\Bigl( f \Bigr)Q$
+$A\overbrace{\xmapsto[g]{f}}^{q}B\quad A\xhookleftarrow[g]{y}B$
+$A\overset{x}{a^{a^{\frac{\xLeftarrow{x}}{\xmapsto{y}}}}}B$
+$\mathrm{\xleftrightharpoons[g] \dots+X}$
+${\scriptstyle \xhookleftarrow[{\begin{cases}a&k\end{cases}}]{{\substack{x\\y}}}}$
+$\mathrm{\xrightleftharpoons[g] fi}$
+$A\overset{x}{\xrightarrow[]{f}}B$
+$\mathrm{\xleftrightharpoons{f}i}$
+$P\section{ffi}Q\quad \xmapsto[\section{ffi}]{\section{ffi}}\quad P\section{ffi}Q$
+$\mathrm{\xhookleftarrow fi}$
+$A{\sqrt{\xrightarrow[g]{f}}}B$
+$\frac{\xmapsto[]{wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww}}{a}$
+$\xleftrightarrow[g]{wwwwwwwwwwwwwwwwwwwwwwwww}$
+$a\xrightarrow[i_1]{g}b$
+$\mathrm{\xhookrightarrow{f}fl}$
+$A\xrightarrow{f}B\quad A\overset12B\quad A\frac{a}{b}B\quad A\sqrt{x}B\quad A\xmapsto[g]{f}B$
+$\mathrm{\xrightleftharpoons[g]{\dots}+X}$
+${\scriptscriptstyle Px_i^2Q\quad \xmapsto[x_i^2]{x_i^2}\quad Px_i^2Q}$
+$\xhookrightarrow[zccbcycwzaxzxcyywwxawxc]{xwcyxcyccyxxzc}$
+$A\underbrace{\xmapsto[g]{f}}_qB$ $A\xhookleftarrow[g]{y}B$
+$\xmapsto{{\underbrace{WWWWWWWWWWWWWWWWWWWW}_{p}}}$
+$\mathrm{\xLeftarrow{f}l}$
+$A\binom{q}{\xmapsto[g]{f}}B\quad A\xhookleftarrow[g]{y}B$
+$\xleftarrow[wwwwwwwwwwwwwwwwwwwwwwwww]{f}$
+$\mathrm{\xleftarrow fi}$
+$\sqrt{x}$ $\xLeftarrow[g]{f}$
+$A\overset12B$ $A\sqrt{x}B$ $A\frac{a}{b}B$ $A\xmapsto[g]{f}B$ $A\xrightarrow{f}B$
+$$\xleftrightarrow[{\underbrace{WWWWWWWWWWWWWWWWWWWWW}}]{i}$$
+$\mathrm{\xmapsto[g]{\cdots},}$
+$\mathrm{\xleftrightarrow[g]{f}l}$
+$\mathrm{\xhookrightarrow[g]{f}l}$
+$A\widehat{\xmapsto[g]{f}}B$
+$\xrightleftharpoons[wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww]{f}$
+\def\xrightleftharpoons#1{#1}$\xrightleftharpoons{a}$
+$A\frac{a}{b}B\quad A\xrightarrow{f}B\quad A\sqrt{x}B\quad A\overset12B\quad A\xmapsto[g]{f}B$
+$\mathrm{\xleftrightharpoons[g]{f}i}$
+$A\overset12B\quad A\frac{a}{b}B\quad A\xmapsto[g]{f}B\quad A\xrightarrow{f}B\quad A\sqrt{x}B$
+$A\boxed{\xmapsto[g]{f}}B\quad A\xhookleftarrow[g]{y}B$
+$$\xRightarrow[{\xleftarrow{WWWWWWWWWWWWWWWWWWWWW}}]{i}$$
+$\xRightarrow[g]{wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww}$
+${\scriptstyle \xmapsto[{\begin{matrix}A\\A\end{matrix}}]{\begin{matrix}A\\A\end{matrix}}}$
+$P\widehat{ab}Q\quad \xmapsto[\widehat{ab}]{\widehat{ab}}\quad P\widehat{ab}Q$
+$\xleftrightarrow[wwwwwwwwwwwwwwwwwwwwwwwww]{f}$
+$P\hat{f}Q\quad \xmapsto[\hat{f}]{\hat{f}}\quad P\hat{f}Q$
+$\xleftrightarrow[i]{{\overset{a}{WWWWWWWWWWWWWWWWWWWW}}}$
+$P\subparagraph{ffi}Q\quad \xmapsto[\subparagraph{ffi}]{\subparagraph{ffi}}\quad P\subparagraph{ffi}Q$
+$\xrightarrow[ccbbacyccyybyzzcaya]{wcbxccccyxbabbbbbxzxzby}$
+$$\xtwoheadleftarrow[i]{{\mathbb{W}}}$$
+$\xleftrightharpoons[wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww]{wwwwwwwwwwwwwwwwwwwwwwwwwwwwww}$
+$$P\text{ffi}Q\quad \xmapsto[\text{ffi}]{\text{ffi}}\quad P\text{ffi}Q$$
+$\mathrm{\xleftarrow ffi}$
+$A\xhookleftarrow[g]{y}B$ $A\left(\xmapsto[g]{f}\right)B$
+$Aa^{\frac{\overset{x}{\xtwoheadleftarrow[g]{f}}}{b}}B\quad Aa^{a^{\frac{\frac{\xLeftarrow{x}}{\xmapsto{y}}}{b}}}B$
+$A\xmapsto[g]{f}B\quad A\overline{x}B$
+$A\xrightarrow{f}B$ $A\xmapsto[g]{f}B$ $A\overset12B$ $A\sqrt{x}B$ $A\frac{a}{b}B$
+$A\overset{x}{a^{a^{\frac{\xLeftarrow{x}}{\xmapsto{y}}}}}B$ $A\overset{x}{\frac{\begin{matrix}a&b\\c&d\end{matrix}}{b}}B$ $A\xlongequal[g]{f}B$
+$\mathrm{\xtwoheadleftarrow ff}$
+$\xLeftrightarrow{a}$
+$\xmapsto{{\sqrt[3]{WWWWWWWWWWWWWWWWWWW}}}$
+${\scriptscriptstyle P\textsl{ffi}Q\quad \xmapsto[\textsl{ffi}]{\textsl{ffi}}\quad P\textsl{ffi}Q}$
+${\scriptscriptstyle \xmapsto{{\operatorname{WWWWWWWWWWWWWWWWWWWW}}}}$
+$\mathrm{\xlongequal{x}{\scriptstyle X}}$
+$\mathrm{\xrightarrow[g] fl}$
+${\scriptscriptstyle \xmapsto{{\lim_{WWWWWWWWWWWWW}}}}$
+$A\frac{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}{a}B\quad A\xmapsto{}B$
+$$P\section{ffi}Q\quad \xmapsto[\section{ffi}]{\section{ffi}}\quad P\section{ffi}Q$$
+$A\xhookleftarrow[g]{y}B\quad A\begin{matrix}\xmapsto[g]{f}&q\\a&b\end{matrix}B$
+$\mathrm{\xLeftarrow{\sum}_i}$
+$\mathrm{\xleftrightarrow{\cdots},}$
+$\mathrm{\xrightleftharpoons ff}$
+$\mathrm{\xrightarrow fl}$
+$\mathrm{\xLeftarrow \sum_i}$
+$A\boxed{\xmapsto[g]{f}}B$ $A\xhookleftarrow[g]{y}B$
+${\scriptstyle \boxed{\xmapsto[{\begin{matrix}A\\A\end{matrix}}]{\begin{matrix}A\\A\end{matrix}}}}$
+$\mathrm{\xmapsto{\sum}_i}$
+$A\xmapsto[g]{f}B\quad A\frac{a}{b}B\quad A\overset12B\quad A\sqrt{x}B\quad A\xrightarrow{f}B$
+$\xleftrightarrow{f}$
+$\xrightarrow[g]{f}$
+$$\xhookrightarrow[{\begin{smallmatrix}W\end{smallmatrix}}]{{\begin{smallmatrix}W\end{smallmatrix}}}$$
+$Pa=bQ\quad \xmapsto[a=b]{a=b}\quad Pa=bQ$
+$\mathrm{\xhookleftarrow[g] fl}$
+$\mathrm{\xLeftarrow[g]{\dots}+X}$
+$\mathrm{\xtwoheadleftarrow x{\scriptstyle X}}$
+${\scriptstyle P\dots Q\quad \xmapsto[\dots ]{\dots }\quad P\dots Q}$
+$\xleftarrow[g]{wwwwwwwwwwwwwwwwwwwwwwwww}$
+$$\xleftrightharpoons[{\mathbb{WWWWWWWWWWWWWWWWWWWWW}}]{{\mathbb{WWWWWWWWWWWWWWWWWWWWW}}}$$
+${\scriptstyle P\mbox{ffi}Q\quad \xmapsto[\mbox{ffi}]{\mbox{ffi}}\quad P\mbox{ffi}Q}$
+$\mathrm{\xleftrightharpoons{f}fl}$
+$\xtwoheadleftarrow[wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww]{f}$
+$\mathrm{\xLeftrightarrow{\sum}_i}$
+$\binom12$ $\xhookrightarrow[g]{f}$
+$A\xmapsto[g]{f}B\quad A\xrightarrow{f}B$
+$A\frac{a}{b}B$ $A\xrightarrow{f}B$ $A\sqrt{x}B$ $A\xmapsto[g]{f}B$ $A\overset12B$
+$A\xmapsto[g_1]{f\circ h}B$
+$\mathrm{\xmapsto{f}fi}$
+${\scriptscriptstyle \xleftrightarrow[{\begin{gathered}x\end{gathered}}]{{{\begin{matrix}p\end{matrix}}}}}$
+$\xtwoheadrightarrow[xcyyyzabyccbba]{yzawczczxacbybabyyx}$
+$\mathrm{\xtwoheadleftarrow ffl}$
+$\mathrm{\xleftarrow[g]{\dots}+X}$
+$A\overset12B\quad A\xleftarrow[g]{f}B$
+$\mathrm{\xmapsto fi}$
+${\scriptscriptstyle \xleftarrow[i]{{\hat{W}}}}$
+${\scriptscriptstyle P\subparagraph{ffi}Q\quad \xmapsto[\subparagraph{ffi}]{\subparagraph{ffi}}\quad P\subparagraph{ffi}Q}$
+${\scriptscriptstyle \xtwoheadleftarrow[{\lim_{W}}]{i}}$
+$A{\frac{\sqrt{\underline{x}}}{b}}B$ $A\binom12B$ $A\frac{\frac{\xmapsto[g]{f}}{b}}{b}B$ $Ax_i^2B$
+${\scriptstyle \xhookrightarrow[{\mathbf{W}}]{{\mathbf{W}}}}$
+$A\sqrt{x}B\quad A\frac{a}{b}B\quad A\overset12B\quad A\xmapsto[g]{f}B\quad A\xrightarrow{f}B$
+$A\frac{{\frac{a}{b}}}{b}B$ $A{a^{\overset{x}{\widehat{ab}}}}B$ $A\xlongequal[g]{f}B$ $A\overset{x}{\boxed{x}}B$ $A\xrightarrow[]{f}B$
+$\mathrm{\xleftarrow[g] \dots+X}$
+$A\overset12B\quad A\xmapsto[g]{f}B\quad A\sqrt{x}B\quad A\frac{a}{b}B\quad A\xrightarrow{f}B$
+$A\xrightarrow{f}B$ $A\frac{a}{b}B$ $A\sqrt{x}B$ $A\xmapsto[g]{f}B$ $A\overset12B$
+$A\xleftrightharpoons[g_1]{f\circ h}B$
+${\scriptstyle \frac{\xmapsto[{\begin{matrix}A\\A\end{matrix}}]{\begin{matrix}A\\A\end{matrix}}}{q}}$
+$A\binom12B\quad A\xmapsto[g]{f}B$
+$$\xmapsto{{\left(WWWWWWWWWWWWWWWWWWW\right)}}$$
+$\mathrm{\xleftrightarrow[g]{f}fl}$
+$A\frac{a}{b}B\quad A\sqrt{x}B\quad A\xrightarrow{f}B\quad A\overset12B\quad A\xmapsto[g]{f}B$
+$A\overset{x}{\binom12}B$ $A{\sqrt{x}}B$ $A\xtwoheadrightarrow[g]{f}B$ $A\xmapsto[g]{f}B$
+$\mathrm{\xleftrightarrow{\dots}+X}$
+$A\frac{a}{b}B\quad A\xmapsto[g]{f}B\quad A\xrightarrow{f}B\quad A\overset12B\quad A\sqrt{x}B$
+$A\xmapsto[g_1]{f}B$
+${\scriptstyle P\subparagraph{ffi}Q\quad \xmapsto[\subparagraph{ffi}]{\subparagraph{ffi}}\quad P\subparagraph{ffi}Q}$
+${\scriptstyle \xmapsto[{\widetilde{WWWWWWWWWWWWWWWWWWWWW}}]{{\widetilde{WWWWWWWWWWWWWWWWWWWWW}}}}$
+$P\hbox{ffi}Q\quad \xmapsto[\hbox{ffi}]{\hbox{ffi}}\quad P\hbox{ffi}Q$
+$\xmapsto[wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww]{wwwwwwwwwwwwwwwwwwwwwwwwwwwwww}$
+$\xrightarrow[wwwwwwwwwwwwwwwwwwwwwwwww]{f}$
+$\mathrm{\xRightarrow[g]{f}f}$
+$\xleftrightarrow[xxxccxzayzxcazwwyz]{zycbwxzwczw}$
+$A\xrightarrow{f}B\quad A\overset12B\quad A\xmapsto[g]{f}B\quad A\frac{a}{b}B\quad A\sqrt{x}B$
+$A\xrightleftharpoons[g]{f}B\quad A\overset{x}{\underbrace{x}_{g}}B$
+$\mathrm{\xrightleftharpoons{f}fl}$
+$\mathrm{\xhookleftarrow[g]{\alpha}^2}$
+$\xhookrightarrow[wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww]{f}$
+${\scriptscriptstyle \xmapsto[{\begin{matrix}A\end{matrix}}]{\begin{matrix}A\end{matrix}}}$
+$\mathrm{\xhookleftarrow{f}fl}$
+$\mathrm{\xleftrightharpoons[g]{\cdots},}$
+$A\xtwoheadleftarrow[g_1]{f}B$
+$\mathrm{\xrightarrow[g]{\cdots},}$
+$\stackrel12$ $\xleftrightarrow[g]{f}$
+$A\overset{x}{\sqrt{\xlongequal[g]{f}}}B$
+$A\widehat{ab}B\quad A\xmapsto[g]{f}B$
+$\mathrm{\xlongequal{f}l}$
+$A\begin{aligned}\xmapsto[g]{f}&=b\end{aligned}B$
+$A\frac{\xlongequal[g]{f}}{b}B$
+$\mathrm{\xleftarrow{f}l}$
+$\xtwoheadleftarrow[{\dfrac{W}{q}}]{i}$
+$\xrightarrow[g]\dots+X$
+$A\xmapsto[g]{f}B\quad A\xrightarrow{f}B\quad A\overset12B\quad A\frac{a}{b}B\quad A\sqrt{x}B$
+$$\xmapsto{{\begin{matrix}WWWWWWWWWWWWW\end{matrix}}}$$
+$\mathrm{\xlongequal ffl}$
+$A\sqrt{x}B\quad A\overset12B\quad A\xmapsto[g]{f}B\quad A\xrightarrow{f}B\quad A\frac{a}{b}B$
+$A\xmapsto[g]{f}B$ $A\overset12B$
+$A\frac{a}{b}B\quad A\xmapsto[g]{f}B\quad A\sqrt{x}B\quad A\overset12B\quad A\xrightarrow{f}B$
+${\scriptscriptstyle \frac{q}{\xmapsto[{\begin{matrix}A\\A\end{matrix}}]{\begin{matrix}A\\A\end{matrix}}}}$
+$\mathrm{\xleftrightharpoons[g] fl}$
+$\mathrm{\xRightarrow{f}l}$
+$\mathrm{\xhookrightarrow[g] fl}$
+$A\overset12B\quad A\xLeftrightarrow[g]{f}B$
+$\xleftrightarrow[{\widehat{WWWWWWWWWWWWWWWWWWWWW}}]{i}$
+${\scriptscriptstyle \xrightleftharpoons[{\sqrt{W}}]{i}}$
+$\mathrm{\xtwoheadleftarrow{f}fi}$
+$\mathrm{\xleftrightharpoons[g] ffi}$
+$\mathrm{\xleftrightarrow{\alpha}^2}$
+$A\xmapsto[g]{f}B\quad A\frac{\xLeftarrow{x}}{\xmapsto{y}}B$
+$A{\overset{x}{a^{\xrightleftharpoons[g]{f}}}}B$
+$\mathrm{\xtwoheadleftarrow[g]{\sum}_i}$
+$\mathrm{\xLeftarrow{f}fi}$
+$A\begin{matrix}\xmapsto[g]{f}&q\\a&b\end{matrix}B$ $A\xhookleftarrow[g]{y}B$
+$\xmapsto{{\overset{a}{WWWWWWWWWWWWWWWWWWWW}}}$
+$A\frac{\frac{\xleftrightarrow[g]{f}}{b}}{b}B$
+$\mathrm{\xrightleftharpoons x{\scriptstyle X}}$
+$A\underline{x}B$ $A\frac{\begin{matrix}a&b\\c&d\end{matrix}}{b}B$ $A\frac{\overset{x}{\xRightarrow[g]{f}}}{b}B$ $A\overline{x}B$ $A\sqrt{\frac{\xmapsto{\xRightarrow[]{f}}}{b}}B$
+$\text{file}\xmapsto[\text{fl}]{\text{office}}\text{file}$
+$\xmapsto[g]{wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww}$
+$\xrightarrow[{\overset{a}{WWWWWWWWWWWWWWWWWWWW}}]{{\overset{a}{WWWWWWWWWWWWWWWWWWWW}}}$
+${\scriptstyle \xmapsto{{\stackrel{WWWWWWWWWWWWWWWWWWWW}{a}}}}$
+$\mathrm{\xtwoheadrightarrow fi}$
+$A\frac{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}{a}B\quad A\xmapsto{}B$
+${\scriptscriptstyle \xmapsto{{\begin{cases}WWWWWWWWWWWWWWWW&q\end{cases}}}}$
+${\scriptscriptstyle \xmapsto{{a_b^{WWWWWWWWWWWWWWWWWWWW}}}}$
+$Ax^{\xmapsto[g]{f}}B\quad A\xhookleftarrow[g]{y}B$
+\newcommand{\xLeftarrow}[1]{#1}$\xLeftarrow{a}$
+$A\frac{\overset{x}{\xRightarrow[g]{f}}}{b}B$
+$$\xmapsto{{\overbrace{WWWWWWWWWWWWWWWWWWW}}}$$
+$\mathrm{\xLeftarrow[g]{\alpha}^2}$
+$A{{{\binom12}}}B\quad A\frac{\xmapsto[g]{f}}{b}B\quad Aa^{\xrightarrow[]{f}}B\quad Aa^{\underset12}B\quad A\frac{a}{b}B$
+${\scriptscriptstyle \xmapsto[i]{{\mathrm{W}}}}$
+$A{a^{\overset{x}{\xhookrightarrow[g]{f}}}}B$
+$Aa^{\sqrt{\xmapsto[g]{f}}}B$
+$A{\xleftrightarrow[g]{f}}B$ $A\sqrt{\boxed{x}}B$
+$\mathrm{\xrightleftharpoons fi}$
+$\xtwoheadrightarrow{a}$
+$A\sqrt{\widehat{ab}}B\quad A{\sqrt{{\overset12}}}B\quad A\sqrt{\overset{x}{\xleftrightarrow[g]{f}}}B\quad A\overset{x}{\sqrt{\frac{\xmapsto{\xRightarrow[]{f}}}{b}}}B$
+${\scriptscriptstyle P\texttt{ffi}Q\quad \xmapsto[\texttt{ffi}]{\texttt{ffi}}\quad P\texttt{ffi}Q}$
+$\mathrm{\xleftrightharpoons[g]{f}fl}$
+$A{\overset{x}{x_i^2}}B\quad A\xleftarrow[]{f}B\quad A\frac{\overset{x}{\underbrace{x}_{g}}}{b}B\quad A\sqrt{\sqrt{\xRightarrow[g]{f}}}B\quad A\frac{\xrightarrow[]{f}}{b}B$
+$\mathrm{\xtwoheadrightarrow[g] \alpha^2}$
+$$\xleftrightharpoons[i]{{\underbrace{WWWWWWWWWWWWWWWWWWWWW}}}$$
+$A\frac{a}{b}B\quad A\overset12B\quad A\xrightarrow{f}B\quad A\sqrt{x}B\quad A\xmapsto[g]{f}B$
+\def\Q#1#2#3#4{#1\xLeftrightarrow[#3]{#4}#2}$\Q{a}{b}{i_1}{g}$
+$\overset12$ $\xrightleftharpoons[g]{f}$
+$A{\xtwoheadleftarrow[g]{f}}B$
+$$\xlongequal[{\tfrac{W}{q}}]{i}$$
+$A\stackrel12B\quad A\xhookrightarrow[g]{f}B$
+$A\frac{a}{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}B\quad A\xmapsto[g]{f}B$
+$\xrightleftharpoons[zwbyczccywzy]{zxcycbacxbywbywybcc}$
+$A\xmapsto[g]{f}B\quad A\sqrt{x}B\quad A\frac{a}{b}B\quad A\xrightarrow{f}B\quad A\overset12B$
+$A\underset{\xmapsto[g]{f}}{b}B$
+$\mathrm{\xLeftrightarrow fl}$
+$A\xmapsto[g]{f}B$ $A\overset12B$ $A\sqrt{x}B$ $A\xrightarrow{f}B$ $A\frac{a}{b}B$
+$\mathrm{\xLeftrightarrow{\dots}+X}$
+$\xLeftarrow[{\boxed{W}}]{{\boxed{W}}}$
+$\binom12$ $\xtwoheadrightarrow[g]{f}$
+$\mathrm{\xRightarrow[g]{f}fi}$
+$\mathrm{\xleftarrow{f}f}$
+$A\overset{\xmapsto[g]{f}}{a}B\quad A\xhookleftarrow[g]{y}B$
+$\xhookleftarrow[zwxxabyzzacwzw]{xawxzbbwbbazbbbxcbbyc}$
+$\xmapsto[wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww]{wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww}$
+$\xmapsto{{\boxed{WWWWWWWWWWWWWWWWWWW}}}$
+$\mathrm{\xleftrightharpoons{x}{\scriptstyle X}}$
+$$\xleftrightharpoons[{\tfrac{WWWWWWWWWWWWWWWWWWWW}{q}}]{{\tfrac{WWWWWWWWWWWWWWWWWWWW}{q}}}$$
+$A\overset{x}{{\frac{\xmapsto{\xRightarrow[]{f}}}{b}}}B$
+$\mathrm{\xleftrightarrow[g]{f}i}$
+$A\xmapsto[g]{f}B$ $A\xrightarrow{f}B$ $A\sqrt{x}B$ $A\frac{a}{b}B$ $A\overset12B$
+$\mathrm{\xmapsto[g]{\sum}_i}$
+$A\frac{\sqrt{\xleftrightharpoons[g]{f}}}{b}B$
+$\stackrel12$ $\xrightleftharpoons[g]{f}$
+$\xrightarrow[abzcwbyacaxby]{zaz}$
+$\mathrm{\xRightarrow{f}fi}$
+$$\xleftrightharpoons[i]{{\overbrace{W}}}$$
+${\scriptstyle \xLeftrightarrow[{\frac{W}{1}}]{{\frac{W}{1}}}}$
+$\mathrm{\xtwoheadrightarrow \alpha^2}$
+$\mathrm{\xleftarrow x{\scriptstyle X}}$
+$\xmapsto[wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww]{}$
+$\xLeftarrow[i]{{WWWWWWWWWWWWWWWWWWWWWWW}}$
+$\mathrm{\xtwoheadrightarrow fl}$
+${\scriptscriptstyle \boxed{\xmapsto[{\begin{matrix}A\\A\end{matrix}}]{\begin{matrix}A\\A\end{matrix}}}}$
+$\xtwoheadleftarrow[i]{{\underbrace{WWWWWWWWWWWWWWWWWWWW}_{p}}}$
+${\scriptstyle \xLeftarrow[{\sum_{WWWWWWWWWWWWWWWWWWWW}^a}]{i}}$
+${\scriptstyle \xrightarrow[{\sum_{WWWWWWWWWWWWWWWWWWWW}^a}]{{\sum_{WWWWWWWWWWWWWWWWWWWW}^a}}}$
+$Aa^{a^{\frac{\frac{\xLeftarrow{x}}{\xmapsto{y}}}{b}}}B$
+$\mathrm{\xleftrightarrow fi}$
+$\mathrm{\xtwoheadleftarrow[g] ffi}$
+$\xhookrightarrow[wwwwwwwwwwwwwwwwwwwwwwwww]{f}$
+$Aa^{\frac{\overset{x}{\xtwoheadleftarrow[g]{f}}}{b}}B$
+$\mathrm{\xtwoheadleftarrow[g]{f}f}$
+$A\overset12B\quad A\sqrt{x}B\quad A\xrightarrow{f}B\quad A\xmapsto[g]{f}B\quad A\frac{a}{b}B$
+$Px_i^2Q\quad \xmapsto[x_i^2]{x_i^2}\quad Px_i^2Q$
+$A\sqrt{x}B\quad A\xLeftrightarrow[g]{f}B$
+$\mathrm{\xLeftarrow ffi}$
+$\xmapsto[{\begin{matrix}a\\b\end{matrix}}]{x}$
+$\mathrm{\xhookleftarrow \sum_i}$
+${\scriptstyle \xmapsto{{\stackrel{WWWWWWWWWWWWWWWWWWW}{a}}}}$
+$A\xmapsto[g]{f}B$ $A\underline{x}B$
+${\scriptscriptstyle \xmapsto{{\begin{pmatrix}a&b\\c&W\end{pmatrix}}}}$
+${\scriptscriptstyle \xrightarrow[{\mathrm{W}}]{{\mathrm{W}}}}$
+$A\overset12B\quad A\xrightleftharpoons[g]{f}B$
+$A\sqrt{\sqrt{\overset{x}{\xhookleftarrow[g]{f}}}}B$
+${\scriptstyle P\widehat{ab}Q\quad \xmapsto[\widehat{ab}]{\widehat{ab}}\quad P\widehat{ab}Q}$
+$\xhookleftarrow[wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww]{wwwwwwwwwwwwwwwwwwwwwwwwwwwwww}$
+$\mathrm{\xRightarrow[g]{\dots}+X}$
+$A\xleftarrow{f}B$ $A\xmapsto[g]{f}B$
+$A\xleftarrow[g_1]{f}B$
+$\mathrm{\xmapsto[g] x{\scriptstyle X}}$
+$\mathrm{\xmapsto{\cdots},}$
+$A\underline{\xmapsto[g]{f}}B$ $A\xhookleftarrow[g]{y}B$
+$A\frac{a^{{\xhookrightarrow[g]{f}}}}{b}B$
+$$\xLeftrightarrow[{\mathbb{WWWWWWWWWWWWWWWWWWWWW}}]{i}$$
+$\mathrm{\xhookleftarrow ff}$
+$A\overset{x}{\frac{\sqrt{\frac{\xLeftarrow{x}}{\xmapsto{y}}}}{b}}B$
+$\mathrm{\xrightarrow[g]{f}f}$
+${\scriptscriptstyle \xmapsto{{{\scriptscriptstyle W}}}}$
+$Aa^{{\xhookleftarrow[g]{f}}}B$
+$$\xmapsto{{\mathbb{WWWWWWWWWWWWWWWWWWW}}}$$
+$A\underline{\xmapsto[g]{f}}B\quad A\xhookleftarrow[g]{y}B$
+$\mathrm{\xmapsto[g]{\alpha}^2}$
+$A\xrightarrow{f}B$ $A\xmapsto[g]{f}B$ $A\sqrt{x}B$ $A\overset12B$ $A\frac{a}{b}B$
+$A\sqrt{\frac{\xmapsto[g]{f}}{b}}B$
+$$\frac{\xrightleftharpoons[\text{reverse}]{k}}{\xlongequal{\frac12}}$$
+$\xrightarrow[g]{wwwwwwwwwwwwwwwwwwwwwwwww}$
+\def\Q#1#2#3#4{#1\xmapsto[#3]{#4}#2}$\Q{a}{b}{i_1}{g}$
+$\mathrm{\xleftrightharpoons[g] \cdots,}$
+$P\textsc{ffi}Q\quad \xmapsto[\textsc{ffi}]{\textsc{ffi}}\quad P\textsc{ffi}Q$
+$A\xrightarrow{f}B\quad A\frac{a}{b}B\quad A\overset12B\quad A\xmapsto[g]{f}B\quad A\sqrt{x}B$
+$\xhookrightarrow[{\begin{gathered}WWWWWWWWWWWWWWWWWWW\end{gathered}}]{{\begin{gathered}WWWWWWWWWWWWWWWWWWW\end{gathered}}}$
+$$\xleftrightharpoons[i]{{\underbrace{W}}}$$
+${\scriptscriptstyle P\paragraph{ffi}Q\quad \xmapsto[\paragraph{ffi}]{\paragraph{ffi}}\quad P\paragraph{ffi}Q}$
+$A{\frac{a^{x_i^2}}{b}}B\quad Aa^{a^{\frac{\xrightleftharpoons[g]{f}}{b}}}B\quad A\frac{\frac{\xrightarrow[]{f}}{b}}{b}B\quad A\frac{a^{{\underline{x}}}}{b}B\quad Aa^{a^{\sqrt{\sqrt{x}}}}B$
+$A\left(x\right)B\quad A\xrightarrow[]{f}B\quad A\frac{{\sqrt{\xhookleftarrow[g]{f}}}}{b}B\quad A\overset{x}{{a^{\xmapsto{\xRightarrow[]{f}}}}}B\quad A\overset{x}{\sqrt{\overset{x}{\underset12}}}B$
+$\mathrm{\xRightarrow{\alpha}^2}$
+$A\underset12B\quad A\xmapsto[g]{f}B$
+${\scriptstyle \xRightarrow[{\begin{aligned}W\end{aligned}}]{{\begin{aligned}W\end{aligned}}}}$
+$$Pa=bQ\quad \xmapsto[a=b]{a=b}\quad Pa=bQ$$
+$A\xmapsto[g]{f}B\quad A\underline{x}B$
+$\mathrm{\xtwoheadleftarrow[g]{\alpha}^2}$
+$\mathrm{\xleftrightharpoons \sum_i}$
+$\sqrt{x}$ $\xrightleftharpoons[g]{f}$
+${\scriptscriptstyle \xlongequal[i]{{\begin{pmatrix}a&b\\c&WWWWWWWWWWWWWWW\end{pmatrix}}}}$
+$\overset12$ $\xLeftarrow[g]{f}$
+$\mathrm{\xlongequal[g] fl}$
+$A\frac{a}{b}B$ $A\xmapsto[g]{f}B$ $A\overset12B$ $A\sqrt{x}B$ $A\xrightarrow{f}B$
+$A\sqrt{x}B$ $A\frac{a}{b}B$ $A\overset12B$ $A\xmapsto[g]{f}B$ $A\xrightarrow{f}B$
+$\mathrm{\xRightarrow fi}$
+$A\sqrt{a^{\overset{x}{\xLeftrightarrow[g]{f}}}}B$
+$A\frac{\sqrt{a^{\xLeftarrow[g]{f}}}}{b}B$
+$$\xlongequal[{\overbrace{WWWWWWWWWWWWWWWWWWWWW}}]{{\overbrace{WWWWWWWWWWWWWWWWWWWWW}}}$$
+$Aa^{a^{a^{\binom12}}}B\quad A\sqrt{\frac{\sqrt{x}}{b}}B\quad A{\overset{x}{\left(x\right)}}B\quad A\sqrt{\frac{{\stackrel12}}{b}}B\quad Aa^{\sqrt{{\xmapsto[g]{f}}}}B$
+$\mathrm{\xleftarrow{f}fl}$
+$\xmapsto{{\text{W}}}$
+${\scriptscriptstyle \xmapsto{{\binom{1}{WWWWWWWWWWWWWWWWWWW}}}}$
+$\mathrm{\xleftarrow{\cdots},}$
+$\mathrm{\xrightleftharpoons[g]{\alpha}^2}$
+$$P\title{ffi}Q\quad \xmapsto[\title{ffi}]{\title{ffi}}\quad P\title{ffi}Q$$
+$A\xrightarrow{f}B\quad A\sqrt{x}B\quad A\xmapsto[g]{f}B\quad A\frac{a}{b}B\quad A\overset12B$
+${\scriptstyle \xmapsto{{\sum_{WWWWWWWWWWWWWWWWWWWW}^a}}}$
+\newcommand{\xhookrightarrow}[1]{#1}$\xhookrightarrow{a}$
+$A\xrightarrow[g_1]{f}B$
+$A\frac{a}{b}B\quad A\sqrt{x}B\quad A\xmapsto[g]{f}B\quad A\overset12B\quad A\xrightarrow{f}B$
+$A{\sqrt{\xlongequal[g]{f}}}B$
+$$\xleftrightharpoons[{\tfrac{W}{q}}]{{\tfrac{W}{q}}}$$
+$$P\textsf{ffi}Q\quad \xmapsto[\textsf{ffi}]{\textsf{ffi}}\quad P\textsf{ffi}Q$$
+$A{x_i^2}B$ $A\sqrt{\sqrt{\xmapsto[g]{f}}}B$ $Aa^{\xrightarrow[]{f}}B$ $A\sqrt{\overset{x}{\sqrt{\overset12}}}B$
+${\scriptstyle \xmapsto{{\sum_{WWWWWWWWWWWWW}^a}}}$
+$\xlongequal[{W}]{{W}}$
+${\scriptscriptstyle \xhookleftarrow[{\begin{pmatrix}a&b\\c&WWWWWWWWWWWWWWW\end{pmatrix}}]{{\begin{pmatrix}a&b\\c&WWWWWWWWWWWWWWW\end{pmatrix}}}}$
+$\xmapsto{{\boxed{WWWWWWWWWWWWWWWWWWWW}}}$
+$\mathrm{\xhookleftarrow[g]{f}i}$
+$Aa^{a^{\frac{\xleftarrow[]{f}}{b}}}B$
+$\mathrm{\xtwoheadrightarrow[g]{\dots}+X}$
+$\mathrm{\xhookleftarrow[g] ff}$
+$\mathrm{\xmapsto ffi}$
+$A\overset12B\quad A\xhookleftarrow[g]{f}B$
+$A\xmapsto[g]{f}B\quad A\left(x\right)B$
+$A\xrightarrow{f}B\quad A\sqrt{x}B\quad A\xmapsto[g]{f}B\quad A\overset12B\quad A\frac{a}{b}B$
+$\mathrm{\xLeftarrow[g]{x}{\scriptstyle X}}$
+$\binom12$ $\xrightarrow[g]{f}$
+$A\xLeftrightarrow[g]{\xmapsto[g]{f}}B$ $A\xhookleftarrow[g]{y}B$
+$\xrightleftharpoons[{\widehat{W}}]{{\widehat{W}}}$
+$\mathrm{\xtwoheadleftarrow{\cdots},}$
+$\mathrm{\xtwoheadleftarrow[g] \sum_i}$
+$A\overset{x}{\xrightleftharpoons[g]{f}}B$ $A\xmapsto{\xRightarrow[]{f}}B$ $A\overset{x}{\frac{\begin{matrix}a&b\\c&d\end{matrix}}{b}}B$
+$\mathrm{\xmapsto{\alpha}^2}$
+${\scriptscriptstyle \xtwoheadleftarrow[i]{{\lim_{W}}}}$
+$\xtwoheadrightarrow[wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww]{wwwwwwwwwwwwwwwwwwwwwwwwwwwwww}$
+$A\underset12B\quad A\xRightarrow[g]{f}B$
+$A\sum_{\xmapsto[g]{f}}^nB$
+$\xtwoheadleftarrow[{\underbrace{W}_{p}}]{i}$
+$\mathrm{\xtwoheadleftarrow[g]{\dots}+X}$
+${\scriptscriptstyle \xleftrightharpoons[{\begin{pmatrix}a&b\\c&W\end{pmatrix}}]{i}}$
+${\scriptscriptstyle \xmapsto{{a_b^{WWWWWWWWWWWWW}}}}$
+${\scriptstyle \underline{\xmapsto[{\begin{matrix}A\\A\end{matrix}}]{\begin{matrix}A\\A\end{matrix}}}}$
+$\xleftarrow[g]{f}$
+$A\sqrt{x}B$ $A\xrightarrow{f}B$ $A\frac{a}{b}B$ $A\xmapsto[g]{f}B$ $A\overset12B$
+$A\frac{\xrightarrow[]{f}}{b}B$
+$$\xLeftrightarrow[{\overline{WWWWWWWWWWWWWWWWWWWWW}}]{i}$$
+$\xlongequal[{\xRightarrow[b]{WWWWWWWWWWWWWWWWWWWW}}]{i}$
+$A\sqrt{x}B$ $A\overset12B$ $A\xmapsto[g]{f}B$ $A\xrightarrow{f}B$ $A\frac{a}{b}B$
+$A\xhookleftarrow[g]{y}B$ $A\begin{pmatrix}\xmapsto[g]{f}\end{pmatrix}B$
+${\scriptscriptstyle P\dots Q\quad \xmapsto[\dots ]{\dots }\quad P\dots Q}$
+${\scriptstyle P\sqrt{x}Q\quad \xmapsto[\sqrt{x}]{\sqrt{x}}\quad P\sqrt{x}Q}$
+$\xLeftrightarrow[xawwacxzybyzc]{bbaxxxwwwa}$
+$A\frac{\xleftrightarrow[g]{f}}{b}B$ $Aa^{\sqrt{\frac{\underline{x}}{b}}}B$
+$\mathrm{\xLeftarrow[g]{f}i}$
+$\mathrm{\xrightleftharpoons[g] \cdots,}$
+$A\xtwoheadleftarrow[g_1]{f\circ h}B$
+$Aa^{\xLeftrightarrow[g]{f}}B\quad A\frac{{\underline{x}}}{b}B\quad A\xrightarrow[]{f}B$
+$\mathrm{\xLeftarrow[g] \sum_i}$
+$$P\textit{ffi}Q\quad \xmapsto[\textit{ffi}]{\textit{ffi}}\quad P\textit{ffi}Q$$
+$\mathrm{\xtwoheadrightarrow[g]{f}i}$
+$A\xleftarrow[]{f}B$ $A\xleftrightharpoons[g]{f}B$ $Aa^{a^{\sqrt{\underline{x}}}}B$
+$Ax_i^2B$ $A\overset{x}{\sqrt{\xlongequal[g]{f}}}B$ $A\underset12B$
+$\mathrm{\xrightarrow \cdots,}$
+$\mathrm{\xleftarrow[g] ffi}$
+$\mathrm{\xlongequal{\dots}+X}$
+$A\xmapsto[g]{f}B$ $A\xrightarrow{f}B$ $A\overset12B$ $A\frac{a}{b}B$ $A\sqrt{x}B$
+$\xRightarrow[{\begin{gathered}W\end{gathered}}]{i}$
+\newcommand{\xmapsto}[1]{#1}$\xmapsto{a}$
+$A{\frac{{\begin{matrix}a&b\\c&d\end{matrix}}}{b}}B\quad A\sqrt{\overset{x}{\xrightleftharpoons[g]{f}}}B$
+${\scriptstyle \xmapsto{{\overbrace{W}^{q}}}}$
+$\mathrm{\xrightleftharpoons{f}i}$
+$A\xhookleftarrow[g_1]{f\circ h}B$
+$A\frac{a}{b}B$ $A\xmapsto[g]{f}B$ $A\xrightarrow{f}B$ $A\sqrt{x}B$ $A\overset12B$
+$$\sqrt{\xmapsto[{\begin{matrix}A\\A\end{matrix}}]{\begin{matrix}A\\A\end{matrix}}}$$
+$A\xmapsto[g]{f}B$ $A\sqrt{x}B$ $A\frac{a}{b}B$ $A\overset12B$ $A\xrightarrow{f}B$
+${\scriptscriptstyle P\sqrt{x}Q\quad \xmapsto[\sqrt{x}]{\sqrt{x}}\quad P\sqrt{x}Q}$
+$\underset12$ $\xtwoheadleftarrow[g]{f}$
+${\scriptstyle \xleftrightarrow[{\widetilde{W}}]{i}}$
+$A\xmapsto[g]{f}B$ $A\frac{a}{b}B$
+$A\xhookleftarrow[g]{y}B$ $Ax_{\xmapsto[g]{f}}B$
+$\mathrm{\xrightarrow[g] \dots+X}$
+$A\sqrt{x}B$ $A\frac{a}{b}B$ $A\xrightarrow{f}B$ $A\overset12B$ $A\xmapsto[g]{f}B$
+$\xlongequal[wywawwzwawcaycxzcz]{c}$
+$A\sum_{\xmapsto[g]{f}}^nB\quad A\xhookleftarrow[g]{y}B$
+${\scriptscriptstyle \xmapsto{{\lim_{WWWWWWWWWWWWWWWWWWW}}}}$
+$A\underset12B\quad A\xLeftrightarrow[g]{f}B$
+$A\widehat{ab}B$ $A\xmapsto[g]{f}B$
+$$\xmapsto{{\underbrace{WWWWWWWWWWWWWWWWWWWW}}}$$
+$\mathrm{\xtwoheadleftarrow{f}fl}$
+${\scriptstyle P\boxed{p}Q\quad \xmapsto[\boxed{p}]{\boxed{p}}\quad P\boxed{p}Q}$
+$P\boxed{p}Q\quad \xmapsto[\boxed{p}]{\boxed{p}}\quad P\boxed{p}Q$
+$A\binom12B$ $A\xmapsto[g]{f}B$
+$\xRightarrow[azcccxbzwcwy]{ccwzz}$
+$\xleftrightharpoons[xwzbxzxxzxbbwwyaxazxccy]{xxwz}$
+$A\xlongequal[g_1]{f\circ h}B$
+$\mathrm{\xmapsto \alpha^2}$
+$\xhookrightarrow[g]{\text{wwwwwwwwwwwwwwwwwwwwwwwwww}}$
+\def\xmapsto#1{#1}$\xmapsto{a}$
+$$P\texttt{ffi}Q\quad \xmapsto[\texttt{ffi}]{\texttt{ffi}}\quad P\texttt{ffi}Q$$
+$\mathrm{\xtwoheadrightarrow \dots+X}$
+$A\sqrt{\xleftarrow[]{f}}B$
+$\mathrm{\xlongequal fl}$
+$\mathrm{\xleftrightarrow[g] ffi}$
+$A\stackrel12B\quad A\xRightarrow[g]{f}B$
+$\mathrm{\xhookrightarrow[g]{f}fi}$
+$\xleftrightarrow[yxxwcwy]{czwwwcxy}$
+${\scriptstyle \xtwoheadleftarrow[{\sum_{W}^a}]{{\sum_{W}^a}}}$
+$\xleftrightarrow[wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww]{wwwwwwwwwwwwwwwwwwwwwwwwwwwwww}$
+$$\xleftarrow[i]{{\xleftarrow{W}}}$$
+$A\overset{x}{{a^{\xmapsto{\xRightarrow[]{f}}}}}B$
+$\xmapsto{{{\displaystyle WWWWWWWWWWWWWWWWWWW}}}$
+$A\frac{a}{b}B\quad A\xmapsto[g]{f}B\quad A\sqrt{x}B\quad A\xrightarrow{f}B\quad A\overset12B$
+$\mathrm{\xRightarrow[g] ffi}$
+$\xtwoheadrightarrow{f}$
+$A\overset12B$ $A\sqrt{x}B$ $A\xrightarrow{f}B$ $A\frac{a}{b}B$ $A\xmapsto[g]{f}B$
+$$\xhookleftarrow[{\tfrac{WWWWWWWWWWWWWWWWWWWW}{q}}]{i}$$
+${\scriptscriptstyle \xmapsto{{\sqrt{WWWWWWWWWWWWWWWWWWWW}}}}$
+$\mathrm{\xmapsto{f}f}$
+$\mathrm{\xLeftarrow[g] ffi}$
+${\scriptscriptstyle \xLeftrightarrow[{{\scriptscriptstyle WWWWWWWWWWWWWWWWWWWWW}}]{i}}$
+$\mathrm{\xLeftrightarrow \cdots,}$
+$\xmapsto{{\overset{a}{WWWWWWWWWWWWW}}}$
+$\xrightleftharpoons[g]{f}$
+$A\xrightarrow{f}B$ $A\xmapsto[g]{f}B$ $A\sqrt{x}B$ $A\frac{a}{b}B$ $A\overset12B$
+$\mathrm{\xLeftrightarrow[g] \sum_i}$
+${\scriptstyle \xmapsto{{\mathbf{W}}}}$
+${\scriptstyle Pf''_iQ\quad \xmapsto[f''_i]{f''_i}\quad Pf''_iQ}$
+$P\subsection{ffi}Q\quad \xmapsto[\subsection{ffi}]{\subsection{ffi}}\quad P\subsection{ffi}Q$
+$\xleftrightharpoons[wcwbb]{wb}$
+${\scriptstyle \xleftrightarrow[{\overbrace{W}^{q}}]{{\overbrace{W}^{q}}}}$
+$A\sqrt{\frac{\xmapsto[g]{f}}{b}}B$ $A\sqrt{{\frac{\frac{a}{b}}{b}}}B$ $A{\sqrt{x}}B$
+$\xrightarrow[c]{xwzyazbaybx}$
+$$\xRightarrow[{\underset{W}{b}}]{i}$$
+$A\xmapsto{f}B$ $Aa^{\sqrt{\underline{x}}}B$
+$A{\widehat{ab}}B$ $A\overset{x}{{\xmapsto[g]{f}}}B$
+$\xmapsto{{WWWWWWWWWWWWWWWWWWW}}$
+$\mathrm{\xRightarrow{f}i}$
+$\mathrm{\xtwoheadleftarrow[g]{f}fi}$
+$$P\mbox{ffi}Q\quad \xmapsto[\mbox{ffi}]{\mbox{ffi}}\quad P\mbox{ffi}Q$$
+$$\xmapsto{{\underset{W}{b}}}$$
+$\xleftarrow[{\begin{gathered}x\end{gathered}}]{{\begin{cases}a&k\end{cases}}}$
+$P\mathrm{fl}Q\quad \xmapsto[\mathrm{fl}]{\mathrm{fl}}\quad P\mathrm{fl}Q$
+${\scriptscriptstyle P\section{ffi}Q\quad \xmapsto[\section{ffi}]{\section{ffi}}\quad P\section{ffi}Q}$
+$\mathrm{\xleftarrow[g] fi}$
+$$\xmapsto{{\overbrace{WWWWWWWWWWWWWWWWWWWW}}}$$
+$A\frac{a}{b}B$ $A\xrightarrow{f}B$ $A\sqrt{x}B$ $A\overset12B$ $A\xmapsto[g]{f}B$
+$A\xhookrightarrow[g_1]{f\circ h}B$
+$\mathrm{\xhookleftarrow{f}l}$
+$A\frac{a}{b}B\quad A\xrightarrow{f}B\quad A\overset12B\quad A\xmapsto[g]{f}B\quad A\sqrt{x}B$
+$\mathrm{\xLeftrightarrow[g]{\sum}_i}$
+\def\Q#1#2#3#4{#1\xleftarrow[#3]{#4}#2}$\Q{a}{b}{i_1}{g}$
+$Aa^{{\xhookleftarrow[g]{f}}}B\quad A\frac{a^{\overset{x}{\sqrt{x}}}}{b}B\quad A\boxed{x}B\quad A\frac{\frac{x_i^2}{b}}{b}B\quad A\xmapsto{\xRightarrow[]{f}}B$
+$$P\sqrt{x}Q\quad \xmapsto[\sqrt{x}]{\sqrt{x}}\quad P\sqrt{x}Q$$
+${\scriptstyle \xleftrightarrow[{\begin{cases}a&k\end{cases}}]{{\begin{gathered}x\end{gathered}}}}$
+$A\sqrt{x}B\quad A\overset12B\quad A\frac{a}{b}B\quad A\xrightarrow{f}B\quad A\xmapsto[g]{f}B$
+$\mathrm{\xrightarrow ffl}$
+${\scriptscriptstyle \xleftrightharpoons[{{\scriptscriptstyle W}}]{i}}$
+${\scriptscriptstyle \xleftarrow[{\lim_{WWWWWWWWWWWWWWWWWWWWW}}]{{\lim_{WWWWWWWWWWWWWWWWWWWWW}}}}$
+$\xtwoheadleftarrow[{{\begin{matrix}p\end{matrix}}}]{{\substack{x\\y}}}$
+$A\xhookleftarrow[g]{y}B\quad A\left(\xmapsto[g]{f}\right)B$
+$\xmapsto{{\dfrac{WWWWWWWWWWWWW}{q}}}$
+$Aa^{a^{{\xmapsto{\xRightarrow[]{f}}}}}B$
+$\xLeftrightarrow[g]{f}$
+$\mathrm{\xrightleftharpoons{\alpha}^2}$
+$\stackrel12$ $\xmapsto[g]{f}$
+$\mathrm{\xrightarrow[g] ff}$
+$\mathrm{\xmapsto x{\scriptstyle X}}$
+$A\stackrel12B\quad A\xleftrightharpoons[g]{f}B$
+$$\xmapsto[{\begin{matrix}A\end{matrix}}]{\begin{matrix}A\end{matrix}}$$
+$$\xmapsto{{\begin{matrix}W\end{matrix}}}$$
+$A\xmapsto[g]{f}B$ $A\frac{a}{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}B$
+$A\overset12B$ $A\xrightarrow{f}B$ $A\frac{a}{b}B$ $A\sqrt{x}B$ $A\xmapsto[g]{f}B$
+${\scriptstyle \xlongequal[{\underline{WWWWWWWWWWWWWWWWWWWWW}}]{{\underline{WWWWWWWWWWWWWWWWWWWWW}}}}$
+$A\xhookleftarrow[g]{y}B$ $A\overbrace{\xmapsto[g]{f}}^{q}B$
+$\quad A\xLeftrightarrow[{\boxed{p}}]{\sqrt{x}}B$
+$$P\frac{a}{b}Q\quad \xmapsto[\frac{a}{b}]{\frac{a}{b}}\quad P\frac{a}{b}Q$$
+$A\xrightarrow{f}B$ $A\frac{a}{b}B$ $A\xmapsto[g]{f}B$ $A\overset12B$ $A\sqrt{x}B$
+$\mathrm{\xlongequal fi}$
+$$\xmapsto{{\underset{WWWWWWWWWWWWWWWWWWW}{b}}}$$
+$\mathrm{\xleftrightarrow fl}$
+$\mathrm{\xhookrightarrow{f}i}$
+$A\frac{\frac{\xLeftarrow[g]{f}}{b}}{b}B$
+${\scriptstyle \xmapsto{{\begin{vmatrix}WWWWWWWWWWWWWWWWWWW\end{vmatrix}}}}$
+$Aa^{{\xleftarrow[g]{f}}}B$
+$$\xmapsto{{\begin{smallmatrix}WWWWWWWWWWWWW\end{smallmatrix}}}$$
+\newcommand{\xhookleftarrow}[1]{#1}$\xhookleftarrow{a}$
+$A\xmapsto[g]{f}B\quad A\frac{a}{b}B\quad A\sqrt{x}B\quad A\overset12B\quad A\xrightarrow{f}B$
+${\scriptscriptstyle P{\begin{matrix}p&q\\a&b\end{matrix}}Q\quad \xmapsto[{\begin{matrix}p&q\\a&b\end{matrix}}]{{\begin{matrix}p&q\\a&b\end{matrix}}}\quad P{\begin{matrix}p&q\\a&b\end{matrix}}Q}$
+$A\frac{a^{x_i^2}}{b}B\quad A\overline{x}B\quad A\frac{\overset{x}{\frac{\xLeftarrow[g]{f}}{b}}}{b}B\quad Aa^{\underset12}B\quad A\sqrt{\sqrt{\sqrt{x}}}B$
+$\mathrm{\xtwoheadrightarrow ffl}$
+${\scriptscriptstyle \xmapsto{{\hat{WWWWWWWWWWWWWWWWWWWW}}}}$
+$\mathrm{\xleftrightarrow[g] \dots+X}$
+$\mathrm{\xtwoheadleftarrow[g] fl}$
+$$\xlongequal[{\substack{x\\y}}]{{{\begin{matrix}p\end{matrix}}}}$$
+${\scriptscriptstyle \sqrt{\xmapsto[{\begin{matrix}A\\A\end{matrix}}]{\begin{matrix}A\\A\end{matrix}}}}$
+$\mathrm{\xrightarrow{\cdots},}$
+$\mathrm{\xtwoheadrightarrow[g]{\cdots},}$
+$A\overset{x}{a^{\xRightarrow[g]{f}}}B$
+$\boxed{\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\\A\\A\end{matrix}}}$
+${\scriptscriptstyle \xmapsto[{\begin{matrix}A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\end{matrix}}}$
+$\xtwoheadleftarrow[\Biggl]]{X}$
+$\xtwoheadleftarrow[\biggr]]{X}$
+$\xLeftarrow[{a]}{b}$
+${\scriptstyle \overline{\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\\A\\A\end{matrix}}}}$
+$\xmapsto[g]{\begin{matrix}a}b\end{matrix}$
+$$\xtwoheadrightarrow[{\begin{matrix}WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW\end{matrix}}]{{\begin{matrix}WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW\end{matrix}}}$$
+${\scriptstyle \xmapsto[{\begin{matrix}A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\end{matrix}}}$
+$\xleftrightarrow[\bigl]]{X}$
+$\xleftarrow[\biggm]]{X}$
+$\xhookrightarrow[{\begin{array}{l}a\end{matrix}}]{x}$
+$A\xmapsto[g_1]{f\circ h}B
+${\scriptstyle \xmapsto{{{\scriptstyle WWWWWWWWWWWWWWWWWWWWWW}}}}$
+$\xrightleftharpoons[\Biggl]]{X}$
+$\xmapsto[\Biggr]]{X}$
+${\scriptstyle \boxed{\xmapsto[{\begin{matrix}A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\end{matrix}}}}$
+$$\xleftrightharpoons[{\underset{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}{b}}]{i}$$
+$\xRightarrow[\Biggr]]{X}$
+$\xleftrightharpoons{\boxed{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}$
+$\xleftarrow[g]{\begin{matrix}a}b\end{matrix}$
+${\scriptscriptstyle \xtwoheadleftarrow[{\begin{cases}WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW&q\end{cases}}]{i}}$
+$\xLeftarrow[yzwzbb{azcwaczybzacawxyz}$
+$A\xLeftrightarrow[g_1]{f\circ h}B
+\def\z{\xLeftarrow{a}}  \,fl
+$\begin{matrix}\xRightarrow{a&b}\end{matrix}$
+$$\frac{\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\\A\\A\\A\end{matrix}}}{q}$$
+$\xhookleftarrow[b]$
+${\scriptstyle \xmapsto[{\begin{matrix}A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\end{matrix}}}$
+$$\xmapsto{{\tfrac{WWWWWWWWWWWWWWWWWWWWWWWWW}{q}}}$$
+$\xtwoheadrightarrow[\sqrt[3]{x}]{y}$
+$\xrightarrow[cxycwczwwyy{bbxbbxzcazcxa}$
+$\xLeftrightarrow[a]{\!}$
+$\xrightleftharpoons{\overbrace{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}$
+$\underline{\xmapsto[{\begin{matrix}A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\end{matrix}}}$
+$\xmapsto{{\dfrac{WWWWWWWWWWWWWWWWWWWWW}{q}}}$
+$\xrightarrow[g]{\big  (}$
+$\xhookleftarrow[a\\b]{x}$
+$\xmapsto[{\xmapsto{\xmapsto[g]{X}}}]{a}$
+$\xleftrightarrow[awbxwwcwc{aazywybxybwccbccwxyazax}$
+$\xRightarrow[\overline{wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww}]{f}$
+${\scriptstyle \overline{\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\\A\\A\\A\end{matrix}}}}$
+${\scriptstyle \xmapsto{{\underline{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}}}$
+\def\z{\xtwoheadleftarrow{a}}  office \qquad
+$\xleftrightarrow[x]{\begin{matrix}a\\b\\c\end{matrix}}$
+$\xLeftrightarrow[\bigg]]{X}$
+${\scriptscriptstyle \xRightarrow[{\begin{cases}WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW&q\end{cases}}]{{\begin{cases}WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW&q\end{cases}}}}$
+$\xRightarrow[a{b]}c$
+$\frac{\xmapsto[{\begin{matrix}A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\end{matrix}}}{q}$
+$\xrightarrow[x]{\begin{array}{l}a\end{array}}$
+$\xrightarrow[ay{cxcacwzxbawyzz}$
+${{{\xmapsto[wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww]{}}}}$
+$\xleftrightharpoons[x]{\begin{matrix}a\\b\\c\end{matrix}}$
+$$\xrightleftharpoons[i]{{\begin{matrix}WWWWWWWWWWWWWWWWWWWW\end{matrix}}}$$
+$\xleftrightarrow[a]{\!}$
+$\xlongequal[}$
+$\xlongequal[\biggr]]{X}$
+$\xLeftrightarrow[{a}b}$
+${\scriptstyle \sqrt{\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\\A\\A\\A\\A\end{matrix}}}}$
+$\xmapsto[{a]}{b}$
+$$\xmapsto{{\begin{smallmatrix}WWWWWWWWWWWWWWWWWWWW\end{smallmatrix}}}$$
+$\xhookleftarrow[{a]b]{x}$
+${\scriptscriptstyle \xmapsto{{\lim_{WWWWWWWWWWWWWWWWWWWWWW}}}}$
+${\scriptscriptstyle \xhookleftarrow[i]{{\begin{cases}WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW&q\end{cases}}}}$
+${\scriptscriptstyle \xleftrightarrow[i]{{\hat{WWWWWWWWWWWWWWWWWWWWWW}}}}$
+$\xmapsto{{WWWWWWWWWWWWWWWWWWWWWWWWW}}$
+$\frac{\xmapsto[wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww]{}}{a}$
+$\xmapsto[\boxed{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}]{f}$
+$\xRightarrow[\underbrace{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}]{f}$
+${{{\xmapsto[]{wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww}}}}$
+${\scriptscriptstyle \xhookrightarrow[i]{{\begin{pmatrix}a&b\\c&WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW\end{pmatrix}}}}$
+$\sqrt{\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\\A\\A\end{matrix}}}$
+$\xLeftarrow[{\begin{array}{c}a\end{array}}]{x}$
+$\xlongequal[\unknown]{a}$
+$\xtwoheadrightarrow[\biggr]]{X}$
+${\scriptscriptstyle \xmapsto{{\binom{1}{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}}}$
+${\scriptstyle \boxed{\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\\A\end{matrix}}}}$
+$\xtwoheadleftarrow[{\begin{array}{c}a\end{array}}]{x}$
+$\xleftrightarrow[a]}$
+$\xLeftrightarrow[\middle]]{X}$
+${\scriptstyle \xrightleftharpoons[i]{{\frac{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}{1}}}}$
+$\xmapsto[wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww]{}$
+$$\xhookleftarrow[{{\textstyle WWWWWWWWWWWWWWWWWWWWWW}}]{{{\textstyle WWWWWWWWWWWWWWWWWWWWWW}}}$$
+${\scriptscriptstyle \xtwoheadleftarrow[{a_b^{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}]{i}}$
+$\overline{\xmapsto{\tilde{\tilde{\tilde{\tilde{\tilde{\Bigg(}}}}}}}$
+$\xLeftarrow[g]{\big  (}$
+${\scriptstyle \xRightarrow[{\widetilde{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}]{i}}$
+$\xleftrightharpoons[{a}b}$
+$\xleftarrow[{\overset{a}{WWWWWWWWWWWWWWWWWWWWW}}]{{\overset{a}{WWWWWWWWWWWWWWWWWWWWW}}}$
+$\xhookleftarrow[cwbyyzwxwxxzacb{yzyyxcycaxyacxbzwyb}$
+$\xLeftrightarrow[\overbrace{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}]{f}$
+$\xleftrightarrow[{\begin{array}{l}a\end{array}}]{x}$
+${\scriptscriptstyle \xhookrightarrow[{\binom{1}{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}]{i}}$
+${\scriptstyle \xlongequal[i]{{\underline{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}}}$
+$\xleftrightharpoons[x]{\begin{array}{c}a\end{array}}$
+\def\z{\xLeftrightarrow{a}}  AV To
+$\xtwoheadleftarrow[\sqrt{wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww}]{f}$
+\def\z{\xleftrightarrow{a}}  AV To
+$\xtwoheadleftarrow[a{b]}c$
+$\xhookleftarrow[\xmapsto[b]{c}]{a}$
+${\scriptstyle \boxed{\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\\A\\A\\A\end{matrix}}}}$
+$$\xmapsto{{\begin{matrix}WWWWWWWWWWWWWWWWWWWWWW\end{matrix}}}$$
+$$\xmapsto[{\mathbb{WWWWWWWWWWWWWWWWWWWWWW}}]{i}$$
+$\xhookrightarrow[\Biggm]]{X}$
+$\xrightleftharpoons[i]{{\overset{a}{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}}$
+\def\z{\xRightarrow{a}}  
+\def\z{\xleftrightharpoons{a}}  \ldots\,foo
+$$\xRightarrow[{\xleftarrow{WWWWWWWWWWWWWWWWWWWWWW}}]{i}$$
+\def\z{\xLeftarrow{a}}  AV To
+$\xmapsto{ﬂ}$
+$\sqrt{\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\\A\\A\\A\\A\end{matrix}}}$
+$\xLeftrightarrow{}$
+$\xleftrightharpoons[\begin{matrix}WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW\end{matrix}]{f}$
+${\scriptscriptstyle \xlongequal[{\begin{pmatrix}a&b\\c&WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW\end{pmatrix}}]{{\begin{pmatrix}a&b\\c&WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW\end{pmatrix}}}}$
+$\xhookrightarrow[x]{\begin{array}{l}a\end{array}}$
+${\scriptstyle \xmapsto{{\underline{WWWWWWWWWWWWWWWWWWWWWW}}}}$
+$\frac{q}{\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\end{matrix}}}$
+\def\z{\xleftrightharpoons{a}}  AV To
+$\xtwoheadrightarrow[{\boxed{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}]{{\boxed{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}}$
+$\xmapsto[\Biggm]]{X}$
+$\xleftarrow[{a}b}$
+$\xtwoheadrightarrow[\Bigr]]{X}$
+$\xlongequal[w{x}$
+$\xhookrightarrow[a]{\!}$
+$\xlongequal[\Biggm]]{X}$
+$\xlongequal[{\begin{matrix}a\\b\\c\end{matrix}}]{x}$
+$\xtwoheadrightarrow[i]{{\underbrace{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}_{p}}}$
+${\scriptscriptstyle \frac{q}{\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\\A\\A\\A\\A\end{matrix}}}}$
+$$\xhookrightarrow[{\begin{smallmatrix}WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW\end{smallmatrix}}]{{\begin{smallmatrix}WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW\end{smallmatrix}}}$$
+$\xtwoheadrightarrow[a]{b$
+$\xLeftrightarrow[{\begin{array}{l}a\end{array}}]{x}$
+$\xtwoheadleftarrow[\!]{a}$
+$\xtwoheadrightarrow[{\dfrac{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}{q}}]{{\dfrac{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}{q}}}$
+$\xrightarrow[\begin{matrix}WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW\end{matrix}]{f}$
+$\xmapsto{\left(g}\right)$
+${\scriptstyle \xleftrightarrow[{\sum_{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}^a}]{i}}$
+$\xrightleftharpoons[x]{\begin{matrix}a\\b\\c\end{matrix}}$
+${\scriptscriptstyle \xmapsto[i]{{\hat{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}}}$
+$\xhookleftarrow[a}b$
+$\boxed{\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\\A\\A\\A\\A\end{matrix}}}$
+$\xleftarrow[\Bigm]]{X}$
+$$\boxed{\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\\A\end{matrix}}}$$
+$\xleftrightarrow[\middle]]{X}$
+${\scriptstyle \xtwoheadleftarrow[{\begin{aligned}WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW\end{aligned}}]{{\begin{aligned}WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW\end{aligned}}}}$
+${\scriptscriptstyle \xLeftrightarrow[i]{{\binom{1}{WWWWWWWWWWWWWWWWWWWWW}}}}$
+$\xlongequal[\begin{matrix}WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW\end{matrix}]{f}$
+$\xhookleftarrow[\bigr]]{X}$
+$\xrightleftharpoons[]{}$
+$\xrightleftharpoons[a{]}x$
+$\xmapsto{{\sqrt[3]{WWWWWWWWWWWWWWWWWWWWWWWWW}}}$
+\def\z{\xLeftarrow{\dots office~To}}  file
+$\xlongequal[\sqrt[3]{x}]{y}$
+${\scriptscriptstyle \xRightarrow[{\begin{cases}WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW&q\end{cases}}]{{\begin{cases}WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW&q\end{cases}}}}$
+$\xleftrightharpoons[\overbrace{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}]{f}$
+$\xleftarrow[a]}$
+$$\xhookleftarrow[i]{{{\textstyle WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}}$$
+$\xlongequal[{a]}{b}$
+$\xtwoheadleftarrow[\Big]]{X}$
+$$\xrightarrow[{\underset{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}{b}}]{{\underset{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}{b}}}$$
+${\scriptscriptstyle \xleftarrow[{{\scriptscriptstyle WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}]{i}}$
+$\xtwoheadrightarrow[]{}$
+$\xrightleftharpoons{\sqrt{wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww}}$
+$\xhookrightarrow[a\\b]{x}$
+$\xleftrightharpoons[\xmapsto[b]{c}]{a}$
+${\scriptscriptstyle \xrightarrow[{\operatorname{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}]{i}}$
+\def\z{\xmapsto{a}}  \,fl
+$\sqrt{\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\\A\end{matrix}}}$
+$\xRightarrow[\bigg]]{X}$
+$\xhookleftarrow[\biggl]]{X}$
+$\xLeftarrow[\boxed{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}]{f}$
+$\xhookleftarrow[\boxed{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}]{f}$
+$$\xLeftrightarrow[i]{{\mathbb{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}}$$
+$$\xmapsto{{\tfrac{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}{q}}}$$
+$\xLeftrightarrow[a]}$
+${\scriptscriptstyle \xrightleftharpoons[{\sqrt{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}]{{\sqrt{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}}}$
+$\xhookrightarrow[ayxwyzzbcbc{cxwwacxcbwawwbzcz}$
+\def\z{\xhookrightarrow{a}}  \ldots\,foo
+$\xhookleftarrow[a]{b$
+${\scriptstyle \xtwoheadrightarrow[i]{{\begin{vmatrix}WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW\end{vmatrix}}}}$
+${\scriptscriptstyle \xlongequal[i]{{\begin{pmatrix}a&b\\c&WWWWWWWWWWWWWWWW\end{pmatrix}}}}$
+${\scriptscriptstyle \xmapsto{{\begin{cases}WWWWWWWWWWWWWWWWWWWWWWWWW&q\end{cases}}}}$
+$\xleftrightarrow[\Bigr]]{X}$
+$\xLeftrightarrow[a{b]}c$
+$\xtwoheadleftarrow[\Bigl]]{X}$
+$$\frac{\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\\A\end{matrix}}}{q}$$
+$\xleftrightarrow{\sqrt{wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww}}$
+${\scriptscriptstyle \xrightarrow[i]{{\mathrm{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}}}$
+$$\xLeftarrow[{\mathbb{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}]{i}$$
+$A\xrightleftharpoons[g_1]{f}B
+$\xrightleftharpoons[{a]}{b}$
+$\xtwoheadleftarrow[x]{\begin{array}{c}a\end{array}}$
+$\xleftrightharpoons{\underbrace{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}$
+$\begin{matrix}\xLeftrightarrow{a&b}\end{matrix}$
+$\xLeftarrow[i]{{\xRightarrow[b]{WWWWWWWWWWWWWWWWWWWWW}}}$
+$\xhookleftarrow[x]{\begin{array}{c}a\end{array}}$
+$\xlongequal[\biggm]]{X}$
+$\xleftrightarrow[\xmapsto[b]{c}]{a}$
+$\xhookrightarrow[a]{\unknown}$
+$$\xmapsto{{\overbrace{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}}$$
+$\xRightarrow[{\begin{matrix}a\end{array}}]{x}$
+$\xleftrightharpoons[\boxed{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}]{f}$
+$\xleftarrow[{WWWWWWWWWWWWWWWWWWWWWWWW}]{{WWWWWWWWWWWWWWWWWWWWWWWW}}$
+$\xleftrightharpoons{\begin{matrix}WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW\end{matrix}}$
+$\xLeftarrow[x]{\begin{array}{c}a\end{array}}$
+${\scriptstyle \overline{\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\\A\\A\\A\\A\end{matrix}}}}$
+$\xtwoheadleftarrow[g]{\begin{matrix}a}b\end{matrix}$
+$\xleftarrow[]{}$
+$\xlongequal[x]{\begin{array}{c}a\end{array}}$
+$\xtwoheadrightarrow[{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}]{i}$
+$\xLeftarrow[\overbrace{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}]{f}$
+${\scriptstyle \xtwoheadleftarrow[{{\scriptstyle WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}]{{{\scriptstyle WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}}}$
+$\xmapsto[a]}$
+$\xmapsto{\left({g\right)}}$
+${\scriptstyle \xleftrightarrow[{{\scriptstyle WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}]{i}}$
+$\xleftrightarrow[\underbrace{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}]{f}$
+${\scriptstyle \underline{\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\end{matrix}}}}$
+\def\z{\xhookrightarrow{a}}  
+$\xrightarrow[\biggl]]{X}$
+$\xrightleftharpoons[\bigr]]{X}$
+$\xLeftrightarrow[{\begin{matrix}}]{x}\end{matrix}$
+$\xrightleftharpoons[x]{\begin{array}{l}a\end{matrix}}$
+$\xtwoheadleftarrow{\overline{wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww}}$
+$\xrightarrow[{\begin{array}{l}a\end{array}}]{x}$
+$\xmapsto[x]{\begin{array}{c}a\end{array}}$
+$$\xmapsto{{\mathbb{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}}$$
+${\scriptstyle \sqrt{\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\\A\end{matrix}}}}$
+$\xleftarrow[{\begin{matrix}}]{x}\end{matrix}$
+$\xRightarrow[\biggr]]{X}$
+$\xRightarrow[a]{\!}$
+${\scriptstyle \sqrt{\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\end{matrix}}}}$
+$\xleftarrow[g]{\big  (}$
+${\scriptscriptstyle \xmapsto{{\begin{pmatrix}a&b\\c&WWWWWWWWWWWWWWWWWWW\end{pmatrix}}}}$
+$\xrightleftharpoons[\unknown]{a}$
+$\xrightarrow[g]{\begin{matrix}{a&b}\end{matrix}}$
+$$\xLeftrightarrow[{\begin{matrix}WWWWWWWWWWWWWWWWWWWW\end{matrix}}]{{\begin{matrix}WWWWWWWWWWWWWWWWWWWW\end{matrix}}}$$
+$\xmapsto{\begin{matrix}WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW\end{matrix}}$
+$\xleftarrow[a}b$
+$\xtwoheadleftarrow[\middle]]{X}$
+\def\z{\xrightleftharpoons{a}}  \ldots\,foo
+${\scriptstyle \xmapsto[{\begin{matrix}A\\A\\A\\A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\\A\\A\\A\end{matrix}}}$
+$\xleftrightharpoons[\Biggm]]{X}$
+$\xleftarrow[{\begin{array}{c}a\end{array}}]{x}$
+$\xhookrightarrow[}$
+$\xhookleftarrow[cbcbyw{bz}$
+${\scriptscriptstyle \frac{\xmapsto[{\begin{matrix}A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\end{matrix}}}{q}}$
+$\xleftrightharpoons[g]{\begin{matrix}a\end{aligned}}$
+${\scriptstyle \xLeftarrow[{\begin{aligned}WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW\end{aligned}}]{{\begin{aligned}WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW\end{aligned}}}}$
+$\begin{matrix}\xLeftrightarrow{a\\b}\end{matrix}$
+${\scriptstyle \overline{\xmapsto[{\begin{matrix}A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\end{matrix}}}}$
+$\xrightarrow[\Biggr]]{X}$
+$\xhookrightarrow[a&b]{x}$
+$\xLeftrightarrow{\begin{matrix}WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW\end{matrix}}$
+$\xrightleftharpoons[\Bigm]]{X}$
+$\xleftrightarrow[{{\displaystyle WWWWWWWWWWWWWWWWWWWWWW}}]{i}$
+$\xleftrightarrow[a\\b]{x}$
+$\xhookleftarrow[x]{\begin{array}{l}a}b\end{array}$
+${\scriptstyle \xmapsto{{\stackrel{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}{a}}}}$
+$\xLeftarrow[\overline{wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww}]{f}$
+${\scriptstyle \xmapsto[i]{{\mathbf{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}}}$
+$$\xlongequal[{\tfrac{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}{q}}]{{\tfrac{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}{q}}}$$
+$\xleftrightarrow[x]{\begin{array}{l}a}b\end{array}$
+$\xleftrightarrow[\big  ]{X}$
+$\xrightleftharpoons[{\xRightarrow[b]{WWWWWWWWWWWWWWWWWWWWW}}]{i}$
+$$\underline{\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\end{matrix}}}$$
+$\xleftrightarrow[xwwa{aayxwwyxbb}$
+\def\z{\xLeftrightarrow{a}}  a~b
+${\scriptstyle \xrightarrow[{\frac{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}{1}}]{i}}$
+${\scriptstyle \xhookrightarrow[{\mathbf{WWWWWWWWWWWWWWWWWWWWWW}}]{{\mathbf{WWWWWWWWWWWWWWWWWWWWWW}}}}$
+${\scriptscriptstyle \xmapsto[{\begin{matrix}A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\end{matrix}}}$
+$\begin{matrix}\xrightleftharpoons{a&b}\end{matrix}$
+$\xleftarrow[g]{\begin{matrix}a\end{aligned}}$
+$\xlongequal[{\begin{matrix}a\end{array}}]{x}$
+$\xLeftrightarrow[{\begin{matrix}a\end{array}}]{x}$
+$\xmapsto[wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww]{wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww}$
+$\xtwoheadrightarrow[x]{\begin{array}{l}a\end{array}}$
+$\xrightarrow[\sqrt[3]{x}]{y}$
+${\scriptscriptstyle \xlongequal[{\binom{1}{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}]{{\binom{1}{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}}}$
+${\scriptstyle \xmapsto{{\stackrel{WWWWWWWWWWWWWWWWWWWWWWWWW}{a}}}}$
+\def\z{\xrightleftharpoons{a}}  AV To
+$$\xrightarrow[{\underset{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}{b}}]{{\underset{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}{b}}}$$
+$\xtwoheadleftarrow[\Biggm]]{X}$
+\def\z{\xrightleftharpoons{a}}  \,fl
+$\xtwoheadrightarrow[xczxacycxwbzbwy{xcyzxcccczyzbxyyzcbawa}$
+\def\z{\xhookleftarrow{a}}  
+$\xleftarrow[xaxayaxbxwawaxaxbzxbz{acw}$
+$\xleftarrow[\biggl]]{X}$
+$\xleftarrow[\overbrace{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}]{f}$
+$\xtwoheadrightarrow[i]{{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}$
+$\xtwoheadleftarrow[{a]b]{x}$
+$$\xleftrightarrow[{{\textstyle WWWWWWWWWWWWWWWWWWWWWW}}]{i}$$
+\def\z{\xhookrightarrow{a}}  office \qquad
+${\scriptscriptstyle \xleftrightarrow[{\hat{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}]{i}}$
+$\xleftarrow[{a]}{b}$
+$$\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\\A\\A\\A\\A\end{matrix}}$$
+$$\xleftarrow[i]{{\begin{smallmatrix}WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW\end{smallmatrix}}}$$
+$\xleftrightarrow[\big]]{X}$
+$\xRightarrow[\xmapsto[b]{c}]{a}$
+$\xlongequal[{\underbrace{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}_{p}}]{i}$
+$\xleftrightarrow[{\begin{gathered}WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW\end{gathered}}]{i}$
+$\xleftrightharpoons[b]$
+$\xrightleftharpoons[}{}$
+\def\z{\xLeftrightarrow{a}}  \,fl
+$$\frac{\xmapsto[{\begin{matrix}A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\end{matrix}}}{q}$$
+$\xhookrightarrow[\biggl]]{X}$
+$\xrightarrow[]{}$
+${\scriptstyle \xmapsto[{\begin{vmatrix}WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW\end{vmatrix}}]{i}}$
+$\xleftarrow[{{\displaystyle WWWWWWWWWWWWWWWWWWWWWW}}]{{{\displaystyle WWWWWWWWWWWWWWWWWWWWWW}}}$
+$\xLeftarrow{\sqrt{wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww}}$
+$\xleftrightarrow[{\dfrac{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}{q}}]{i}$
+$\begin{matrix}\xtwoheadrightarrow{a\\b}\end{matrix}$
+$A\xhookrightarrow[g_1]{f\circ h}B
+\def\z{\xtwoheadrightarrow{a}}  AV To
+$\xrightleftharpoons[{\begin{matrix}a\\b\\c\end{matrix}}]{x}$
+$\xhookleftarrow[{\begin{array}{l}a\end{matrix}}]{x}$
+$\xleftarrow[{\begin{matrix}a\\b\\c\end{matrix}}]{x}$
+$\xrightleftharpoons[\underbrace{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}]{f}$
+$\xleftrightarrow[\Biggm]]{X}$
+$\xLeftarrow[\biggm]]{X}$
+${\scriptstyle \xmapsto{{\begin{aligned}WWWWWWWWWWWWWWWWWWWWWW\end{aligned}}}}$
+$\xRightarrow[\Bigl]]{X}$
+$\xleftrightharpoons[g]{\begin{matrix}{a&b}\end{matrix}}$
+${\scriptscriptstyle \xmapsto[i]{{\mathrm{WWWWWWWWWWWWWWWWWWWWWW}}}}$
+$$\xleftrightarrow[i]{{\overbrace{WWWWWWWWWWWWWWWWWWWWWW}}}$$
+$\xleftarrow[xaxybacxzwywaxazcy{bxabbycxbwyzy}$
+$\xleftrightarrow[x]{\begin{array}{l}a\end{array}}$
+$$\xmapsto{{\xleftarrow{WWWWWWWWWWWWWWWWWWWWWW}}}$$
+$\xleftrightarrow[\bigr]]{X}$
+$\xleftrightarrow[a]{\unknown}$
+$\sqrt{\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\\A\\A\\A\end{matrix}}}$
+$\xleftrightharpoons[\bigg]]{X}$
+$$\xhookleftarrow[i]{{{\textstyle WWWWWWWWWWWWWWWWWWWWWW}}}$$
+$\xtwoheadleftarrow[i]{{\underbrace{WWWWWWWWWWWWWWWWWWWWW}_{p}}}$
+$\xlongequal{\sqrt{wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww}}$
+$\xlongequal[x]{\begin{matrix}a\end{array}}$
+$\xRightarrow[}$
+$\xtwoheadleftarrow[\Bigr]]{X}$
+${\scriptstyle \xleftrightarrow[{\widetilde{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}]{i}}$
+$\xtwoheadrightarrow[{\begin{matrix}a\end{array}}]{x}$
+${\scriptscriptstyle \boxed{\xmapsto[{\begin{matrix}A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\end{matrix}}}}$
+${\scriptstyle \xtwoheadleftarrow[{{\scriptstyle WWWWWWWWWWWWWWWWWWWWWW}}]{i}}$
+$$\xmapsto{{\underbrace{WWWWWWWWWWWWWWWWWWWWWW}}}$$
+$\xrightleftharpoons[\Big]]{X}$
+$\xrightarrow[\underbrace{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}]{f}$
+$\xlongequal[\Bigg]]{X}$
+\def\z{\xrightleftharpoons{a}}  a~b
+\def\z{\xleftrightarrow{a}}  
+$\underline{\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\end{matrix}}}$
+\def\z{\xtwoheadleftarrow{a}}  \,fl
+${\scriptscriptstyle \xmapsto{{\binom{1}{WWWWWWWWWWWWWWWWWWWWW}}}}$
+${\scriptstyle \xmapsto{{\stackrel{WWWWWWWWWWWWWWWWWWWWWW}{a}}}}$
+$\xLeftrightarrow{\underbrace{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}$
+$\xtwoheadleftarrow[\big]]{X}$
+$\xrightarrow[{\xRightarrow[b]{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}]{{\xRightarrow[b]{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}}$
+$\xrightarrow[\overline{wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww}]{f}$
+$\xrightleftharpoons[\sqrt[3]{x}]{y}$
+$\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\end{matrix}}$
+$\xtwoheadrightarrow[{\begin{array}{c}a\end{array}}]{x}$
+${\scriptstyle \xmapsto{{\widetilde{WWWWWWWWWWWWWWWWWWWWWWWWW}}}}$
+$\xmapsto[\Big]]{X}$
+$\xhookleftarrow{}$
+$\xLeftrightarrow[\Bigg]]{X}$
+$\xtwoheadrightarrow{\boxed{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}$
+${\scriptstyle \frac{q}{\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\\A\end{matrix}}}}$
+$\xLeftrightarrow[x]{\begin{matrix}a\end{array}}$
+$$\xhookrightarrow[{\begin{matrix}WWWWWWWWWWWWWWWWWWWW\end{matrix}}]{i}$$
+${\scriptscriptstyle \sqrt{\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\\A\end{matrix}}}}$
+$\xLeftrightarrow{\overline{wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww}}$
+${\scriptstyle \overline{\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\\A\end{matrix}}}}$
+$\xRightarrow[{\begin{array}{l}a\end{matrix}}]{x}$
+${\scriptstyle \xmapsto{{\underline{WWWWWWWWWWWWWWWWWWWWWWWWW}}}}$
+$$\underline{\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\\A\end{matrix}}}$$
+\def\z{\xhookrightarrow{\dots office~To}}  file
+$\xhookrightarrow[a{b]}c$
+$\xhookrightarrow[i]{{{\displaystyle WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}}$
+$$\xRightarrow[{\begin{matrix}WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW\end{matrix}}]{{\begin{matrix}WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW\end{matrix}}}$$
+$$\xmapsto{{\underset{WWWWWWWWWWWWWWWWWWWWWWWWW}{b}}}$$
+$\xleftrightarrow[a&b]{x}$
+\def\z{\xLeftarrow{a}}  \ldots\,foo
+$\begin{matrix}\xmapsto{a\\b}\end{matrix}$
+$\xtwoheadleftarrow{}$
+$\xhookleftarrow[{a]}{b}$
+$\begin{matrix}\xleftrightharpoons{a&b}\end{matrix}$
+$\xRightarrow[{\begin{array}{l}a\end{array}}]{x}$
+${\scriptstyle \underline{\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\\A\\A\\A\\A\end{matrix}}}}$
+$\xrightleftharpoons[a]}$
+$\xhookleftarrow[}{}$
+$\xRightarrow[{\dfrac{WWWWWWWWWWWWWWWWWWWWW}{q}}]{{\dfrac{WWWWWWWWWWWWWWWWWWWWW}{q}}}$
+$\xrightarrow[a&b]{x}$
+$\xmapsto[caw{xabybwazwwywcbbwzwx}$
+$\xrightarrow[{\begin{array}{l}a\end{matrix}}]{x}$
+${\scriptstyle \frac{q}{\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\end{matrix}}}}$
+${\scriptstyle \frac{\xmapsto[{\begin{matrix}A\\A\\A\\A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\\A\\A\\A\end{matrix}}}{q}}$
+${\scriptstyle \xmapsto{{\frac{WWWWWWWWWWWWWWWWWWWWWWWWW}{1}}}}$
+$\xhookleftarrow[\Biggm]]{X}$
+$\xlongequal[{\sqrt[3]{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}}]{i}$
+$\xtwoheadrightarrow[\Bigm]]{X}$
+$$\sqrt{\xmapsto[{\begin{matrix}A\\A\\A\end{matrix}}]{\begin{matrix}A\\A\\A\end{matrix}}}$$
+$\xtwoheadrightarrow[x]{\begin{matrix}a\\b\\c\end{matrix}}$
+$\xhookrightarrow[{yxa}$
+$\xRightarrow[\overbrace{WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW}]{f}$

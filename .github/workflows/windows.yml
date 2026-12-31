@@ -5,30 +5,38 @@ on:
 permissions:
   contents: read
 jobs:
-  same:
+  shape:
     runs-on: windows-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        part: [0, 1, 2, 3, 4, 5]
+        font: [old, derivatives, cancel, arrows, ce, units]
+        part: [0, 1, 2]
     steps:
       - uses: actions/checkout@v4
       - shell: cmd
         run: |
           for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath`) do call "%%i\VC\Auxiliary\Build\vcvars64.bat"
           cl /nologo /EHsc /O2 /std:c++17 shape.cpp /link dwrite.lib usp10.lib gdi32.lib
-      - run: pip install -q fonttools
       - shell: bash
         run: |
-          python -c "import sys; d=open('lines.txt','rb').read().split(b'\n')[:-1][${{ matrix.part }}::6]; open('part.txt','wb').write(b''.join(x+b'\n' for x in d))"
-          for f in old new; do ./shape.exe $f.otf part.txt $f.txt dw & ./shape.exe $f.otf part.txt $f.out outlines & done; wait
-          python compare.py old.otf new.otf old.txt new.txt part.txt; a=$?
-          python outlines.py; b=$?
-          exit $((a + b))
+          python -c "import sys; d=open('lines.txt','rb').read().split(b'\n')[:-1][${{ matrix.part }}::3]; open('part.txt','wb').write(b''.join(x+b'\n' for x in d))"
+          f=${{ matrix.font }}; mkdir out
+          ./shape.exe $f.otf part.txt out/lines.$f.${{ matrix.part }} dw
+          if [ ${{ matrix.part }} = 0 ]; then
+            ./shape.exe $f.otf part.txt out/outlines.$f outlines
+            if [ $f != old ]; then ./shape.exe $f.otf cmd.$f.txt out/cmd.$f dw; fi
+          fi
+          ls -l out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.font }}-${{ matrix.part }}
+          path: out
+          retention-days: 7
   time:
     runs-on: windows-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -52,5 +60,5 @@ jobs:
           for l in open("times.txt"):
               m = re.match(r"TIME (\S+) (\w) .* (\d+) ms", l)
               if m: d[m[1], m[2]].append(int(m[3]))
-          for f in sorted({k[0] for k in d}): print("SUM %-14s" % f, *("%s %5d" % (k, min(d[f, k])) for k in "abde"), " / old", *("%.2f" % (min(d[f, k]) / min(d["old.otf", k])) for k in "abde"))
+          for f in sorted({k[0] for k in d}): print("SUM %-16s" % f, *("%s %5d" % (k, min(d[f, k])) for k in "abde"), " / old", *("%.2f" % (min(d[f, k]) / max(1, min(d["old.otf", k]))) for k in "abde"))
           P
